@@ -58,7 +58,16 @@ export async function submitSchoolLead(
     }),
   });
 
-  const result = (await response.json()) as ServerValidationResponse;
+  const rawText = await response.text();
+  let result: ServerValidationResponse;
+  try {
+    result = JSON.parse(rawText) as ServerValidationResponse;
+  } catch {
+    throw new Error(
+      'The server returned an unexpected response format. Please restart the dev server or try again.'
+    );
+  }
+
   if (!response.ok || !result.ok) {
     throw new Error(result.error || 'Could not validate your school enquiry. Please check your entries.');
   }
@@ -111,7 +120,16 @@ export async function submitCourseEnquiry(
     }),
   });
 
-  const result = (await response.json()) as ServerValidationResponse;
+  const rawText = await response.text();
+  let result: ServerValidationResponse;
+  try {
+    result = JSON.parse(rawText) as ServerValidationResponse;
+  } catch {
+    throw new Error(
+      'The server returned an unexpected response format. Please restart the dev server or try again.'
+    );
+  }
+
   if (!response.ok || !result.ok) {
     throw new Error(result.error || 'Could not validate your enquiry. Please check your entries.');
   }
