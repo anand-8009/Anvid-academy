@@ -1,0 +1,255 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'anandgupta800907@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 5 && val.size() <= 150 && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidPhone(val) {
+      return val is string && val.size() >= 7 && val.size() <= 25 && val.matches('^[+0-9\\s\\-()]{7,25}$');
+    }
+
+    function isValidSlug(val) {
+      return val is string && val.size() >= 2 && val.size() <= 100 && val.matches('^[a-z0-9\\-]+$');
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidSchoolLead(data) {
+      return data.keys().hasAll([
+        'schoolName', 'contactPersonName', 'designation', 'email', 'phone',
+        'city', 'studentCount', 'preferredProgramme', 'message', 'sourcePage',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'schoolName', 'contactPersonName', 'designation', 'email', 'phone',
+        'city', 'studentCount', 'preferredProgramme', 'message', 'sourcePage',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && data.schoolName is string && data.schoolName.size() >= 2 && data.schoolName.size() <= 160
+      && data.contactPersonName is string && data.contactPersonName.size() >= 2 && data.contactPersonName.size() <= 100
+      && data.designation is string && data.designation.size() >= 2 && data.designation.size() <= 100
+      && isValidEmail(data.email)
+      && isValidPhone(data.phone)
+      && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+      && data.studentCount is string && data.studentCount.size() >= 1 && data.studentCount.size() <= 60
+      && data.preferredProgramme is string && data.preferredProgramme.size() >= 2 && data.preferredProgramme.size() <= 120
+      && data.message is string && data.message.size() <= 1500
+      && data.sourcePage is string && data.sourcePage.size() >= 1 && data.sourcePage.size() <= 120
+      && data.status in ['new', 'contacted', 'meeting_scheduled', 'archived']
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidCourseEnquiry(data) {
+      return data.keys().hasAll([
+        'fullName', 'email', 'phone', 'city', 'learnerProfile',
+        'courseSlug', 'courseTitle', 'enquiryType', 'message', 'sourcePage',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'fullName', 'email', 'phone', 'city', 'learnerProfile',
+        'courseSlug', 'courseTitle', 'enquiryType', 'message', 'sourcePage',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+      && isValidEmail(data.email)
+      && isValidPhone(data.phone)
+      && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+      && data.learnerProfile is string && data.learnerProfile.size() >= 2 && data.learnerProfile.size() <= 80
+      && data.courseSlug is string && data.courseSlug.size() >= 1 && data.courseSlug.size() <= 100
+      && data.courseTitle is string && data.courseTitle.size() >= 2 && data.courseTitle.size() <= 140
+      && data.enquiryType in ['course_admission', 'counselling_call', 'general_contact']
+      && data.message is string && data.message.size() <= 1500
+      && data.sourcePage is string && data.sourcePage.size() >= 1 && data.sourcePage.size() <= 120
+      && data.status in ['new', 'counselling_booked', 'enrolled', 'archived']
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidCourseEntry(data) {
+      return data.keys().hasAll([
+        'slug', 'title', 'level', 'summary', 'duration', 'format',
+        'batchSchedule', 'feesPlaceholder', 'published', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'slug', 'title', 'level', 'summary', 'duration', 'format',
+        'batchSchedule', 'feesPlaceholder', 'published', 'updatedAt'
+      ])
+      && isValidSlug(data.slug)
+      && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+      && data.level in ['Beginner', 'Intermediate', 'Advanced']
+      && data.summary is string && data.summary.size() >= 10 && data.summary.size() <= 500
+      && data.duration is string && data.duration.size() >= 2 && data.duration.size() <= 100
+      && data.format is string && data.format.size() >= 2 && data.format.size() <= 120
+      && data.batchSchedule is string && data.batchSchedule.size() >= 2 && data.batchSchedule.size() <= 140
+      && data.feesPlaceholder is string && data.feesPlaceholder.size() >= 2 && data.feesPlaceholder.size() <= 140
+      && data.published is bool
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidProjectEntry(data) {
+      return data.keys().hasAll([
+        'slug', 'title', 'category', 'problem', 'idea', 'outcome', 'published', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'slug', 'title', 'category', 'problem', 'idea', 'outcome', 'published', 'updatedAt'
+      ])
+      && isValidSlug(data.slug)
+      && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+      && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+      && data.problem is string && data.problem.size() >= 10 && data.problem.size() <= 600
+      && data.idea is string && data.idea.size() >= 10 && data.idea.size() <= 600
+      && data.outcome is string && data.outcome.size() >= 10 && data.outcome.size() <= 600
+      && data.published is bool
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidArticleEntry(data) {
+      return data.keys().hasAll([
+        'slug', 'title', 'category', 'description', 'author', 'publishDate', 'published', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'slug', 'title', 'category', 'description', 'author', 'publishDate', 'published', 'updatedAt'
+      ])
+      && isValidSlug(data.slug)
+      && data.title is string && data.title.size() >= 5 && data.title.size() <= 160
+      && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+      && data.description is string && data.description.size() >= 10 && data.description.size() <= 400
+      && data.author is string && data.author.size() >= 2 && data.author.size() <= 100
+      && data.publishDate is string && data.publishDate.size() >= 4 && data.publishDate.size() <= 40
+      && data.published is bool
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidFaqEntry(data) {
+      return data.keys().hasAll(['category', 'question', 'answer', 'published', 'updatedAt'])
+      && data.keys().hasOnly(['category', 'question', 'answer', 'published', 'updatedAt'])
+      && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+      && data.question is string && data.question.size() >= 5 && data.question.size() <= 240
+      && data.answer is string && data.answer.size() >= 10 && data.answer.size() <= 1200
+      && data.published is bool
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+      && data.keys().hasOnly(['email', 'role', 'createdAt'])
+      && isValidEmail(data.email)
+      && data.role == 'admin'
+      && data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    match /school_leads/{leadId} {
+      allow get: if isValidId(leadId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(leadId)
+        && isValidSchoolLead(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(leadId)
+        && isAdmin()
+        && isValidSchoolLead(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(leadId) && isAdmin();
+    }
+
+    match /course_enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(enquiryId)
+        && isValidCourseEnquiry(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(enquiryId)
+        && isAdmin()
+        && isValidCourseEnquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    match /courses/{courseId} {
+      allow get: if isValidId(courseId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isValidId(courseId) && isAdmin() && isValidCourseEntry(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(courseId) && isAdmin() && isValidCourseEntry(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(courseId) && isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isValidId(projectId) && isAdmin() && isValidProjectEntry(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId) && isAdmin() && isValidProjectEntry(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(projectId) && isAdmin();
+    }
+
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isValidId(articleId) && isAdmin() && isValidArticleEntry(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(articleId) && isAdmin() && isValidArticleEntry(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create: if isValidId(faqId) && isAdmin() && isValidFaqEntry(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(faqId) && isAdmin() && isValidFaqEntry(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(faqId) && isAdmin();
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(adminUid) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(adminUid) && isAdmin();
+    }
+  }
+}
