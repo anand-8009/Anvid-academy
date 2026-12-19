@@ -7,6 +7,9 @@ import { FAQS_DATA } from '../data/faqsData';
 import { SeoHead } from '../components/seo/SeoHead';
 import { ResilientImage } from '../components/ui/ResilientImage';
 import { FaqAccordion } from '../components/ui/FaqAccordion';
+import { PromptComparisonDemo } from '../components/sections/PromptComparisonDemo';
+import { TrackSelector } from '../components/sections/TrackSelector';
+import { CopyingVsThinkingStrip } from '../components/sections/CopyingVsThinkingStrip';
 
 const CORE_PILLARS = [
   {
@@ -189,6 +192,9 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Compact 2-Step "Which Track Fits Me?" Selector */}
+      <TrackSelector />
+
       {/* 4 Core Pillars Strip */}
       <section className="py-12 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -326,8 +332,14 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Interactive Weak vs. Structured Prompt Demo */}
+      <PromptComparisonDemo />
+
+      {/* Copying vs. Thinking With AI Trust Strip (For Parents & Principals) */}
+      <CopyingVsThinkingStrip />
+
       {/* Interactive Capabilities Section */}
-      <section className="py-20 bg-white border-y border-slate-200">
+      <section className="py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs font-semibold tracking-wider uppercase text-[#356BFF] mb-2 block">

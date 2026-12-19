@@ -1,0 +1,375 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, RotateCcw, Building2, GraduationCap, Briefcase } from 'lucide-react';
+
+type RoleId = 'school_leader' | 'college_student' | 'professional';
+
+interface GoalOption {
+  id: string;
+  label: string;
+  hint: string;
+  recommendation: {
+    kicker: string;
+    title: string;
+    summary: string;
+    primaryCta: string;
+    primaryHref: string;
+    secondaryCta: string;
+    secondaryHref: string;
+  };
+}
+
+interface RoleConfig {
+  id: RoleId;
+  label: string;
+  sublabel: string;
+  icon: typeof Building2;
+  goals: GoalOption[];
+}
+
+const ROLE_CONFIGS: RoleConfig[] = [
+  {
+    id: 'school_leader',
+    label: 'School Leader',
+    sublabel: 'Principal, Director, Teacher',
+    icon: Building2,
+    goals: [
+      {
+        id: 'intro-workshop',
+        label: 'Run a starter AI workshop',
+        hint: '90-min or half-day session',
+        recommendation: {
+          kicker: 'School Partnership · Introductory',
+          title: 'Introductory AI Awareness Workshop',
+          summary:
+            'Let faculty and students experience practical, responsible AI in a single focused session before planning a full term.',
+          primaryCta: 'Enquire for Your School',
+          primaryHref: '/schools#enquiry',
+          secondaryCta: 'View School Programme',
+          secondaryHref: '/schools',
+        },
+      },
+      {
+        id: 'term-programme',
+        label: 'Add Classes 8–10 AI classes',
+        hint: 'Adaptable 12-week model',
+        recommendation: {
+          kicker: 'School Partnership · Full Track',
+          title: '12-Week Structured AI Literacy Programme',
+          summary:
+            'A four-stage journey (Understand, Use, Create, Responsible AI) adapted to your timetable, ending with a student showcase.',
+          primaryCta: 'Discuss School Partnership',
+          primaryHref: '/schools#enquiry',
+          secondaryCta: 'See 12-Week Structure',
+          secondaryHref: '/schools#curriculum',
+        },
+      },
+      {
+        id: 'teacher-parent',
+        label: 'Align teachers & parents',
+        hint: 'Safety, bias & integrity',
+        recommendation: {
+          kicker: 'School Partnership · Orientation',
+          title: 'Teacher Orientation & Parent Awareness Session',
+          summary:
+            'Practical briefings on classroom AI guidelines, student data privacy, deepfakes, and encouraging honest learning habits.',
+          primaryCta: 'Request a Briefing',
+          primaryHref: '/schools#enquiry',
+          secondaryCta: 'Explore School Details',
+          secondaryHref: '/schools',
+        },
+      },
+    ],
+  },
+  {
+    id: 'college_student',
+    label: 'College Student',
+    sublabel: 'Any stream or fresh graduate',
+    icon: GraduationCap,
+    goals: [
+      {
+        id: 'student-beginner',
+        label: 'Start from zero (no coding)',
+        hint: 'Study, prompts & verification',
+        recommendation: {
+          kicker: 'Offline Course · Beginner Level',
+          title: 'AI Foundations & Practical Literacy',
+          summary:
+            'Build real confidence in plain English—learn prompt frameworks, active study workflows, and responsible fact-checking in Varanasi.',
+          primaryCta: 'Ask About Beginner Batch',
+          primaryHref: '/courses/ai-foundations-and-practical-literacy#course-enquiry',
+          secondaryCta: 'View Syllabus',
+          secondaryHref: '/courses/ai-foundations-and-practical-literacy',
+        },
+      },
+      {
+        id: 'student-builder',
+        label: 'Build websites & workflows',
+        hint: 'Hands-on no-code projects',
+        recommendation: {
+          kicker: 'Offline Course · Intermediate Level',
+          title: 'Building With AI: No-Code Prototypes & Workflows',
+          summary:
+            'Move past basic chat prompts to design working educational web prototypes, clean data summaries, and repeatable workflows.',
+          primaryCta: 'Ask About Intermediate Batch',
+          primaryHref: '/courses/ai-builder-no-code-and-workflows#course-enquiry',
+          secondaryCta: 'View Syllabus',
+          secondaryHref: '/courses/ai-builder-no-code-and-workflows',
+        },
+      },
+      {
+        id: 'student-advanced',
+        label: 'Build an applied capstone',
+        hint: 'Systems, agents & evaluation',
+        recommendation: {
+          kicker: 'Offline Course · Advanced Level',
+          title: 'Applied AI Systems, Agents & Capstone Studio',
+          summary:
+            'Mentor-guided studio track focused on structured multi-step workflows, grounding outputs in verified sources, and reliability checks.',
+          primaryCta: 'Enquire for Capstone Studio',
+          primaryHref: '/courses/applied-ai-systems-and-agentic-workflows#course-enquiry',
+          secondaryCta: 'View Syllabus',
+          secondaryHref: '/courses/applied-ai-systems-and-agentic-workflows',
+        },
+      },
+    ],
+  },
+  {
+    id: 'professional',
+    label: 'Professional',
+    sublabel: 'Working, creator, or founder',
+    icon: Briefcase,
+    goals: [
+      {
+        id: 'pro-productivity',
+        label: 'Save time on daily tasks',
+        hint: 'Research, writing & clarity',
+        recommendation: {
+          kicker: 'Offline Course · Beginner Level',
+          title: 'AI Foundations & Practical Literacy',
+          summary:
+            'Turn everyday reporting, meeting summaries, and research notes into structured, privacy-safe workflows you control.',
+          primaryCta: 'Enquire for Upcoming Batch',
+          primaryHref: '/courses/ai-foundations-and-practical-literacy#course-enquiry',
+          secondaryCta: 'View Syllabus',
+          secondaryHref: '/courses/ai-foundations-and-practical-literacy',
+        },
+      },
+      {
+        id: 'pro-automation',
+        label: 'Prototype & automate workflows',
+        hint: 'No-code pages & data sheets',
+        recommendation: {
+          kicker: 'Offline Course · Intermediate Level',
+          title: 'Building With AI: No-Code Prototypes & Workflows',
+          summary:
+            'Create practical web pages, clean spreadsheet insights, and multi-step workflows with clear human review checkpoints.',
+          primaryCta: 'Enquire for Upcoming Batch',
+          primaryHref: '/courses/ai-builder-no-code-and-workflows#course-enquiry',
+          secondaryCta: 'View Syllabus',
+          secondaryHref: '/courses/ai-builder-no-code-and-workflows',
+        },
+      },
+      {
+        id: 'pro-systems',
+        label: 'Design reliable AI systems',
+        hint: 'Agents & evaluation rubrics',
+        recommendation: {
+          kicker: 'Offline Course · Advanced Level',
+          title: 'Applied AI Systems, Agents & Capstone Studio',
+          summary:
+            'Build grounded domain assistants and structured automation blueprints tailored to real operational or community problems.',
+          primaryCta: 'Book Counselling Call',
+          primaryHref: '/courses/applied-ai-systems-and-agentic-workflows#course-enquiry',
+          secondaryCta: 'View Syllabus',
+          secondaryHref: '/courses/applied-ai-systems-and-agentic-workflows',
+        },
+      },
+    ],
+  },
+];
+
+export function TrackSelector() {
+  const [selectedRole, setSelectedRole] = useState<RoleId | null>(null);
+  const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
+
+  const activeRole = ROLE_CONFIGS.find((r) => r.id === selectedRole) ?? null;
+  const activeGoal = activeRole?.goals.find((g) => g.id === selectedGoalId) ?? null;
+
+  function handleSelectRole(roleId: RoleId) {
+    setSelectedRole(roleId);
+    setSelectedGoalId(null);
+  }
+
+  function handleReset() {
+    setSelectedRole(null);
+    setSelectedGoalId(null);
+  }
+
+  const currentStep = !activeRole ? 1 : !activeGoal ? 2 : 3;
+
+  return (
+    <section
+      id="track-finder"
+      aria-labelledby="track-finder-heading"
+      className="bg-[#F8FAFC] border-b border-slate-200 py-8 sm:py-10"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          {/* Top bar: Heading + Step indicator + Reset */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+            <div>
+              <h2
+                id="track-finder-heading"
+                className="text-lg sm:text-xl font-bold text-[#0B1020] tracking-tight"
+              >
+                Which Track Fits Me?
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                Answer 2 quick questions to jump straight to the right programme.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-4 text-xs shrink-0">
+              <div className="flex items-center gap-2 text-slate-500">
+                <span className={currentStep === 1 ? 'font-semibold text-[#356BFF]' : 'text-slate-500'}>
+                  1. Role
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className={currentStep === 2 ? 'font-semibold text-[#356BFF]' : 'text-slate-500'}>
+                  2. Goal
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className={currentStep === 3 ? 'font-semibold text-[#356BFF]' : 'text-slate-500'}>
+                  Match
+                </span>
+              </div>
+
+              {selectedRole && (
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-[#0B1020] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Reset</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Step 1: Role Chooser */}
+          <div>
+            <p className="text-xs font-medium text-slate-500 mb-3">
+              Step 1 · Are you a School Leader, College Student, or Professional?
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {ROLE_CONFIGS.map((role) => {
+                const Icon = role.icon;
+                const isSelected = selectedRole === role.id;
+                return (
+                  <button
+                    key={role.id}
+                    type="button"
+                    onClick={() => handleSelectRole(role.id)}
+                    aria-pressed={isSelected}
+                    className={`flex items-center gap-3.5 p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#0B1020] text-white border-[#0B1020] shadow-sm'
+                        : 'bg-[#F8FAFC] text-[#182033] border-slate-200 hover:border-[#356BFF]/50 hover:bg-white'
+                    }`}
+                  >
+                    <div
+                      className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                        isSelected ? 'bg-[#356BFF] text-white' : 'bg-white border border-slate-200 text-[#356BFF]'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="block text-sm font-bold leading-snug">{role.label}</span>
+                      <span
+                        className={`block text-xs mt-0.5 truncate ${
+                          isSelected ? 'text-slate-300' : 'text-slate-500'
+                        }`}
+                      >
+                        {role.sublabel}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Step 2: Goal Chooser (reveals once Role is selected) */}
+          {activeRole && (
+            <div className="mt-6 pt-5 border-t border-slate-100">
+              <p className="text-xs font-medium text-slate-500 mb-3">
+                Step 2 · What is your main goal right now?
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {activeRole.goals.map((goal) => {
+                  const isSelected = selectedGoalId === goal.id;
+                  return (
+                    <button
+                      key={goal.id}
+                      type="button"
+                      onClick={() => setSelectedGoalId(goal.id)}
+                      aria-pressed={isSelected}
+                      className={`p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#356BFF]/8 text-[#0B1020] border-[#356BFF]'
+                          : 'bg-white text-[#182033] border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                      }`}
+                    >
+                      <span className="block text-sm font-semibold leading-snug">{goal.label}</span>
+                      <span className="block text-xs text-slate-500 mt-1">{goal.hint}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Instant Recommendation Result */}
+          {activeGoal && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-6 bg-[#0B1020] text-white rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+            >
+              <div className="max-w-2xl">
+                <p className="text-xs font-medium text-blue-300 mb-1">
+                  Recommended Match · {activeGoal.recommendation.kicker}
+                </p>
+                <h3 className="text-lg sm:text-xl font-bold tracking-tight mb-1.5">
+                  {activeGoal.recommendation.title}
+                </h3>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  {activeGoal.recommendation.summary}
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                <Link
+                  to={activeGoal.recommendation.primaryHref}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors whitespace-nowrap"
+                >
+                  <span>{activeGoal.recommendation.primaryCta}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to={activeGoal.recommendation.secondaryHref}
+                  className="inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-slate-200 border border-slate-700 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap"
+                >
+                  {activeGoal.recommendation.secondaryCta}
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
