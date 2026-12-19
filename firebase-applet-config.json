@@ -1,12 +1,12 @@
 {
-  "projectId": "ai-prompt-generator-bbad0",
-  "appId": "1:750477434607:web:7373384e89ed4d7ddcc51a",
-  "apiKey": "AIzaSyAbXCYwHu4rTghjNNDrE26NQXD6qtBGnWU",
-  "authDomain": "ai-prompt-generator-bbad0.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-54470109-9e70-4dbb-9f8d-1ca96fd3870c",
-  "storageBucket": "ai-prompt-generator-bbad0.firebasestorage.app",
-  "messagingSenderId": "750477434607",
-  "measurementId": "",
-  "oAuthClientId": "750477434607-hlomfb2hca0sbu2145pgl88lhat27q2f.apps.googleusercontent.com",
+  "projectId": "fusion-ai-skill-acedemy",
+  "appId": "1:541862795294:web:20fd6cbef13e567937760f",
+  "apiKey": "AIzaSyCQ6PxXb3SC1P-nzP43_yRAsMA2HoQlosg",
+  "authDomain": "fusion-ai-skill-acedemy.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "fusion-ai-skill-acedemy.firebasestorage.app",
+  "messagingSenderId": "541862795294",
+  "measurementId": "G-V6K9D13937",
+  "oAuthClientId": "",
   "recaptchaSiteKey": ""
 }
