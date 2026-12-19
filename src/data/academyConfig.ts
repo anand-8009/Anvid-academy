@@ -32,6 +32,7 @@ export const ACADEMY_CONFIG = {
     googleAnalyticsId: '',
   },
   assets: {
+    logoEmblem: '/assets/aistudio/Gradient_rounded-diamond_spiral_logo_179edd0c.png',
     heroStudio: '/src/assets/images/hero_academy_studio_1797582631000.jpg',
     schoolClassroom: '/src/assets/images/school_classroom_workshop_1797582652439.jpg',
     offlineLab: '/src/assets/images/offline_courses_lab_1797582634686.jpg',

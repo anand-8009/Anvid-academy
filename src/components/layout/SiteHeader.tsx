@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { ACADEMY_CONFIG } from '../../data/academyConfig';
+import { ResilientImage } from '../ui/ResilientImage';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -19,12 +20,22 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line brand wordmark only */}
+        {/* Zone 1: Creative Logo emblem symbolizing human intelligence + AI + Academy Name */}
         <Link
           to="/"
-          className="text-base sm:text-lg font-bold tracking-tight text-[#0B1020] whitespace-nowrap shrink-0"
+          className="flex items-center gap-3 text-[#0B1020] whitespace-nowrap shrink-0 group"
         >
-          {ACADEMY_CONFIG.name}
+          <div className="w-9 h-9 rounded-xl overflow-hidden border border-slate-200 bg-[#0B1020] shadow-sm group-hover:scale-105 transition-transform">
+            <ResilientImage
+              src={ACADEMY_CONFIG.assets.logoEmblem}
+              alt="Fusion AI Skill Academy Logo Emblem"
+              fallbackTitle="FA"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <span className="text-base sm:text-lg font-bold tracking-tight">
+            {ACADEMY_CONFIG.name}
+          </span>
         </Link>
 
         {/* Zone 2: Clean single-line text navigation links */}
