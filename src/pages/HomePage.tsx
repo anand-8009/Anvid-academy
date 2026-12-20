@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Sparkles, GraduationCap, Users, Lightbulb, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, FileDown, Sparkles, GraduationCap, Users, Lightbulb, ShieldCheck } from 'lucide-react';
 import { ACADEMY_CONFIG } from '../data/academyConfig';
 import { PROJECTS_DATA } from '../data/projectsData';
 import { FAQS_DATA } from '../data/faqsData';
@@ -10,6 +10,7 @@ import { FaqAccordion } from '../components/ui/FaqAccordion';
 import { PromptComparisonDemo } from '../components/sections/PromptComparisonDemo';
 import { TrackSelector } from '../components/sections/TrackSelector';
 import { CopyingVsThinkingStrip } from '../components/sections/CopyingVsThinkingStrip';
+import { ProjectIdeaGenerator } from '../components/sections/ProjectIdeaGenerator';
 
 const CORE_PILLARS = [
   {
@@ -269,7 +270,7 @@ export function HomePage() {
                   </ul>
                 </div>
               </div>
-              <div className="px-8 pb-8">
+              <div className="px-8 pb-8 space-y-3">
                 <Link
                   to="/schools"
                   className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 text-sm font-semibold text-white bg-[#0B1020] rounded-xl hover:bg-slate-800 transition-colors"
@@ -277,6 +278,15 @@ export function HomePage() {
                   <span>Explore School Programme</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
+                <div className="text-center">
+                  <Link
+                    to="/brochure/school-overview"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#356BFF] transition-colors"
+                  >
+                    <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Download School Overview (PDF / Print)</span>
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -318,7 +328,7 @@ export function HomePage() {
                   </ul>
                 </div>
               </div>
-              <div className="px-8 pb-8">
+              <div className="px-8 pb-8 space-y-3">
                 <Link
                   to="/courses"
                   className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2855D8] transition-colors"
@@ -326,6 +336,15 @@ export function HomePage() {
                   <span>Explore Offline AI Courses</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
+                <div className="text-center">
+                  <Link
+                    to="/brochure/course-syllabus"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#356BFF] transition-colors"
+                  >
+                    <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Course Syllabus Sheet (PDF / Print)</span>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -432,6 +451,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Interactive Project Idea Generator */}
+      <ProjectIdeaGenerator />
 
       {/* Conceptual Project Examples Preview */}
       <section className="py-20 bg-white border-b border-slate-200">

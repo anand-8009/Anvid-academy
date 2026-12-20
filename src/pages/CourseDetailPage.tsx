@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, Check, FileDown } from 'lucide-react';
 import { COURSES_DATA } from '../data/coursesData';
 import { ACADEMY_CONFIG } from '../data/academyConfig';
 import { SeoHead } from '../components/seo/SeoHead';
@@ -99,13 +99,20 @@ export function CourseDetailPage() {
                 <p className="text-xs text-slate-500">Fees</p>
                 <p className="font-medium text-[#0B1020]">{course.feesPlaceholder}</p>
               </div>
-              <div className="pt-2">
+              <div className="pt-2 space-y-2.5">
                 <a
                   href="#course-enquiry"
                   className="block w-full text-center px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors"
                 >
                   Ask About Upcoming Batches
                 </a>
+                <Link
+                  to={`/brochure/course-syllabus?course=${course.slug}`}
+                  className="inline-flex items-center justify-center gap-2 w-full px-5 py-2.5 text-sm font-semibold text-[#182033] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                >
+                  <FileDown className="w-4 h-4 text-[#356BFF]" aria-hidden="true" />
+                  <span>Course Syllabus Sheet (PDF)</span>
+                </Link>
               </div>
             </div>
           </div>

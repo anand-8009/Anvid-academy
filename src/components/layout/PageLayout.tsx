@@ -17,15 +17,21 @@ export function PageLayout({ children }: PageLayoutProps) {
         Skip to main content
       </a>
 
-      <SiteHeader />
+      <div className="print:hidden">
+        <SiteHeader />
+      </div>
 
       <main id="main-content" className="flex-1">
         {children}
       </main>
 
-      <SiteFooter />
+      <div className="print:hidden">
+        <SiteFooter />
+      </div>
 
-      <WhatsAppFloat />
+      <div className="print:hidden">
+        <WhatsAppFloat />
+      </div>
     </div>
   );
 }

@@ -1,81 +1,18 @@
 import { useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Check, FileDown } from 'lucide-react';
 import { ACADEMY_CONFIG } from '../data/academyConfig';
 import { FAQS_DATA } from '../data/faqsData';
+import {
+  FOUR_STAGES,
+  IMPLEMENTATION_STEPS,
+  SAMPLE_12_WEEKS,
+  STAKEHOLDER_VALUES,
+} from '../data/schoolProgrammeData';
 import { SeoHead } from '../components/seo/SeoHead';
 import { ResilientImage } from '../components/ui/ResilientImage';
 import { FaqAccordion } from '../components/ui/FaqAccordion';
 import { SchoolEnquiryForm } from '../components/forms/SchoolEnquiryForm';
-
-const FOUR_STAGES = [
-  {
-    stage: 'Stage 01',
-    title: 'Understand AI',
-    summary: 'Learn what AI is, how it works, and where students already encounter it.',
-    points: [
-      'Plain-language introduction to machine patterns and prediction',
-      'Understanding why AI tools sound confident even when inaccurate',
-      'Recognizing AI inside search, media feeds, and daily apps',
-    ],
-  },
-  {
-    stage: 'Stage 02',
-    title: 'Use AI',
-    summary: 'Explore AI assistants, structured prompting, research, and study productivity.',
-    points: [
-      'Formulating clear, context-rich questions for deeper understanding',
-      'Using AI as an active study guide rather than a homework shortcut',
-      'Checking every output against school textbooks and trusted sources',
-    ],
-  },
-  {
-    stage: 'Stage 03',
-    title: 'Create with AI',
-    summary: 'Develop simple projects, websites, and prototypes in guided teams.',
-    points: [
-      'Identifying practical school or community challenges to solve',
-      'Planning and building clean educational web prototypes or guides',
-      'Documenting and presenting student work during a showcase session',
-    ],
-  },
-  {
-    stage: 'Stage 04',
-    title: 'Use AI Responsibly',
-    summary: 'Understand privacy, bias, misinformation, deepfakes, and safe boundaries.',
-    points: [
-      'Protecting personal student and family information online',
-      'Spotting manipulated media, deepfakes, and misleading claims',
-      'Practicing honest academic attribution and critical judgement',
-    ],
-  },
-];
-
-const SAMPLE_12_WEEKS = [
-  {
-    phase: 'Weeks 1–3 · Foundation & Curiosity',
-    focus: 'Understand AI',
-    activities:
-      'Interactive classroom analogies, distinguishing rules-based software from pattern-based AI, and spotting everyday AI systems.',
-  },
-  {
-    phase: 'Weeks 4–6 · Guided Prompting & Study Habits',
-    focus: 'Use AI',
-    activities:
-      'Hands-on prompt clarity exercises, comparing weak vs structured questions, and building textbook-verified revision notes.',
-  },
-  {
-    phase: 'Weeks 7–9 · Responsible AI & Media Literacy',
-    focus: 'Use AI Responsibly',
-    activities:
-      'Evaluating real vs synthetic images, discussing bias and data privacy, and classroom debate on ethical technology use.',
-  },
-  {
-    phase: 'Weeks 10–12 · Mini Innovation Project & Showcase',
-    focus: 'Create with AI',
-    activities:
-      'Small student teams design an educational guide, awareness campaign, or simple web prototype and present it to teachers and peers.',
-  },
-];
 
 export function SchoolPartnershipPage() {
   const [selectedStage, setSelectedStage] = useState(0);
@@ -113,13 +50,23 @@ export function SchoolPartnershipPage() {
                   <span>Discuss an AI Programme for Your School</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
+                <Link
+                  to="/brochure/school-overview"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#182033] bg-[#F6F8FC] border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap"
+                >
+                  <FileDown className="w-4 h-4 text-[#356BFF]" aria-hidden="true" />
+                  <span>Download School Overview</span>
+                </Link>
+              </div>
+              <p className="mt-3 text-xs text-slate-500">
+                Sharing with directors or trustees?{' '}
                 <a
                   href="#curriculum"
-                  className="inline-flex items-center justify-center px-5 py-3.5 text-sm font-semibold text-[#182033] bg-[#F6F8FC] border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap"
+                  className="font-medium text-[#356BFF] hover:text-[#2755D8] underline underline-offset-2"
                 >
-                  View Sample 12-Week Structure
+                  Preview the 12-week structure below
                 </a>
-              </div>
+              </p>
             </div>
 
             <div className="lg:col-span-6">
@@ -147,36 +94,7 @@ export function SchoolPartnershipPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                title: 'For Principals & Management',
-                points: [
-                  'A structured, credible way to introduce future-ready digital literacy without disrupting core academics',
-                  'Flexible formats—from introductory awareness workshops to term-long modules',
-                ],
-              },
-              {
-                title: 'For Teachers & Coordinators',
-                points: [
-                  'Dedicated teacher orientation sessions covering classroom tools and academic integrity',
-                  'Practical classroom activity plans and clear project evaluation rubrics',
-                ],
-              },
-              {
-                title: 'For Parents',
-                points: [
-                  'Parent awareness briefings explaining safe, constructive AI boundaries at home',
-                  'Reassurance that children learn critical thinking rather than shortcut copying',
-                ],
-              },
-              {
-                title: 'For Students (Classes 8–10+)',
-                points: [
-                  'Plain-language understanding paired with hands-on creation and teamwork',
-                  'Confidence to use digital tools ethically and build tangible mini-projects',
-                ],
-              },
-            ].map((card) => (
+            {STAKEHOLDER_VALUES.map((card) => (
               <div key={card.title} className="bg-white border border-slate-200 rounded-2xl p-6">
                 <h3 className="text-base font-bold text-[#0B1020] mb-3">{card.title}</h3>
                 <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
@@ -322,28 +240,7 @@ export function SchoolPartnershipPage() {
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                num: '01',
-                title: 'Initial Academic Meeting',
-                text: 'Meet with our team to discuss your target grades, timetable, and lab facilities.',
-              },
-              {
-                num: '02',
-                title: 'Tailored Programme Plan',
-                text: 'Choose an introductory workshop, 12-week literacy track, or custom schedule.',
-              },
-              {
-                num: '03',
-                title: 'Teacher Briefing & Launch',
-                text: 'Align with faculty coordinators and begin interactive student sessions.',
-              },
-              {
-                num: '04',
-                title: 'Student Project Showcase',
-                text: 'Conclude with practical student demonstrations and clear learning reflections.',
-              },
-            ].map((step) => (
+            {IMPLEMENTATION_STEPS.map((step) => (
               <div key={step.num} className="bg-[#F6F8FC] border border-slate-200 rounded-xl p-6">
                 <p className="font-mono text-xs font-semibold text-[#356BFF] mb-2">{step.num}</p>
                 <h3 className="text-base font-bold text-[#0B1020] mb-2">{step.title}</h3>
@@ -364,11 +261,18 @@ export function SchoolPartnershipPage() {
                 <h2 className="text-3xl font-bold text-[#0B1020] tracking-tight mb-3 text-balance">
                   Let’s discuss an AI programme tailored to your school.
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
                   Whether you are exploring a single awareness seminar or a full-term practical AI
                   programme for Classes 8–10, our team is ready to meet in person in Varanasi or on
                   a scheduled call.
                 </p>
+                <Link
+                  to="/brochure/school-overview"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#356BFF] hover:text-[#2755D8]"
+                >
+                  <FileDown className="w-4 h-4" aria-hidden="true" />
+                  <span>Open printable 2-page overview for trustees (PDF)</span>
+                </Link>
               </div>
 
               <FaqAccordion items={schoolFaqs} />
