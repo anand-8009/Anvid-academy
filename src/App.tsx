@@ -17,6 +17,8 @@ import { AdminPage } from './pages/AdminPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SchoolOverviewBrochure } from './pages/SchoolOverviewBrochure';
 import { CourseSyllabusBrochure } from './pages/CourseSyllabusBrochure';
+import { EnquiryDrawerProvider } from './context/EnquiryDrawerContext';
+import { QuickEnquiryDrawer } from './components/forms/QuickEnquiryDrawer';
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -38,36 +40,39 @@ function ScrollHandler() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter>
-        <ScrollHandler />
-        <Routes>
-          <Route path="/brochure/school-overview" element={<SchoolOverviewBrochure />} />
-          <Route path="/brochure/course-syllabus" element={<CourseSyllabusBrochure />} />
-          <Route
-            path="*"
-            element={
-              <PageLayout>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/schools" element={<SchoolPartnershipPage />} />
-                  <Route path="/courses" element={<OfflineCoursesPage />} />
-                  <Route path="/courses/:slug" element={<CourseDetailPage />} />
-                  <Route path="/projects" element={<ProjectsPage />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="/resources" element={<ResourcesPage />} />
-                  <Route path="/resources/:slug" element={<ArticleDetailPage />} />
-                  <Route path="/contact" element={<ContactPage />} />
-                  <Route path="/faqs" element={<FaqsPage />} />
-                  <Route path="/privacy-policy" element={<LegalPage mode="privacy" />} />
-                  <Route path="/terms" element={<LegalPage mode="terms" />} />
-                  <Route path="/admin" element={<AdminPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </PageLayout>
-            }
-          />
-        </Routes>
-      </BrowserRouter>
+      <EnquiryDrawerProvider>
+        <BrowserRouter>
+          <ScrollHandler />
+          <Routes>
+            <Route path="/brochure/school-overview" element={<SchoolOverviewBrochure />} />
+            <Route path="/brochure/course-syllabus" element={<CourseSyllabusBrochure />} />
+            <Route
+              path="*"
+              element={
+                <PageLayout>
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/schools" element={<SchoolPartnershipPage />} />
+                    <Route path="/courses" element={<OfflineCoursesPage />} />
+                    <Route path="/courses/:slug" element={<CourseDetailPage />} />
+                    <Route path="/projects" element={<ProjectsPage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="/resources" element={<ResourcesPage />} />
+                    <Route path="/resources/:slug" element={<ArticleDetailPage />} />
+                    <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/faqs" element={<FaqsPage />} />
+                    <Route path="/privacy-policy" element={<LegalPage mode="privacy" />} />
+                    <Route path="/terms" element={<LegalPage mode="terms" />} />
+                    <Route path="/admin" element={<AdminPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </PageLayout>
+              }
+            />
+          </Routes>
+          <QuickEnquiryDrawer />
+        </BrowserRouter>
+      </EnquiryDrawerProvider>
     </ErrorBoundary>
   );
 }

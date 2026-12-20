@@ -9,7 +9,7 @@ export function ContactPage() {
   const [enquiryTrack, setEnquiryTrack] = useState<'individual' | 'school'>('individual');
   const hasContactDetails = hasConfiguredContactChannels();
   const whatsappHref = buildWhatsAppUrl(
-    'Hello Fusion AI Skill Academy, I would like to connect regarding your Varanasi AI programmes.'
+    'Hello Nexus AI Skill Academy, I would like to connect regarding your Varanasi AI programmes.'
   );
 
   const configuredSocials = Object.entries(ACADEMY_CONFIG.socialLinks).filter(([, url]) =>
@@ -19,8 +19,8 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Us – Fusion AI Skill Academy Varanasi"
-        description="Reach out to Fusion AI Skill Academy in Varanasi for school partnership discussions, offline AI courses, or general enquiries."
+        title="Contact Us – Nexus AI Skill Academy Varanasi"
+        description="Reach out to Nexus AI Skill Academy in Varanasi for school partnership discussions, offline AI courses, or general enquiries."
         path="/contact"
       />
 
@@ -101,9 +101,8 @@ export function ContactPage() {
                 </div>
               ) : (
                 <div className="p-4 rounded-xl bg-[#F6F8FC] border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                  Public phone, WhatsApp, and direct email contact details will be displayed here
-                  once finalized. Meanwhile, please submit the enquiry form and our team will reply
-                  directly.
+                  Submit the enquiry form on this page and our Varanasi team will call or message
+                  you back directly with batch timings, fees, or school meeting slots.
                 </div>
               )}
 
@@ -131,7 +130,7 @@ export function ContactPage() {
             <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
               {ACADEMY_CONFIG.googleMapsEmbedUrl ? (
                 <iframe
-                  title="Fusion AI Skill Academy Varanasi Map"
+                  title="Nexus AI Skill Academy Varanasi Map"
                   src={ACADEMY_CONFIG.googleMapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -139,13 +138,13 @@ export function ContactPage() {
                 />
               ) : (
                 <div className="p-7 text-center bg-slate-50">
-                  <MapPin className="w-7 h-7 text-slate-400 mx-auto mb-2" aria-hidden="true" />
+                  <MapPin className="w-7 h-7 text-[#356BFF] mx-auto mb-2" aria-hidden="true" />
                   <p className="text-sm font-semibold text-[#0B1020] mb-1">
-                    Varanasi Map Embed Placeholder
+                    In-Person Sessions Across Varanasi
                   </p>
-                  <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                    Interactive Google Maps embed and Google Business Profile link will appear here
-                    once the exact centre address is confirmed.
+                  <p className="text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
+                    Exact centre directions and campus visit appointments are shared directly after
+                    your counselling or school briefing request.
                   </p>
                 </div>
               )}

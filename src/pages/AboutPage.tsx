@@ -9,7 +9,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title="About Us – Our Mission & Philosophy in Varanasi"
-        description="Learn why Fusion AI Skill Academy started in Varanasi, our hands-on teaching philosophy, and our vision for practical, responsible AI education."
+        description="Learn why Nexus AI Skill Academy started in Varanasi, our hands-on teaching philosophy, and our vision for practical, responsible AI education."
         path="/about"
       />
 
@@ -19,7 +19,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
               <p className="text-xs font-medium text-[#356BFF] mb-3">
-                About Fusion AI Skill Academy · Varanasi
+                About Nexus AI Skill Academy · Varanasi
               </p>
               <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1020] tracking-tight leading-[1.1] text-balance mb-5">
                 Making practical AI education honest, human, and accessible.
@@ -37,7 +37,7 @@ export function AboutPage() {
                 <ResilientImage
                   src={ACADEMY_CONFIG.assets.aboutVaranasi}
                   alt="Modern educational campus architecture in Varanasi combining warm sandstone and glass"
-                  fallbackTitle="Fusion AI Skill Academy, Varanasi"
+                  fallbackTitle="Nexus AI Skill Academy, Varanasi"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -124,17 +124,17 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Founder & Team Profiles (Editable Placeholders) */}
+      {/* Leadership & Educators */}
       <section className="py-16 lg:py-20 bg-[#F6F8FC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-medium text-[#356BFF] mb-2">Leadership &amp; Educators</p>
             <h2 className="text-3xl font-bold text-[#0B1020] tracking-tight mb-2">
-              People behind the academy
+              How our Varanasi teaching team supports every learner
             </h2>
             <p className="text-sm text-slate-600">
-              Editable profile placeholders below are ready to be updated with verified founder
-              and educator photographs and biographies.
+              Every workshop and offline batch is guided by dedicated roles focused on plain-language
+              teaching, school alignment, and hands-on lab feedback.
             </p>
           </div>
 
@@ -144,22 +144,21 @@ export function AboutPage() {
                 key={member.id}
                 className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col"
               >
-                <div className="aspect-[4/3] bg-slate-100 border-b border-slate-200 flex flex-col items-center justify-center p-6 text-center">
-                  {member.photoUrl ? (
+                {member.photoUrl ? (
+                  <div className="aspect-[4/3] bg-slate-100 border-b border-slate-200">
                     <ResilientImage
                       src={member.photoUrl}
                       alt={member.name}
                       className="w-full h-full object-cover"
                     />
-                  ) : (
-                    <>
-                      <User className="w-10 h-10 text-slate-400 mb-2" aria-hidden="true" />
-                      <span className="text-xs text-slate-500">
-                        Editable Photo Placeholder
-                      </span>
-                    </>
-                  )}
-                </div>
+                  </div>
+                ) : (
+                  <div className="px-6 pt-6">
+                    <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#356BFF] flex items-center justify-center">
+                      <User className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                  </div>
+                )}
                 <div className="p-6">
                   <p className="text-xs font-medium text-[#356BFF] mb-1">{member.role}</p>
                   <h3 className="text-lg font-bold text-[#0B1020] mb-2">{member.name}</h3>

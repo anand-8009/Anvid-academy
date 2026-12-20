@@ -99,7 +99,7 @@ export function CopyingVsThinkingStrip() {
             </div>
           </div>
 
-          {/* Right Column: Fusion AI Responsible Learning */}
+          {/* Right Column: Nexus AI Responsible Learning */}
           <div className="bg-[#0B1020] text-white border border-slate-800 rounded-2xl overflow-hidden flex flex-col shadow-lg">
             <div className="px-6 sm:px-8 py-5 bg-[#131C38] border-b border-slate-800 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -108,7 +108,7 @@ export function CopyingVsThinkingStrip() {
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-white">
-                    Fusion AI Responsible Learning
+                    Nexus AI Responsible Learning
                   </h3>
                   <p className="text-xs text-blue-200">Thinking with AI, guided by humans</p>
                 </div>

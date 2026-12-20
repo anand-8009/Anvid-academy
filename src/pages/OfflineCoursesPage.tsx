@@ -282,11 +282,11 @@ export function OfflineCoursesPage() {
 
             <div className="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6">
               <p className="font-mono text-xs text-[#356BFF] mb-2">Schedule &amp; Fees</p>
-              <h3 className="text-lg font-bold text-[#0B1020] mb-2">Editable Cohort Details</h3>
+              <h3 className="text-lg font-bold text-[#0B1020] mb-2">Upcoming Batches &amp; Fees</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                [Placeholder: Upcoming batch start dates, weekday/weekend timings, and fee details
-                will be published here once confirmed. Register an enquiry to receive verified
-                updates first.]
+                Weekday and weekend Varanasi batch dates, seat availability, and fee details are
+                shared directly during your counselling call so you can choose a schedule that fits
+                your college or work routine.
               </p>
             </div>
 

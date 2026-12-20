@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, RotateCcw, Building2, GraduationCap, Briefcase } from 'lucide-react';
+import {
+  useEnquiryDrawer,
+  type OpenEnquiryDrawerOptions,
+} from '../../context/EnquiryDrawerContext';
 
 type RoleId = 'school_leader' | 'college_student' | 'professional';
 
@@ -13,7 +17,7 @@ interface GoalOption {
     title: string;
     summary: string;
     primaryCta: string;
-    primaryHref: string;
+    drawerOptions: OpenEnquiryDrawerOptions;
     secondaryCta: string;
     secondaryHref: string;
   };
@@ -44,7 +48,11 @@ const ROLE_CONFIGS: RoleConfig[] = [
           summary:
             'Let faculty and students experience practical, responsible AI in a single focused session before planning a full term.',
           primaryCta: 'Enquire for Your School',
-          primaryHref: '/schools#enquiry',
+          drawerOptions: {
+            track: 'school',
+            schoolProgramme: 'Introductory AI Awareness Workshop',
+            sourcePage: '/ (Track Selector)',
+          },
           secondaryCta: 'View School Programme',
           secondaryHref: '/schools',
         },
@@ -59,7 +67,11 @@ const ROLE_CONFIGS: RoleConfig[] = [
           summary:
             'A four-stage journey (Understand, Use, Create, Responsible AI) adapted to your timetable, ending with a student showcase.',
           primaryCta: 'Discuss School Partnership',
-          primaryHref: '/schools#enquiry',
+          drawerOptions: {
+            track: 'school',
+            schoolProgramme: '12-Week Structured AI Literacy Programme (Classes 8–10)',
+            sourcePage: '/ (Track Selector)',
+          },
           secondaryCta: 'See 12-Week Structure',
           secondaryHref: '/schools#curriculum',
         },
@@ -74,7 +86,11 @@ const ROLE_CONFIGS: RoleConfig[] = [
           summary:
             'Practical briefings on classroom AI guidelines, student data privacy, deepfakes, and encouraging honest learning habits.',
           primaryCta: 'Request a Briefing',
-          primaryHref: '/schools#enquiry',
+          drawerOptions: {
+            track: 'school',
+            schoolProgramme: 'Teacher Orientation & Parent Awareness Session',
+            sourcePage: '/ (Track Selector)',
+          },
           secondaryCta: 'Explore School Details',
           secondaryHref: '/schools',
         },
@@ -97,7 +113,12 @@ const ROLE_CONFIGS: RoleConfig[] = [
           summary:
             'Build real confidence in plain English—learn prompt frameworks, active study workflows, and responsible fact-checking in Varanasi.',
           primaryCta: 'Ask About Beginner Batch',
-          primaryHref: '/courses/ai-foundations-and-practical-literacy#course-enquiry',
+          drawerOptions: {
+            track: 'individual',
+            courseSlug: 'ai-foundations-and-practical-literacy',
+            enquiryType: 'course_admission',
+            sourcePage: '/ (Track Selector)',
+          },
           secondaryCta: 'View Syllabus',
           secondaryHref: '/courses/ai-foundations-and-practical-literacy',
         },
@@ -112,7 +133,12 @@ const ROLE_CONFIGS: RoleConfig[] = [
           summary:
             'Move past basic chat prompts to design working educational web prototypes, clean data summaries, and repeatable workflows.',
           primaryCta: 'Ask About Intermediate Batch',
-          primaryHref: '/courses/ai-builder-no-code-and-workflows#course-enquiry',
+          drawerOptions: {
+            track: 'individual',
+            courseSlug: 'ai-builder-no-code-and-workflows',
+            enquiryType: 'course_admission',
+            sourcePage: '/ (Track Selector)',
+          },
           secondaryCta: 'View Syllabus',
           secondaryHref: '/courses/ai-builder-no-code-and-workflows',
         },
@@ -127,7 +153,12 @@ const ROLE_CONFIGS: RoleConfig[] = [
           summary:
             'Mentor-guided studio track focused on structured multi-step workflows, grounding outputs in verified sources, and reliability checks.',
           primaryCta: 'Enquire for Capstone Studio',
-          primaryHref: '/courses/applied-ai-systems-and-agentic-workflows#course-enquiry',
+          drawerOptions: {
+            track: 'individual',
+            courseSlug: 'applied-ai-systems-and-agentic-workflows',
+            enquiryType: 'counselling_call',
+            sourcePage: '/ (Track Selector)',
+          },
           secondaryCta: 'View Syllabus',
           secondaryHref: '/courses/applied-ai-systems-and-agentic-workflows',
         },
@@ -150,7 +181,12 @@ const ROLE_CONFIGS: RoleConfig[] = [
           summary:
             'Turn everyday reporting, meeting summaries, and research notes into structured, privacy-safe workflows you control.',
           primaryCta: 'Enquire for Upcoming Batch',
-          primaryHref: '/courses/ai-foundations-and-practical-literacy#course-enquiry',
+          drawerOptions: {
+            track: 'individual',
+            courseSlug: 'ai-foundations-and-practical-literacy',
+            enquiryType: 'counselling_call',
+            sourcePage: '/ (Track Selector)',
+          },
           secondaryCta: 'View Syllabus',
           secondaryHref: '/courses/ai-foundations-and-practical-literacy',
         },
@@ -165,7 +201,12 @@ const ROLE_CONFIGS: RoleConfig[] = [
           summary:
             'Create practical web pages, clean spreadsheet insights, and multi-step workflows with clear human review checkpoints.',
           primaryCta: 'Enquire for Upcoming Batch',
-          primaryHref: '/courses/ai-builder-no-code-and-workflows#course-enquiry',
+          drawerOptions: {
+            track: 'individual',
+            courseSlug: 'ai-builder-no-code-and-workflows',
+            enquiryType: 'counselling_call',
+            sourcePage: '/ (Track Selector)',
+          },
           secondaryCta: 'View Syllabus',
           secondaryHref: '/courses/ai-builder-no-code-and-workflows',
         },
@@ -180,7 +221,12 @@ const ROLE_CONFIGS: RoleConfig[] = [
           summary:
             'Build grounded domain assistants and structured automation blueprints tailored to real operational or community problems.',
           primaryCta: 'Book Counselling Call',
-          primaryHref: '/courses/applied-ai-systems-and-agentic-workflows#course-enquiry',
+          drawerOptions: {
+            track: 'individual',
+            courseSlug: 'applied-ai-systems-and-agentic-workflows',
+            enquiryType: 'counselling_call',
+            sourcePage: '/ (Track Selector)',
+          },
           secondaryCta: 'View Syllabus',
           secondaryHref: '/courses/applied-ai-systems-and-agentic-workflows',
         },
@@ -190,6 +236,7 @@ const ROLE_CONFIGS: RoleConfig[] = [
 ];
 
 export function TrackSelector() {
+  const { openDrawer } = useEnquiryDrawer();
   const [selectedRole, setSelectedRole] = useState<RoleId | null>(null);
   const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
 
@@ -352,13 +399,14 @@ export function TrackSelector() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <Link
-                  to={activeGoal.recommendation.primaryHref}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors whitespace-nowrap"
+                <button
+                  type="button"
+                  onClick={() => openDrawer(activeGoal.recommendation.drawerOptions)}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>{activeGoal.recommendation.primaryCta}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
+                </button>
                 <Link
                   to={activeGoal.recommendation.secondaryHref}
                   className="inline-flex items-center justify-center px-4 py-3 text-sm font-medium text-slate-200 border border-slate-700 rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap"

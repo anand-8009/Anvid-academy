@@ -52,7 +52,7 @@ export function SeoHead({
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    const scriptId = 'fusion-structured-data';
+    const scriptId = 'nexus-structured-data';
     const existingScript = document.getElementById(scriptId);
     if (existingScript) {
       existingScript.remove();

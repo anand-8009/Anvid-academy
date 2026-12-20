@@ -15,8 +15,8 @@ export function LegalPage({ mode }: LegalPageProps) {
         title={isPrivacy ? 'Privacy Policy' : 'Terms of Use'}
         description={
           isPrivacy
-            ? 'Privacy practices, enquiry data handling, and consent details for Fusion AI Skill Academy.'
-            : 'Terms of use and educational disclaimers for Fusion AI Skill Academy.'
+            ? 'Privacy practices, enquiry data handling, and consent details for Nexus AI Skill Academy.'
+            : 'Terms of use and educational disclaimers for Nexus AI Skill Academy.'
         }
         path={isPrivacy ? '/privacy-policy' : '/terms'}
       />
@@ -24,7 +24,7 @@ export function LegalPage({ mode }: LegalPageProps) {
       <section className="bg-white border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <p className="text-xs font-medium text-[#356BFF] mb-2">
-            Legal Information · Editable Draft
+            Legal &amp; Transparency · {ACADEMY_CONFIG.name}
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight mb-4">
             {isPrivacy ? 'Privacy Policy' : 'Terms of Use'}
@@ -89,10 +89,17 @@ export function LegalPage({ mode }: LegalPageProps) {
                   5. Contact for Privacy Requests
                 </h2>
                 <p>
-                  Privacy Grievance Contact:{' '}
-                  {ACADEMY_CONFIG.publicEmail ||
-                    '[Editable Placeholder: Add official privacy@ email address before publication]'}
-                  . You may also reach us through the{' '}
+                  {ACADEMY_CONFIG.publicEmail ? (
+                    <>
+                      Privacy Grievance Contact: <strong>{ACADEMY_CONFIG.publicEmail}</strong>. You
+                      may also reach us through the{' '}
+                    </>
+                  ) : (
+                    <>
+                      To request access to, correction of, or deletion of your enquiry details,
+                      please submit a request through the{' '}
+                    </>
+                  )}
                   <Link to="/contact" className="text-[#356BFF] hover:underline">
                     Contact page
                   </Link>

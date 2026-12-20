@@ -13,6 +13,7 @@ interface CourseEnquiryFormProps {
   heading?: string;
   description?: string;
   ctaLabel?: string;
+  variant?: 'card' | 'drawer';
 }
 
 const LEARNER_PROFILES = [
@@ -30,6 +31,7 @@ export function CourseEnquiryForm({
   heading = 'Enquire About Upcoming Batches & Counselling',
   description = 'Share your learning goals below. After submitting, our Varanasi team connects with you to clarify batch timings, fees, and whether Beginner or Intermediate fits best.',
   ctaLabel = 'Ask About Upcoming Batches',
+  variant = 'card',
 }: CourseEnquiryFormProps) {
   const mountedAtRef = useRef<number>(Date.now());
   const [honeypot, setHoneypot] = useState('');
@@ -113,14 +115,21 @@ export function CourseEnquiryForm({
   }
 
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello Fusion AI Skill Academy, I am ${form.fullName || 'interested in learning AI'} (${
+    `Hello Nexus AI Skill Academy, I am ${form.fullName || 'interested in learning AI'} (${
       form.courseTitle
     }) and would like details about upcoming offline batches in Varanasi.`
   );
 
   if (submittedId) {
     return (
-      <div role="status" className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+      <div
+        role="status"
+        className={
+          variant === 'drawer'
+            ? 'py-2'
+            : 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-8'
+        }
+      >
         <div className="flex items-start gap-3 mb-4">
           <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
@@ -166,12 +175,18 @@ export function CourseEnquiryForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5"
+      className={
+        variant === 'drawer'
+          ? 'space-y-4'
+          : 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5'
+      }
     >
-      <div>
-        <h3 className="text-xl font-bold text-[#0B1020] tracking-tight">{heading}</h3>
-        <p className="text-sm text-slate-600 mt-1">{description}</p>
-      </div>
+      {variant === 'card' && (
+        <div>
+          <h3 className="text-xl font-bold text-[#0B1020] tracking-tight">{heading}</h3>
+          <p className="text-sm text-slate-600 mt-1">{description}</p>
+        </div>
+      )}
 
       {/* Honeypot */}
       <div className="hidden" aria-hidden="true">

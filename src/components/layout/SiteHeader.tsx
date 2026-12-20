@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { ACADEMY_CONFIG } from '../../data/academyConfig';
 import { ResilientImage } from '../ui/ResilientImage';
+import { useEnquiryDrawer } from '../../context/EnquiryDrawerContext';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { openDrawer } = useEnquiryDrawer();
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
@@ -28,8 +30,8 @@ export function SiteHeader() {
           <div className="w-9 h-9 rounded-xl overflow-hidden border border-slate-200 bg-[#0B1020] shadow-sm group-hover:scale-105 transition-transform">
             <ResilientImage
               src={ACADEMY_CONFIG.assets.logoEmblem}
-              alt="Fusion AI Skill Academy Logo Emblem"
-              fallbackTitle="FA"
+              alt="Nexus AI Skill Academy Logo Emblem"
+              fallbackTitle="NA"
               className="w-full h-full object-cover"
             />
           </div>
@@ -63,12 +65,13 @@ export function SiteHeader() {
 
         {/* Zone 3: Single primary action + Mobile toggle */}
         <div className="flex items-center gap-3 shrink-0">
-          <Link
-            to="/contact"
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors whitespace-nowrap shrink-0"
+          <button
+            type="button"
+            onClick={() => openDrawer()}
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Enquire Now
-          </Link>
+          </button>
 
           <button
             type="button"
@@ -107,13 +110,16 @@ export function SiteHeader() {
             </NavLink>
           ))}
           <div className="pt-2">
-            <Link
-              to="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="block w-full text-center px-4 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openDrawer();
+              }}
+              className="block w-full text-center px-4 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors cursor-pointer"
             >
               Enquire Now
-            </Link>
+            </button>
           </div>
         </div>
       )}

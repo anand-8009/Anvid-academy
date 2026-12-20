@@ -175,7 +175,7 @@ export function AdminPage() {
     <>
       <SeoHead
         title="Academy Console"
-        description="Restricted administrative console for Fusion AI Skill Academy enquiries and content."
+        description="Restricted administrative console for Nexus AI Skill Academy enquiries and content."
         path="/admin"
       />
 
@@ -211,7 +211,7 @@ export function AdminPage() {
               <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h1 className="text-2xl font-bold text-[#0B1020]">
-                    Fusion AI Skill Academy Console
+                    Nexus AI Skill Academy Console
                   </h1>
                   <p className="text-xs text-slate-500 mt-1">
                     Signed in as {user.email}

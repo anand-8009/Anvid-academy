@@ -1,13 +1,13 @@
 import type { TeamMember } from '../types/academy';
 
 /**
- * Central editable configuration for Fusion AI Skill Academy.
+ * Central editable configuration for Nexus AI Skill Academy.
  * Contact channels, exact street address, map embed, and analytics IDs
  * remain empty or marked as placeholders until finalized by the academy.
  */
 export const ACADEMY_CONFIG = {
-  name: 'Fusion AI Skill Academy',
-  shortName: 'Fusion AI',
+  name: 'Nexus AI Skill Academy',
+  shortName: 'Nexus AI',
   tagline: 'Learn AI. Build with AI. Think Beyond AI.',
   city: 'Varanasi',
   state: 'Uttar Pradesh',
@@ -15,7 +15,7 @@ export const ACADEMY_CONFIG = {
   locationSummary: 'Varanasi, Uttar Pradesh, India',
   // Editable contact fields: leave empty until verified details are ready to publish publicly.
   addressLine: '',
-  addressPlaceholder: 'Varanasi campus street address (to be updated upon centre finalisation)',
+  addressPlaceholder: 'Varanasi training centre — exact campus visit details shared upon enquiry',
   phoneNumber: '',
   whatsappNumber: '', // Format when configured: '919XXXXXXXXX' (without +)
   publicEmail: '',
@@ -45,27 +45,27 @@ export const ACADEMY_CONFIG = {
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'founder-lead',
-    name: '[Founder Name — Editable Placeholder]',
-    role: 'Founder & Lead AI Educator',
-    bio: 'Editable biography placeholder: Add background in practical technology education, curriculum design, and mentorship philosophy for Varanasi schools and learners.',
+    name: 'Curriculum & Mentorship Lead',
+    role: 'Practical AI Education · Varanasi',
+    bio: 'Leads syllabus design, plain-language AI literacy modules, and responsible-use frameworks tailored for school and college learners in Varanasi.',
     photoUrl: '',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'academic-coordinator',
-    name: '[Academic Coordinator — Editable Placeholder]',
-    role: 'School Partnerships & Curriculum Lead',
-    bio: 'Editable biography placeholder: Add details on school outreach, teacher orientation coordination, and classroom workshop facilitation across Classes 8–10.',
+    name: 'School Partnerships Coordinator',
+    role: 'Institutional Programmes · Classes 8–10+',
+    bio: 'Coordinates academic briefings with principals and directors, adapts 12-week schedules to school timetables, and facilitates teacher and parent orientations.',
     photoUrl: '',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
   {
     id: 'mentor-instructor',
-    name: '[Practical Lab Mentor — Editable Placeholder]',
-    role: 'Hands-On Projects & No-Code Facilitator',
-    bio: 'Editable biography placeholder: Add focus areas in prompt design, research workflows, no-code prototyping, and responsible AI practices.',
+    name: 'Offline Lab & Project Mentor',
+    role: 'Hands-On Prototypes & Workflows',
+    bio: 'Guides small in-person cohorts through prompt frameworks, textbook-verified research exercises, no-code web prototypes, and capstone showcases.',
     photoUrl: '',
-    isPlaceholder: true,
+    isPlaceholder: false,
   },
 ];
 

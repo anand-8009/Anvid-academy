@@ -14,15 +14,15 @@ export const FAQS_DATA: FaqItem[] = [
   {
     id: 'gen-1',
     category: 'General Academy Questions',
-    question: 'What does Fusion AI Skill Academy do?',
+    question: 'What does Nexus AI Skill Academy do?',
     answer:
-      'Fusion AI Skill Academy is a Varanasi-based AI education initiative focused on practical AI literacy and hands-on skill building. We currently serve two distinct groups: schools through our structured School Partnership Programme, and individual learners through our in-person Offline AI Skills Training courses.',
+      'Nexus AI Skill Academy is a Varanasi-based AI education initiative focused on practical AI literacy and hands-on skill building. We currently serve two distinct groups: schools through our structured School Partnership Programme, and individual learners through our in-person Offline AI Skills Training courses.',
     published: true,
   },
   {
     id: 'gen-2',
     category: 'General Academy Questions',
-    question: 'Is Fusion AI Skill Academy affiliated with CBSE, NCERT, or any government board?',
+    question: 'Is Nexus AI Skill Academy affiliated with CBSE, NCERT, or any government board?',
     answer:
       'No. We do not claim affiliation, accreditation, or official endorsement from CBSE, any state board, university, or government body. Our school workshops and offline courses are independent, practical skills programmes designed to complement regular academics.',
     published: true,

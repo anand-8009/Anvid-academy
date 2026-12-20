@@ -8,6 +8,7 @@ interface SchoolEnquiryFormProps {
   sourcePage: string;
   defaultProgramme?: string;
   ctaLabel?: string;
+  variant?: 'card' | 'drawer';
 }
 
 const PROGRAMME_OPTIONS = [
@@ -30,6 +31,7 @@ export function SchoolEnquiryForm({
   sourcePage,
   defaultProgramme = PROGRAMME_OPTIONS[1],
   ctaLabel = 'Discuss an AI Programme for Your School',
+  variant = 'card',
 }: SchoolEnquiryFormProps) {
   const mountedAtRef = useRef<number>(Date.now());
   const [honeypot, setHoneypot] = useState('');
@@ -91,7 +93,7 @@ export function SchoolEnquiryForm({
   }
 
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello Fusion AI Skill Academy, I am ${form.contactPersonName || 'from a school'} (${
+    `Hello Nexus AI Skill Academy, I am ${form.contactPersonName || 'from a school'} (${
       form.schoolName || 'School Partnership'
     }) and would like to discuss bringing practical AI education to our school.`
   );
@@ -100,7 +102,11 @@ export function SchoolEnquiryForm({
     return (
       <div
         role="status"
-        className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8"
+        className={
+          variant === 'drawer'
+            ? 'py-2'
+            : 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-8'
+        }
       >
         <div className="flex items-start gap-3 mb-4">
           <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
@@ -147,17 +153,23 @@ export function SchoolEnquiryForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5"
+      className={
+        variant === 'drawer'
+          ? 'space-y-4'
+          : 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5'
+      }
     >
-      <div>
-        <h3 className="text-xl font-bold text-[#0B1020] tracking-tight">
-          Request a School Partnership Discussion
-        </h3>
-        <p className="text-sm text-slate-600 mt-1">
-          Share your school details below. After submission, we prepare a brief walkthrough adapted
-          to your grade levels and timetable.
-        </p>
-      </div>
+      {variant === 'card' && (
+        <div>
+          <h3 className="text-xl font-bold text-[#0B1020] tracking-tight">
+            Request a School Partnership Discussion
+          </h3>
+          <p className="text-sm text-slate-600 mt-1">
+            Share your school details below. After submission, we prepare a brief walkthrough adapted
+            to your grade levels and timetable.
+          </p>
+        </div>
+      )}
 
       {/* Honeypot field hidden from human users */}
       <div className="hidden" aria-hidden="true">

@@ -17,8 +17,8 @@ export function CourseSyllabusBrochure() {
 
   const isSingle = selectedCourses.length === 1;
   const docTitle = isSingle
-    ? `Fusion-AI-Syllabus-${selectedCourses[0].level}`
-    : 'Fusion-AI-Offline-Courses-Syllabus';
+    ? `Nexus-AI-Syllabus-${selectedCourses[0].level}`
+    : 'Nexus-AI-Offline-Courses-Syllabus';
 
   const backTo = isSingle ? `/courses/${selectedCourses[0].slug}` : '/courses';
   const backLabel = isSingle ? `Back to ${selectedCourses[0].level} Track` : 'Back to Offline Courses';
@@ -58,10 +58,10 @@ export function CourseSyllabusBrochure() {
       <SeoHead
         title={
           isSingle
-            ? `${selectedCourses[0].title} – Syllabus Sheet | Fusion AI Skill Academy`
-            : 'Offline AI Courses Syllabus Sheet – Fusion AI Skill Academy'
+            ? `${selectedCourses[0].title} – Syllabus Sheet | Nexus AI Skill Academy`
+            : 'Offline AI Courses Syllabus Sheet – Nexus AI Skill Academy'
         }
-        description="Printable A4 course syllabus sheet covering modules, learning outcomes, prerequisites, and hands-on projects for Fusion AI Skill Academy in Varanasi."
+        description="Printable A4 course syllabus sheet covering modules, learning outcomes, prerequisites, and hands-on projects for Nexus AI Skill Academy in Varanasi."
         path="/brochure/course-syllabus"
       />
 
@@ -71,8 +71,8 @@ export function CourseSyllabusBrochure() {
         documentTitle={docTitle}
         whatsappMessage={
           isSingle
-            ? `Sharing the syllabus sheet for ${selectedCourses[0].title} (${selectedCourses[0].level} Track) at Fusion AI Skill Academy, Varanasi:`
-            : 'Sharing the Offline AI Courses Syllabus Sheet from Fusion AI Skill Academy, Varanasi (Beginner, Intermediate & Advanced tracks):'
+            ? `Sharing the syllabus sheet for ${selectedCourses[0].title} (${selectedCourses[0].level} Track) at Nexus AI Skill Academy, Varanasi:`
+            : 'Sharing the Offline AI Courses Syllabus Sheet from Nexus AI Skill Academy, Varanasi (Beginner, Intermediate & Advanced tracks):'
         }
         filterControls={filterControls}
       />
@@ -98,7 +98,7 @@ export function CourseSyllabusBrochure() {
                 <div className="pb-5 mb-6 border-b border-slate-200">
                   <div className="flex items-center justify-between gap-4 mb-3">
                     <p className="text-xs font-semibold text-[#0B1020]">
-                      Fusion AI Skill Academy · Varanasi
+                      Nexus AI Skill Academy · Varanasi
                     </p>
                     <p className="text-xs font-semibold text-[#356BFF]">
                       Course Syllabus · {course.level} Track
