@@ -12,7 +12,7 @@ export function ResilientImage({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Nexus AI Skill Academy',
+  fallbackTitle = 'Anvid',
 }: ResilientImageProps) {
   const [failed, setFailed] = useState(false);
 

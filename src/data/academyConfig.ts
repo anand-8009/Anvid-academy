@@ -1,13 +1,13 @@
 import type { TeamMember } from '../types/academy';
 
 /**
- * Central editable configuration for Nexus AI Skill Academy.
+ * Central editable configuration for Anvid.
  * Contact channels, exact street address, map embed, and analytics IDs
  * remain empty or marked as placeholders until finalized by the academy.
  */
 export const ACADEMY_CONFIG = {
-  name: 'Nexus AI Skill Academy',
-  shortName: 'Nexus AI',
+  name: 'Anvid',
+  shortName: 'Anvid',
   tagline: 'Learn AI. Build with AI. Think Beyond AI.',
   city: 'Varanasi',
   state: 'Uttar Pradesh',

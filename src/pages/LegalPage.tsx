@@ -15,8 +15,8 @@ export function LegalPage({ mode }: LegalPageProps) {
         title={isPrivacy ? 'Privacy Policy' : 'Terms of Use'}
         description={
           isPrivacy
-            ? 'Privacy practices, enquiry data handling, and consent details for Nexus AI Skill Academy.'
-            : 'Terms of use and educational disclaimers for Nexus AI Skill Academy.'
+            ? 'Privacy practices, enquiry data handling, and consent details for Anvid.'
+            : 'Terms of use and educational disclaimers for Anvid.'
         }
         path={isPrivacy ? '/privacy-policy' : '/terms'}
       />

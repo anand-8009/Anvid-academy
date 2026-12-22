@@ -57,7 +57,7 @@ function cleanStr(val: unknown, maxLen: number): string {
 async function sendAcademyNotificationEmail(subject: string, lines: string[]): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const toEmail = process.env.ACADEMY_NOTIFICATION_EMAIL;
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Nexus AI Skill Academy <onboarding@resend.dev>';
+  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Anvid <onboarding@resend.dev>';
 
   if (!apiKey || !toEmail) {
     return false;
@@ -135,7 +135,7 @@ app.post('/api/enquiries/school', async (req: Request, res: Response) => {
   const emailDispatched = await sendAcademyNotificationEmail(
     `[School Partnership Lead] ${schoolName} (${city})`,
     [
-      'New School Partnership Enquiry — Nexus AI Skill Academy',
+      'New School Partnership Enquiry — Anvid',
       `School: ${schoolName}`,
       `Contact Person: ${contactPersonName} (${designation})`,
       `Email: ${email}`,
@@ -201,7 +201,7 @@ app.post('/api/enquiries/individual', async (req: Request, res: Response) => {
   const emailDispatched = await sendAcademyNotificationEmail(
     `[Individual Enquiry] ${fullName} – ${courseTitle}`,
     [
-      'New Individual Course Enquiry — Nexus AI Skill Academy',
+      'New Individual Course Enquiry — Anvid',
       `Learner Name: ${fullName}`,
       `Background: ${learnerProfile}`,
       `Course / Focus: ${courseTitle} (${courseSlug})`,
@@ -303,7 +303,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Nexus AI Skill Academy server listening on http://0.0.0.0:${PORT}`);
+    console.log(`Anvid server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

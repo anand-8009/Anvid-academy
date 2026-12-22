@@ -1,4 +1,4 @@
-# Security Specification — Fusion AI Skill Academy
+# Security Specification — Anvid
 
 ## 1. Data Invariants
 1. **Default-Deny Baseline**: Every unmapped path under `/databases/{database}/documents` is denied for all reads and writes.

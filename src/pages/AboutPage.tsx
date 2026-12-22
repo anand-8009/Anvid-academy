@@ -9,7 +9,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title="About Us – Our Mission & Philosophy in Varanasi"
-        description="Learn why Nexus AI Skill Academy started in Varanasi, our hands-on teaching philosophy, and our vision for practical, responsible AI education."
+        description="Learn why Anvid started in Varanasi, our hands-on teaching philosophy, and our vision for practical, responsible AI education."
         path="/about"
       />
 
@@ -19,7 +19,7 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6">
               <p className="text-xs font-medium text-[#356BFF] mb-3">
-                About Nexus AI Skill Academy · Varanasi
+                About Anvid · Varanasi
               </p>
               <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1020] tracking-tight leading-[1.1] text-balance mb-5">
                 Making practical AI education honest, human, and accessible.
@@ -37,7 +37,7 @@ export function AboutPage() {
                 <ResilientImage
                   src={ACADEMY_CONFIG.assets.aboutVaranasi}
                   alt="Modern educational campus architecture in Varanasi combining warm sandstone and glass"
-                  fallbackTitle="Nexus AI Skill Academy, Varanasi"
+                  fallbackTitle="Anvid, Varanasi"
                   className="w-full h-full object-cover"
                 />
               </div>

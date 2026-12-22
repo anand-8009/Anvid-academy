@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand summary */}
           <div>
-            <p className="font-display text-lg font-bold text-white tracking-tight mb-3">
+            <p className="font-display text-2xl font-extrabold text-white tracking-tight mb-3">
               {ACADEMY_CONFIG.name}
             </p>
             <p className="text-sm text-slate-300 leading-relaxed mb-4">

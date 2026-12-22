@@ -52,7 +52,7 @@ export function SeoHead({
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    const scriptId = 'nexus-structured-data';
+    const scriptId = 'anvid-structured-data';
     const existingScript = document.getElementById(scriptId);
     if (existingScript) {
       existingScript.remove();

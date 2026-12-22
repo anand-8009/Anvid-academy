@@ -74,7 +74,7 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Nexus AI Skill Academy – Practical AI Education in Varanasi"
+        title="Anvid – Practical AI Education in Varanasi"
         description="Learn AI. Build with AI. Think Beyond AI. Practical AI education in Varanasi for schools, college students, and professionals."
         path="/"
         structuredData={{
@@ -159,7 +159,7 @@ export function HomePage() {
                   <ResilientImage
                     src={ACADEMY_CONFIG.assets.heroStudio}
                     alt="Students collaborating in Varanasi AI learning studio"
-                    fallbackTitle="Nexus AI Skill Academy Studio"
+                    fallbackTitle="Anvid Studio"
                     className="w-full h-full object-cover aspect-[4/3] transform group-hover:scale-102 transition duration-700"
                   />
                 </div>

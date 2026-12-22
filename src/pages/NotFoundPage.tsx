@@ -6,7 +6,7 @@ export function NotFoundPage() {
     <>
       <SeoHead
         title="Page Not Found"
-        description="The requested page could not be found on Nexus AI Skill Academy."
+        description="The requested page could not be found on Anvid."
         path="/404"
       />
       <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto text-center">

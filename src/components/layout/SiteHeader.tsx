@@ -27,15 +27,15 @@ export function SiteHeader() {
           to="/"
           className="flex items-center gap-3 text-[#0B1020] whitespace-nowrap shrink-0 group"
         >
-          <div className="w-9 h-9 rounded-xl overflow-hidden border border-slate-200 bg-[#0B1020] shadow-sm group-hover:scale-105 transition-transform">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-slate-200 bg-[#0B1020] shadow-sm group-hover:scale-105 transition-transform">
             <ResilientImage
               src={ACADEMY_CONFIG.assets.logoEmblem}
-              alt="Nexus AI Skill Academy Logo Emblem"
-              fallbackTitle="NA"
+              alt="Anvid Logo Emblem"
+              fallbackTitle="A"
               className="w-full h-full object-cover"
             />
           </div>
-          <span className="text-base sm:text-lg font-bold tracking-tight">
+          <span className="font-display text-xl sm:text-2xl font-extrabold tracking-tight">
             {ACADEMY_CONFIG.name}
           </span>
         </Link>

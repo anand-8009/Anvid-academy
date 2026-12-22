@@ -5,14 +5,14 @@ export function WhatsAppFloat() {
   const [hovered, setHovered] = useState(false);
 
   const href = buildWhatsAppUrl(
-    'Hello Nexus AI Skill Academy, I would like to enquire about your AI programmes in Varanasi.'
+    'Hello Anvid, I would like to enquire about your AI programmes in Varanasi.'
   );
 
   // If no number configured yet, still show the button but point to a wa.me generic link
   const finalHref =
     href ??
     `https://wa.me/?text=${encodeURIComponent(
-      'Hello Nexus AI Skill Academy, I would like to enquire about your AI programmes in Varanasi.'
+      'Hello Anvid, I would like to enquire about your AI programmes in Varanasi.'
     )}`;
 
   const isConfigured = Boolean(ACADEMY_CONFIG.whatsappNumber);

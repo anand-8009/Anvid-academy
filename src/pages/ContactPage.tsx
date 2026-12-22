@@ -9,7 +9,7 @@ export function ContactPage() {
   const [enquiryTrack, setEnquiryTrack] = useState<'individual' | 'school'>('individual');
   const hasContactDetails = hasConfiguredContactChannels();
   const whatsappHref = buildWhatsAppUrl(
-    'Hello Nexus AI Skill Academy, I would like to connect regarding your Varanasi AI programmes.'
+    'Hello Anvid, I would like to connect regarding your Varanasi AI programmes.'
   );
 
   const configuredSocials = Object.entries(ACADEMY_CONFIG.socialLinks).filter(([, url]) =>
@@ -19,8 +19,8 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Us – Nexus AI Skill Academy Varanasi"
-        description="Reach out to Nexus AI Skill Academy in Varanasi for school partnership discussions, offline AI courses, or general enquiries."
+        title="Contact Us – Anvid Varanasi"
+        description="Reach out to Anvid in Varanasi for school partnership discussions, offline AI courses, or general enquiries."
         path="/contact"
       />
 
@@ -130,7 +130,7 @@ export function ContactPage() {
             <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
               {ACADEMY_CONFIG.googleMapsEmbedUrl ? (
                 <iframe
-                  title="Nexus AI Skill Academy Varanasi Map"
+                  title="Anvid Varanasi Map"
                   src={ACADEMY_CONFIG.googleMapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

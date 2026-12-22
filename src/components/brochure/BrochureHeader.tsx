@@ -15,10 +15,10 @@ export function BrochureHeader({ documentLabel, title, subtitle }: BrochureHeade
             src={ACADEMY_CONFIG.assets.logoEmblem}
             alt={ACADEMY_CONFIG.name}
             referrerPolicy="no-referrer"
-            className="w-10 h-10 object-contain shrink-0"
+            className="w-11 h-11 object-contain shrink-0"
           />
           <div>
-            <p className="text-base font-bold text-[#0B1020] leading-tight">
+            <p className="font-display text-xl font-extrabold text-[#0B1020] tracking-tight leading-tight">
               {ACADEMY_CONFIG.name}
             </p>
             <p className="text-xs text-slate-500 mt-0.5">
