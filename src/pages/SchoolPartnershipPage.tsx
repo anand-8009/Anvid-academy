@@ -1,6 +1,22 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, FileDown } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  FileDown,
+  Building2,
+  GraduationCap,
+  Users,
+  HeartHandshake,
+  Lightbulb,
+  Wrench,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+  Calendar,
+  Award,
+  MessageSquare,
+} from 'lucide-react';
 import { ACADEMY_CONFIG } from '../data/academyConfig';
 import { FAQS_DATA } from '../data/faqsData';
 import {
@@ -14,9 +30,31 @@ import { ResilientImage } from '../components/ui/ResilientImage';
 import { FaqAccordion } from '../components/ui/FaqAccordion';
 import { SchoolEnquiryForm } from '../components/forms/SchoolEnquiryForm';
 
+const STAKEHOLDER_ICONS = [
+  { icon: Building2, color: 'from-blue-500 to-indigo-600' },
+  { icon: Users, color: 'from-violet-500 to-purple-600' },
+  { icon: HeartHandshake, color: 'from-emerald-500 to-teal-600' },
+  { icon: GraduationCap, color: 'from-amber-500 to-orange-600' },
+];
+
+const STAGE_VISUALS = [
+  { icon: Lightbulb, image: ACADEMY_CONFIG.assets.schoolClassroom },
+  { icon: Wrench, image: ACADEMY_CONFIG.assets.courseFoundations },
+  { icon: Rocket, image: ACADEMY_CONFIG.assets.projectsShowcase },
+  { icon: ShieldCheck, image: ACADEMY_CONFIG.assets.resourcesHub },
+];
+
+const WEEK_COLORS = [
+  { bar: 'w-1/4 bg-blue-500', text: 'text-blue-600' },
+  { bar: 'w-2/4 bg-indigo-500', text: 'text-indigo-600' },
+  { bar: 'w-3/4 bg-violet-500', text: 'text-violet-600' },
+  { bar: 'w-full bg-emerald-500', text: 'text-emerald-600' },
+];
+
 export function SchoolPartnershipPage() {
   const [selectedStage, setSelectedStage] = useState(0);
   const schoolFaqs = FAQS_DATA.filter((f) => f.category === 'School Partnership Questions');
+  const activeStageVisual = STAGE_VISUALS[selectedStage] ?? STAGE_VISUALS[0];
 
   return (
     <>
@@ -26,51 +64,43 @@ export function SchoolPartnershipPage() {
         path="/schools"
       />
 
-      {/* Hero */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs font-medium text-[#356BFF] mb-3">
-                School Partnership Programme · Varanasi &amp; Nearby Regions
-              </p>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1020] tracking-tight leading-[1.1] text-balance mb-5">
+      {/* Visual Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#060A17] via-[#0B1020] to-[#131E40] text-white">
+        <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
+                <Building2 className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+                <span>School Partnerships · Classes 8–10+</span>
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
                 Bring Practical AI Education to Your School.
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-7 max-w-xl">
-                We collaborate with school principals, directors, and academic coordinators to
-                introduce structured, age-appropriate AI literacy—starting primarily with Classes
-                8–10 and adaptable to your school calendar.
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-lg">
+                Responsible AI workshops and term-long modules built around your timetable—no
+                disruption to core academics.
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href="#enquiry"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2755D8] transition-colors shadow-lg shadow-blue-500/25 whitespace-nowrap"
                 >
-                  <span>Discuss an AI Programme for Your School</span>
+                  <span>Book a School Briefing</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <Link
                   to="/brochure/school-overview"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#182033] bg-[#F6F8FC] border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 border border-white/20 rounded-xl hover:bg-white/20 transition-colors whitespace-nowrap"
                 >
-                  <FileDown className="w-4 h-4 text-[#356BFF]" aria-hidden="true" />
-                  <span>Download School Overview</span>
+                  <FileDown className="w-4 h-4" aria-hidden="true" />
+                  <span>PDF Overview</span>
                 </Link>
               </div>
-              <p className="mt-3 text-xs text-slate-500">
-                Sharing with directors or trustees?{' '}
-                <a
-                  href="#curriculum"
-                  className="font-medium text-[#356BFF] hover:text-[#2755D8] underline underline-offset-2"
-                >
-                  Preview the 12-week structure below
-                </a>
-              </p>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="h-full min-h-[280px] lg:min-h-[400px] rounded-2xl overflow-hidden border border-slate-200">
+              <div className="rounded-3xl overflow-hidden border border-white/20 shadow-2xl aspect-[16/10]">
                 <ResilientImage
                   src={ACADEMY_CONFIG.assets.schoolClassroom}
                   alt="Educator guiding high school students during a practical classroom AI session"
@@ -84,197 +114,262 @@ export function SchoolPartnershipPage() {
       </section>
 
       {/* Stakeholders Benefit Grid */}
-      <section className="py-16 lg:py-20 bg-[#F6F8FC] border-b border-slate-200">
+      <section className="py-16 bg-[#F6F8FC] bg-dot-light border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">Designed for the Whole School</p>
-            <h2 className="text-3xl font-bold text-[#0B1020] tracking-tight text-balance">
-              Clear value for management, teachers, parents, and students.
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+              For the Whole School
+            </p>
+            <h2 className="text-3xl font-extrabold text-[#0B1020] tracking-tight">
+              Designed for leaders, teachers, parents &amp; students.
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {STAKEHOLDER_VALUES.map((card) => (
-              <div key={card.title} className="bg-white border border-slate-200 rounded-2xl p-6">
-                <h3 className="text-base font-bold text-[#0B1020] mb-3">{card.title}</h3>
-                <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                  {card.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-[#356BFF] shrink-0 mt-1" aria-hidden="true" />
+            {STAKEHOLDER_VALUES.map((card, idx) => {
+              const meta = STAKEHOLDER_ICONS[idx] ?? STAKEHOLDER_ICONS[0];
+              const Icon = meta.icon;
+              return (
+                <div
+                  key={card.title}
+                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
+                >
+                  <div
+                    className={`w-11 h-11 rounded-xl bg-gradient-to-br ${meta.color} text-white flex items-center justify-center shadow-sm mb-4`}
+                  >
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#0B1020] mb-3">{card.title}</h3>
+                  <ul className="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {card.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2">
+                        <Check className="w-4 h-4 text-[#356BFF] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive 4-Stage Student Journey with Dynamic Visual Photo */}
+      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+              Student Journey
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight">
+              4 progressive stages
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-5 space-y-3 flex flex-col justify-center">
+              {FOUR_STAGES.map((stage, idx) => {
+                const Icon = (STAGE_VISUALS[idx] ?? STAGE_VISUALS[0]).icon;
+                const isSelected = selectedStage === idx;
+                return (
+                  <button
+                    key={stage.stage}
+                    type="button"
+                    onClick={() => setSelectedStage(idx)}
+                    className={`w-full text-left p-5 rounded-2xl border transition-all flex items-center gap-4 cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#0B1020] text-white border-[#0B1020] shadow-lg'
+                        : 'bg-[#F8FAFC] text-[#182033] border-slate-200 hover:border-[#356BFF]/50'
+                    }`}
+                  >
+                    <div
+                      className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                        isSelected ? 'bg-[#356BFF] text-white' : 'bg-white border border-slate-200 text-[#356BFF]'
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <span
+                        className={`block font-mono text-xs mb-0.5 ${
+                          isSelected ? 'text-blue-300' : 'text-[#356BFF]'
+                        }`}
+                      >
+                        {stage.stage}
+                      </span>
+                      <span className="block text-base font-bold">{stage.title}</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="lg:col-span-7 bg-[#F8FAFC] border border-slate-200 rounded-3xl overflow-hidden shadow-sm flex flex-col">
+              <div className="relative aspect-[16/8] overflow-hidden bg-slate-900">
+                <ResilientImage
+                  src={activeStageVisual.image}
+                  alt={FOUR_STAGES[selectedStage].title}
+                  fallbackTitle={FOUR_STAGES[selectedStage].title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/80 via-[#0B1020]/20 to-transparent" />
+                <div className="absolute bottom-4 left-6 right-6">
+                  <p className="font-mono text-xs text-blue-300 mb-1">
+                    {FOUR_STAGES[selectedStage].stage}
+                  </p>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+                    {FOUR_STAGES[selectedStage].title}
+                  </h3>
+                </div>
+              </div>
+              <div className="p-7 sm:p-8 flex-1">
+                <p className="text-base text-slate-700 font-medium mb-5">
+                  {FOUR_STAGES[selectedStage].summary}
+                </p>
+                <ul className="space-y-3">
+                  {FOUR_STAGES[selectedStage].points.map((pt) => (
+                    <li
+                      key={pt}
+                      className="flex items-start gap-2.5 text-sm text-[#182033] bg-white border border-slate-200 rounded-xl px-4 py-3"
+                    >
+                      <Check className="w-4 h-4 text-[#356BFF] shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{pt}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* What Your Students Will Experience (4 Learning Stages) */}
-      <section className="py-16 lg:py-24 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">Student Journey</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1020] tracking-tight text-balance">
-              What Your Students Will Experience
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-2">
-              {FOUR_STAGES.map((stage, idx) => (
-                <button
-                  key={stage.stage}
-                  type="button"
-                  onClick={() => setSelectedStage(idx)}
-                  className={`w-full text-left p-5 rounded-xl border transition-colors cursor-pointer ${
-                    selectedStage === idx
-                      ? 'bg-[#0B1020] text-white border-[#0B1020]'
-                      : 'bg-[#F6F8FC] text-[#182033] border-slate-200 hover:border-slate-300'
-                  }`}
-                >
-                  <span
-                    className={`block font-mono text-xs mb-1 ${
-                      selectedStage === idx ? 'text-[#8B5CF6]' : 'text-[#356BFF]'
-                    }`}
-                  >
-                    {stage.stage}
-                  </span>
-                  <span className="block text-base font-bold">{stage.title}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="lg:col-span-7 bg-[#F6F8FC] border border-slate-200 rounded-2xl p-7 sm:p-10">
-              <p className="font-mono text-xs text-[#356BFF] mb-2">
-                {FOUR_STAGES[selectedStage].stage}
-              </p>
-              <h3 className="text-2xl font-bold text-[#0B1020] mb-3">
-                {FOUR_STAGES[selectedStage].title}
-              </h3>
-              <p className="text-base text-slate-600 leading-relaxed mb-6">
-                {FOUR_STAGES[selectedStage].summary}
-              </p>
-              <ul className="space-y-3">
-                {FOUR_STAGES[selectedStage].points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5 text-sm text-[#182033]">
-                    <Check className="w-4 h-4 text-[#356BFF] shrink-0 mt-1" aria-hidden="true" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Sample 12-Week Adaptable Structure & Offerings */}
+      {/* Sample 12-Week Structure with Visual Progress Bars */}
       <section id="curriculum" className="py-16 lg:py-20 bg-[#F6F8FC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-10">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">
-              Illustrative Curriculum Model
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+              Curriculum Model
             </p>
-            <h2 className="text-3xl font-bold text-[#0B1020] tracking-tight mb-3 text-balance">
-              Sample 12-Week Programme Structure
+            <h2 className="text-3xl font-extrabold text-[#0B1020] tracking-tight mb-2">
+              Sample 12-week roadmap
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
-              This is a sample framework to show how learning builds week by week. The final scope,
-              grade levels, and session schedule are adapted directly to your school’s requirements.
+            <p className="text-sm text-slate-600">
+              Adaptable to your school&apos;s grade levels, lab hours, and calendar.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-            {SAMPLE_12_WEEKS.map((block) => (
-              <div key={block.phase} className="bg-white border border-slate-200 rounded-2xl p-6">
-                <p className="font-mono text-xs text-[#356BFF] mb-1">{block.phase}</p>
-                <h3 className="text-lg font-bold text-[#0B1020] mb-2">{block.focus}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{block.activities}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            {SAMPLE_12_WEEKS.map((block, idx) => {
+              const color = WEEK_COLORS[idx] ?? WEEK_COLORS[0];
+              return (
+                <div
+                  key={block.phase}
+                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"
+                >
+                  <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mb-4">
+                    <div className={`h-full rounded-full ${color.bar}`} />
+                  </div>
+                  <p className={`font-mono text-xs font-semibold mb-1 ${color.text}`}>
+                    {block.phase}
+                  </p>
+                  <h3 className="text-lg font-bold text-[#0B1020] mb-2">{block.focus}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{block.activities}</p>
+                </div>
+              );
+            })}
           </div>
 
-          {/* Introductory Workshops, Activities, Teacher Orientation & Implementation */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6">
-              <h3 className="text-base font-bold text-[#0B1020] mb-2">
-                Introductory AI Awareness Workshop
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Start with a focused 90-minute or half-day orientation workshop for Classes 8–10 so
-                faculty and students experience our practical teaching style before committing to a
-                full term.
-              </p>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-2xl p-6">
-              <h3 className="text-base font-bold text-[#0B1020] mb-2">
-                Measuring Learning Through Projects
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Instead of rote memorization tests, student progress is observed through classroom
-                exercises, critical verification checklists, and a concluding student project
-                showcase.
-              </p>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-2xl p-6">
-              <h3 className="text-base font-bold text-[#0B1020] mb-2">
-                Teacher &amp; Parent Engagement
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Includes optional faculty orientation sessions on classroom AI guidelines and parent
-                awareness conversations on safe digital habits.
-              </p>
-            </div>
+            {[
+              {
+                icon: Sparkles,
+                title: 'Introductory Workshop',
+                text: 'Start with a 90-minute or half-day session before committing to a full term.',
+              },
+              {
+                icon: Award,
+                title: 'Project-Based Showcase',
+                text: 'Students finish with live demos and checklists—not rote tests.',
+              },
+              {
+                icon: Users,
+                title: 'Teacher & Parent Briefings',
+                text: 'Practical safety guidelines for classrooms and home habits.',
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-4"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#356BFF] flex items-center justify-center shrink-0">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-[#0B1020] mb-1">{item.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{item.text}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* School Implementation Process */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
+      {/* Implementation Process */}
+      <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">How We Collaborate</p>
-            <h2 className="text-3xl font-bold text-[#0B1020] tracking-tight">
-              Simple school implementation process
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+              How We Collaborate
+            </p>
+            <h2 className="text-3xl font-extrabold text-[#0B1020] tracking-tight">
+              Launch in 4 easy steps
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {IMPLEMENTATION_STEPS.map((step) => (
-              <div key={step.num} className="bg-[#F6F8FC] border border-slate-200 rounded-xl p-6">
-                <p className="font-mono text-xs font-semibold text-[#356BFF] mb-2">{step.num}</p>
-                <h3 className="text-base font-bold text-[#0B1020] mb-2">{step.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{step.text}</p>
-              </div>
-            ))}
+            {[MessageSquare, Calendar, Users, Award].map((Icon, idx) => {
+              const step = IMPLEMENTATION_STEPS[idx];
+              return (
+                <div
+                  key={step.num}
+                  className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 text-center flex flex-col items-center gap-2.5"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-[#0B1020] text-white flex items-center justify-center shadow-sm mb-1">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <p className="font-mono text-xs font-bold text-[#356BFF]">Step {step.num}</p>
+                  <h3 className="text-base font-bold text-[#0B1020]">{step.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600">{step.text}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* School Management FAQs + Enquiry Form */}
+      {/* Enquiry Form */}
       <section id="enquiry" className="py-16 lg:py-24 bg-[#F6F8FC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <p className="text-xs font-medium text-[#356BFF] mb-2">School Decision Makers</p>
-                <h2 className="text-3xl font-bold text-[#0B1020] tracking-tight mb-3 text-balance">
-                  Let’s discuss an AI programme tailored to your school.
-                </h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-                  Whether you are exploring a single awareness seminar or a full-term practical AI
-                  programme for Classes 8–10, our team is ready to meet in person in Varanasi or on
-                  a scheduled call.
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+                  School Decision Makers
                 </p>
+                <h2 className="text-3xl font-extrabold text-[#0B1020] tracking-tight mb-3 text-balance">
+                  Let&apos;s tailor a programme for your school.
+                </h2>
                 <Link
                   to="/brochure/school-overview"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#356BFF] hover:text-[#2755D8]"
                 >
                   <FileDown className="w-4 h-4" aria-hidden="true" />
-                  <span>Open printable 2-page overview for trustees (PDF)</span>
+                  <span>Open printable 2-page PDF overview</span>
                 </Link>
               </div>
-
               <FaqAccordion items={schoolFaqs} />
             </div>
 

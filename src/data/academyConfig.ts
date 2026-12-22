@@ -39,6 +39,8 @@ export const ACADEMY_CONFIG = {
     projectsShowcase: '/src/assets/images/projects_prototype_showcase_1797582635848.jpg',
     aboutVaranasi: '/src/assets/images/about_academy_varanasi_1797582635199.jpg',
     resourcesHub: '/src/assets/images/resources_learning_hub_1797582634640.jpg',
+    courseFoundations: '/src/assets/images/course_foundations.jpg',
+    projectCreative: '/src/assets/images/project_creative_campaign.jpg',
   },
 } as const;
 

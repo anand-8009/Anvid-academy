@@ -307,14 +307,26 @@ export function PromptComparisonDemo() {
                 <div>
                   <p className="text-xs font-medium text-slate-400 mb-2">Input given to AI</p>
                   <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs sm:text-sm leading-relaxed">
-                    {scenario.structured.parts.map((part) => (
-                      <p key={part.label} className="text-slate-200">
-                        <span className="font-mono text-xs text-blue-400 mr-2">
-                          {part.label}:
-                        </span>
-                        {part.text}
-                      </p>
-                    ))}
+                    {scenario.structured.parts.map((part) => {
+                      const badgeColors: Record<string, string> = {
+                        Context: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
+                        Role: 'bg-violet-500/20 text-violet-300 border-violet-500/30',
+                        Task: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                        Boundaries: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+                      };
+                      const cls =
+                        badgeColors[part.label] ?? 'bg-slate-700 text-slate-200 border-slate-600';
+                      return (
+                        <div key={part.label} className="flex items-start gap-2.5 text-slate-200">
+                          <span
+                            className={`inline-flex px-2 py-0.5 rounded-md border font-mono text-[10px] font-semibold uppercase tracking-wide shrink-0 mt-0.5 ${cls}`}
+                          >
+                            {part.label}
+                          </span>
+                          <span>{part.text}</span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 

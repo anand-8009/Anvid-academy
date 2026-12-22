@@ -1,8 +1,52 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, User } from 'lucide-react';
+import {
+  ArrowRight,
+  User,
+  Target,
+  Sparkles,
+  Laptop,
+  MessageCircle,
+  Eye,
+  Rocket,
+  ShieldCheck,
+  MapPin,
+} from 'lucide-react';
 import { ACADEMY_CONFIG, TEAM_MEMBERS } from '../data/academyConfig';
 import { SeoHead } from '../components/seo/SeoHead';
 import { ResilientImage } from '../components/ui/ResilientImage';
+
+const PRINCIPLES = [
+  {
+    icon: Laptop,
+    title: 'Learn by doing',
+    desc: 'Hands-on exercises on real laptops from day one.',
+    color: 'from-blue-500 to-cyan-500',
+  },
+  {
+    icon: MessageCircle,
+    title: 'Plain English',
+    desc: 'Zero intimidating jargon for non-technical learners.',
+    color: 'from-indigo-500 to-blue-600',
+  },
+  {
+    icon: Eye,
+    title: 'Live demos',
+    desc: 'We test prompts openly—including where AI fails.',
+    color: 'from-violet-500 to-purple-600',
+  },
+  {
+    icon: Rocket,
+    title: 'Projects over hype',
+    desc: 'Build tangible tools, sites, and study guides.',
+    color: 'from-pink-500 to-rose-500',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Responsible AI',
+    desc: 'Privacy, bias checks, and deepfake awareness.',
+    color: 'from-emerald-500 to-teal-600',
+  },
+];
 
 export function AboutPage() {
   return (
@@ -13,27 +57,26 @@ export function AboutPage() {
         path="/about"
       />
 
-      {/* Hero */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      {/* Visual Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#060A17] via-[#0B1020] to-[#131E40] text-white">
+        <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6">
-              <p className="text-xs font-medium text-[#356BFF] mb-3">
-                About Anvid · Varanasi
-              </p>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1020] tracking-tight leading-[1.1] text-balance mb-5">
-                Making practical AI education honest, human, and accessible.
+            <div className="lg:col-span-6 space-y-5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
+                <MapPin className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+                <span>About Anvid · Varanasi</span>
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
+                Practical AI education, built for real people.
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                We started in Varanasi with a straightforward observation: artificial intelligence
-                is changing how students learn and how professionals work, yet local learners are
-                often left choosing between intimidating technical courses and shallow social media
-                hype.
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-lg">
+                Bridging the gap between intimidating tech bootcamps and shallow social-media hype.
               </p>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200">
+              <div className="rounded-3xl overflow-hidden border border-white/20 shadow-2xl aspect-[16/10]">
                 <ResilientImage
                   src={ACADEMY_CONFIG.assets.aboutVaranasi}
                   alt="Modern educational campus architecture in Varanasi combining warm sandstone and glass"
@@ -46,126 +89,116 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Problem & Vision */}
-      <section className="py-16 lg:py-20 bg-[#F6F8FC] border-b border-slate-200">
+      {/* Problem & Vision Visual Split */}
+      <section className="py-16 bg-[#F6F8FC] bg-dot-light border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-white border border-slate-200 rounded-2xl p-8">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">The Problem We Solve</p>
-            <h2 className="text-2xl font-bold text-[#0B1020] mb-4">
-              Closing the gap between awareness and capability.
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-              Millions of students now have AI tools in their pockets, yet few are shown how to
-              think critically about what those tools produce, verify claims, protect privacy, or
-              build meaningful digital projects.
+          <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+              <Target className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">
+              The Problem
             </p>
+            <h2 className="text-2xl font-extrabold text-[#0B1020] mb-3">
+              Awareness without real skill.
+            </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Meanwhile, schools want structured guidance that respects academic honesty rather than
-              encouraging shortcuts.
+              Students have AI in their pockets—yet rarely learn how to fact-check outputs, protect
+              privacy, or build meaningful digital projects.
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-8">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">Our Vision</p>
-            <h2 className="text-2xl font-bold text-[#0B1020] mb-4">
-              Creators and critical thinkers—not passive consumers.
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
-              Our vision is to build a trusted AI learning hub in Varanasi where school students,
-              college learners, and early-career professionals gain practical fluency grounded in
-              real problem-solving.
+          <div className="bg-[#0B1020] text-white border border-slate-800 rounded-3xl p-8 shadow-xl">
+            <div className="w-12 h-12 rounded-2xl bg-[#356BFF] text-white flex items-center justify-center mb-5 shadow-lg shadow-blue-500/30">
+              <Sparkles className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <p className="text-xs font-bold uppercase tracking-wider text-blue-300 mb-1">
+              Our Vision
             </p>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Every session reinforces our core message: <strong>Learn AI. Build with AI. Think Beyond AI.</strong>
+            <h2 className="text-2xl font-extrabold text-white mb-3">
+              Creators, not passive consumers.
+            </h2>
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              A trusted Varanasi learning hub where every learner lives our motto:{' '}
+              <strong className="text-white">Learn AI. Build with AI. Think Beyond AI.</strong>
             </p>
           </div>
         </div>
       </section>
 
-      {/* Teaching Philosophy */}
+      {/* Teaching Philosophy Icon Grid */}
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">Teaching Philosophy</p>
-            <h2 className="text-3xl font-bold text-[#0B1020] tracking-tight">
-              Five principles behind every classroom session.
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+              Teaching Philosophy
+            </p>
+            <h2 className="text-3xl font-extrabold text-[#0B1020] tracking-tight">
+              Five principles behind every lab
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'Learn by doing, not just watching',
-                desc: 'Concepts are paired immediately with hands-on exercises on real laptops and tablets.',
-              },
-              {
-                title: 'Simple, clear language',
-                desc: 'We explain ideas in everyday English so non-technical learners feel welcome from day one.',
-              },
-              {
-                title: 'Real-world demonstrations',
-                desc: 'We test live prompts and workflows openly—including where AI tools make mistakes.',
-              },
-              {
-                title: 'Build projects over collecting certificates',
-                desc: 'Meaningful learning shows up in tangible study systems, research briefs, and web prototypes.',
-              },
-              {
-                title: 'Critical and responsible thinking',
-                desc: 'Privacy, bias, deepfake awareness, and honest attribution sit at the core of our curriculum.',
-              },
-            ].map((item) => (
-              <div key={item.title} className="bg-[#F6F8FC] border border-slate-200 rounded-xl p-6">
-                <h3 className="text-base font-bold text-[#0B1020] mb-2">{item.title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {PRINCIPLES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 text-center flex flex-col items-center gap-3 hover:-translate-y-0.5 hover:shadow-md transition-all"
+                >
+                  <div
+                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center shadow-sm`}
+                  >
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-sm font-bold text-[#0B1020]">{item.title}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Leadership & Educators */}
-      <section className="py-16 lg:py-20 bg-[#F6F8FC] border-b border-slate-200">
+      {/* Team Roles */}
+      <section className="py-16 bg-[#F6F8FC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">Leadership &amp; Educators</p>
-            <h2 className="text-3xl font-bold text-[#0B1020] tracking-tight mb-2">
-              How our Varanasi teaching team supports every learner
-            </h2>
-            <p className="text-sm text-slate-600">
-              Every workshop and offline batch is guided by dedicated roles focused on plain-language
-              teaching, school alignment, and hands-on lab feedback.
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+              Educators
             </p>
+            <h2 className="text-3xl font-extrabold text-[#0B1020] tracking-tight">
+              Dedicated roles guiding every batch
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TEAM_MEMBERS.map((member) => (
-              <div
-                key={member.id}
-                className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col"
-              >
-                {member.photoUrl ? (
-                  <div className="aspect-[4/3] bg-slate-100 border-b border-slate-200">
-                    <ResilientImage
-                      src={member.photoUrl}
-                      alt={member.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                ) : (
-                  <div className="px-6 pt-6">
-                    <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#356BFF] flex items-center justify-center">
-                      <User className="w-5 h-5" aria-hidden="true" />
+            {TEAM_MEMBERS.map((member, idx) => {
+              const gradients = [
+                'from-blue-600 to-indigo-700',
+                'from-violet-600 to-purple-700',
+                'from-emerald-600 to-teal-700',
+              ];
+              return (
+                <div
+                  key={member.id}
+                  className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm flex flex-col"
+                >
+                  <div
+                    className={`h-24 bg-gradient-to-r ${gradients[idx % gradients.length]} relative`}
+                  >
+                    <div className="w-14 h-14 rounded-2xl bg-white text-[#0B1020] border-4 border-white shadow-md flex items-center justify-center absolute -bottom-7 left-6">
+                      <User className="w-6 h-6 text-[#356BFF]" aria-hidden="true" />
                     </div>
                   </div>
-                )}
-                <div className="p-6">
-                  <p className="text-xs font-medium text-[#356BFF] mb-1">{member.role}</p>
-                  <h3 className="text-lg font-bold text-[#0B1020] mb-2">{member.name}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{member.bio}</p>
+                  <div className="p-6 pt-11">
+                    <p className="text-xs font-semibold text-[#356BFF] mb-1">{member.role}</p>
+                    <h3 className="text-lg font-bold text-[#0B1020] mb-2">{member.name}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{member.bio}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -174,24 +207,24 @@ export function AboutPage() {
       <section className="py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <h2 className="text-2xl font-bold text-[#0B1020]">
-              Interested in bringing practical AI learning to your school or career?
+            <h2 className="text-2xl font-extrabold text-[#0B1020]">
+              Ready to explore Anvid?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Explore our dedicated school and individual pathways.
+              Pick the pathway built for your school or personal goals.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               to="/schools"
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0B1020] rounded-lg hover:bg-[#182033]"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0B1020] rounded-xl hover:bg-[#182033]"
             >
               <span>For Schools</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
             <Link
               to="/courses"
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8]"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2755D8]"
             >
               <span>For Individuals</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

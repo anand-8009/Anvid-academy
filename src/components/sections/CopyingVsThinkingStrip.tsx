@@ -1,37 +1,47 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, AlertCircle, X, Check } from 'lucide-react';
+import {
+  ArrowRight,
+  ShieldCheck,
+  AlertCircle,
+  X,
+  Check,
+  BookOpen,
+  Brain,
+  SearchCheck,
+  Lock,
+  Sparkles,
+} from 'lucide-react';
 
-interface ComparisonRow {
-  topic: string;
-  shortcut: string;
-  responsible: string;
-}
-
-const COMPARISON_ROWS: ComparisonRow[] = [
+const COMPARISON_ROWS = [
   {
-    topic: 'Homework & Assignments',
-    shortcut: 'Pastes the question into AI and submits the unedited answer word for word.',
-    responsible: 'Writes their own outline first, then asks AI to critique clarity and spot gaps.',
+    icon: BookOpen,
+    topic: 'Homework',
+    shortcut: 'Copies AI answers word for word.',
+    responsible: 'Drafts own outline, then improves with AI.',
   },
   {
-    topic: 'Study & Exam Prep',
-    shortcut: 'Skims generated summaries passively without testing real understanding.',
-    responsible: 'Uses AI for active recall quizzes and explains concepts back in their own words.',
+    icon: Brain,
+    topic: 'Exam Prep',
+    shortcut: 'Skims passive summaries.',
+    responsible: 'Uses active-recall quizzes to test mastery.',
   },
   {
-    topic: 'Facts & Sources',
-    shortcut: 'Trusts confident-sounding paragraphs blindly—even dates and citations.',
-    responsible: 'Cross-checks key claims against NCERT textbooks, class notes, and primary sources.',
+    icon: SearchCheck,
+    topic: 'Fact-Checking',
+    shortcut: 'Trusts every generated paragraph.',
+    responsible: 'Cross-checks dates & formulas in textbooks.',
   },
   {
+    icon: Lock,
     topic: 'Privacy & Safety',
-    shortcut: 'Uploads personal photos, phone numbers, or school documents into public tools.',
-    responsible: 'Understands data hygiene, deepfakes, bias, and protects private information.',
+    shortcut: 'Uploads personal info into public tools.',
+    responsible: 'Keeps private data safe & spots deepfakes.',
   },
   {
-    topic: 'Learning Outcome',
-    shortcut: 'Shorter effort today, weaker thinking skills when AI is not available.',
-    responsible: 'Stronger independent judgement, clear questioning, and verifiable project work.',
+    icon: Sparkles,
+    topic: 'Long-Term Skill',
+    shortcut: 'Weaker thinking without AI.',
+    responsible: 'Stronger judgment & real project work.',
   },
 ];
 
@@ -40,127 +50,122 @@ export function CopyingVsThinkingStrip() {
     <section
       id="responsible-ai"
       aria-labelledby="responsible-ai-heading"
-      className="py-20 bg-[#F8FAFC] border-b border-slate-200"
+      className="py-16 lg:py-20 bg-[#F8FAFC] border-b border-slate-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-        <div className="max-w-3xl mx-auto text-center mb-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mx-auto text-center mb-10">
           <p className="text-xs font-semibold tracking-wider uppercase text-[#356BFF] mb-2">
-            For Parents &amp; School Principals
+            For Parents &amp; Principals
           </p>
           <h2
             id="responsible-ai-heading"
-            className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight text-balance mb-3"
+            className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight text-balance"
           >
-            “Will AI make students stop thinking?”
+            Shortcut copying vs. real thinking.
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            It depends entirely on how they are taught to use it. Here is the difference between
-            unsupervised shortcut habits and the responsible approach practiced in our classrooms.
-          </p>
         </div>
 
-        {/* Crisp 2-Column Visual Comparison */}
+        {/* Visual Split Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {/* Left Column: Shortcut AI Use */}
-          <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
-            <div className="px-6 sm:px-8 py-5 bg-amber-50/60 border-b border-slate-200 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-white border border-amber-200 text-amber-700 flex items-center justify-center shrink-0">
+          {/* Left: Shortcut */}
+          <div className="bg-white border border-amber-200/80 rounded-3xl overflow-hidden shadow-sm">
+            <div className="px-6 py-5 bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200/60 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                   <AlertCircle className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#0B1020]">
-                    Shortcut AI Use
-                  </h3>
-                  <p className="text-xs text-slate-600">Copying answers without guidance</p>
+                  <h3 className="text-lg font-bold text-[#0B1020]">Shortcut AI Use</h3>
+                  <p className="text-xs text-amber-800/80">What we teach students to avoid</p>
                 </div>
               </div>
-              <span className="text-xs font-medium text-amber-800 whitespace-nowrap shrink-0">
-                Avoided
+              <span className="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                Risky
               </span>
             </div>
 
-            <div className="divide-y divide-slate-100 flex-1">
-              {COMPARISON_ROWS.map((row) => (
-                <div key={row.topic} className="px-6 sm:px-8 py-4 flex items-start gap-3">
-                  <span
-                    className="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500 mb-0.5">{row.topic}</p>
-                    <p className="text-sm text-slate-700 leading-relaxed">{row.shortcut}</p>
+            <div className="divide-y divide-slate-100">
+              {COMPARISON_ROWS.map((row) => {
+                const Icon = row.icon;
+                return (
+                  <div key={row.topic} className="px-6 py-4 flex items-center gap-3.5">
+                    <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        {row.topic}
+                      </p>
+                      <p className="text-sm font-medium text-slate-700">{row.shortcut}</p>
+                    </div>
+                    <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                      <X className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
-          {/* Right Column: Anvid Responsible Learning */}
-          <div className="bg-[#0B1020] text-white border border-slate-800 rounded-2xl overflow-hidden flex flex-col shadow-lg">
-            <div className="px-6 sm:px-8 py-5 bg-[#131C38] border-b border-slate-800 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-lg bg-[#356BFF] text-white flex items-center justify-center shrink-0">
+          {/* Right: Anvid Standard */}
+          <div className="bg-[#0B1020] text-white border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+            <div className="px-6 py-5 bg-gradient-to-r from-[#131C38] to-[#1A2954] border-b border-slate-800 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#356BFF] text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-500/30">
                   <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-white">
-                    Anvid Responsible Learning
-                  </h3>
-                  <p className="text-xs text-blue-200">Thinking with AI, guided by humans</p>
+                  <h3 className="text-lg font-bold text-white">Anvid Responsible Learning</h3>
+                  <p className="text-xs text-blue-200">Thinking with AI, led by humans</p>
                 </div>
               </div>
-              <span className="text-xs font-medium text-emerald-300 whitespace-nowrap shrink-0">
+              <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30">
                 Our Standard
               </span>
             </div>
 
-            <div className="divide-y divide-slate-800/80 flex-1">
-              {COMPARISON_ROWS.map((row) => (
-                <div key={row.topic} className="px-6 sm:px-8 py-4 flex items-start gap-3">
-                  <span
-                    className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  >
-                    <Check className="w-3.5 h-3.5" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold text-blue-300 mb-0.5">{row.topic}</p>
-                    <p className="text-sm text-slate-100 leading-relaxed">{row.responsible}</p>
+            <div className="divide-y divide-slate-800/80">
+              {COMPARISON_ROWS.map((row) => {
+                const Icon = row.icon;
+                return (
+                  <div key={row.topic} className="px-6 py-4 flex items-center gap-3.5">
+                    <div className="w-9 h-9 rounded-lg bg-white/10 text-blue-300 flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-blue-300">
+                        {row.topic}
+                      </p>
+                      <p className="text-sm font-medium text-white">{row.responsible}</p>
+                    </div>
+                    <span className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* Calm Footer Action Bar */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
-          <span className="text-sm text-slate-600">
-            Academic integrity and student safety are built into every school and offline module.
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm">
+          <Link
+            to="/schools"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#356BFF] hover:text-[#2755D8]"
+          >
+            <span>See School Safeguards</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+          <span className="text-slate-300" aria-hidden="true">
+            •
           </span>
-          <div className="flex items-center gap-4">
-            <Link
-              to="/schools"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#356BFF] hover:text-[#2755D8] whitespace-nowrap"
-            >
-              <span>For Principals &amp; Schools</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-            <span className="text-slate-300" aria-hidden="true">
-              |
-            </span>
-            <Link
-              to="/faqs"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1020] hover:text-[#356BFF] whitespace-nowrap"
-            >
-              <span>Safety FAQs</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <Link
+            to="/faqs"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#0B1020] hover:text-[#356BFF]"
+          >
+            <span>Safety FAQs</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

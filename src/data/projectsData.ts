@@ -60,6 +60,7 @@ export const PROJECTS_DATA: ProjectExample[] = [
       'Synthesizing multi-source arguments',
       'Spotting hallucinations and bias',
     ],
+    image: ACADEMY_CONFIG.assets.courseFoundations,
   },
   {
     slug: 'data-visualisation-project',
@@ -79,6 +80,7 @@ export const PROJECTS_DATA: ProjectExample[] = [
       'Reading trends without misleading scales',
       'Clear visual storytelling',
     ],
+    image: ACADEMY_CONFIG.assets.offlineLab,
   },
   {
     slug: 'creative-ai-campaign',
@@ -98,6 +100,7 @@ export const PROJECTS_DATA: ProjectExample[] = [
       'Editorial judgement over raw AI outputs',
       'Ethical creative practices',
     ],
+    image: ACADEMY_CONFIG.assets.projectCreative,
   },
   {
     slug: 'simple-automation-workflow',
@@ -117,6 +120,7 @@ export const PROJECTS_DATA: ProjectExample[] = [
       'Structured prompt engineering',
       'Human-in-the-loop safety design',
     ],
+    image: ACADEMY_CONFIG.assets.heroStudio,
   },
   {
     slug: 'community-problem-solving-prototype',
@@ -136,5 +140,6 @@ export const PROJECTS_DATA: ProjectExample[] = [
       'Collaborative prototyping',
       'Clear public presentation',
     ],
+    image: ACADEMY_CONFIG.assets.aboutVaranasi,
   },
 ];

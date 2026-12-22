@@ -1,6 +1,27 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, FileDown } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  FileDown,
+  Clock,
+  Calendar,
+  Wallet,
+  GraduationCap,
+  Briefcase,
+  Lightbulb,
+  BookOpen,
+  MessageSquare,
+  Globe,
+  BarChart3,
+  Workflow,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  Laptop,
+  MessageCircle,
+  Play,
+} from 'lucide-react';
 import { ACADEMY_CONFIG } from '../data/academyConfig';
 import { COURSES_DATA } from '../data/coursesData';
 import { FAQS_DATA } from '../data/faqsData';
@@ -11,6 +32,42 @@ import { CourseEnquiryForm } from '../components/forms/CourseEnquiryForm';
 import type { CourseLevel } from '../types/academy';
 
 const LEVEL_FILTERS: ('All' | CourseLevel)[] = ['All', 'Beginner', 'Intermediate', 'Advanced'];
+
+const COURSE_VISUALS: Record<string, { image: string; accent: string; badge: string }> = {
+  'ai-foundations-and-practical-literacy': {
+    image: ACADEMY_CONFIG.assets.courseFoundations,
+    accent: 'from-blue-500 to-cyan-500',
+    badge: 'bg-blue-600 text-white',
+  },
+  'ai-builder-no-code-and-workflows': {
+    image: ACADEMY_CONFIG.assets.projectsShowcase,
+    accent: 'from-violet-500 to-fuchsia-500',
+    badge: 'bg-violet-600 text-white',
+  },
+  'applied-ai-systems-and-agentic-workflows': {
+    image: ACADEMY_CONFIG.assets.heroStudio,
+    accent: 'from-emerald-500 to-teal-500',
+    badge: 'bg-emerald-600 text-white',
+  },
+};
+
+const SKILL_TILES = [
+  { icon: BookOpen, label: 'AI Fundamentals', color: 'bg-blue-50 text-blue-600' },
+  { icon: MessageSquare, label: 'Prompt Design', color: 'bg-indigo-50 text-indigo-600' },
+  { icon: Lightbulb, label: 'Study & Research', color: 'bg-amber-50 text-amber-600' },
+  { icon: Sparkles, label: 'Creative Workflows', color: 'bg-pink-50 text-pink-600' },
+  { icon: Globe, label: 'No-Code Websites', color: 'bg-violet-50 text-violet-600' },
+  { icon: BarChart3, label: 'Data & Charts', color: 'bg-emerald-50 text-emerald-600' },
+  { icon: Workflow, label: 'AI Agents & Flows', color: 'bg-cyan-50 text-cyan-600' },
+  { icon: ShieldCheck, label: 'Responsible AI', color: 'bg-slate-100 text-slate-700' },
+];
+
+const AUDIENCE_CHIPS = [
+  { icon: GraduationCap, title: 'College Students', sub: 'Arts, Commerce, Science & Engg' },
+  { icon: Sparkles, title: 'Fresh Graduates', sub: 'Job-ready digital fluency' },
+  { icon: Lightbulb, title: 'Complete Beginners', sub: 'Zero coding required' },
+  { icon: Briefcase, title: 'Professionals & Founders', sub: 'Faster daily workflows' },
+];
 
 export function OfflineCoursesPage() {
   const [selectedLevel, setSelectedLevel] = useState<'All' | CourseLevel>('All');
@@ -32,51 +89,43 @@ export function OfflineCoursesPage() {
         path="/courses"
       />
 
-      {/* 1. Hero & Introduction to practical AI learning */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs font-medium text-[#356BFF] mb-3">
-                Offline AI Skills Training · Varanasi, Uttar Pradesh
-              </p>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1020] tracking-tight leading-[1.1] text-balance mb-5">
-                Stop Just Hearing About AI. Start Using It.
+      {/* 1. Visual Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#060A17] via-[#0B1020] to-[#131E40] text-white">
+        <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
+                <Laptop className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+                <span>In-Person Labs · Varanasi</span>
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
+                Stop Hearing About AI. Start Building.
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-7 max-w-xl">
-                Practical, in-person AI training in Varanasi designed to turn curiosity into real,
-                repeatable capability—whether you are studying in college, graduating soon, or
-                starting from a non-technical background.
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-lg">
+                Small-batch offline training turning beginners into confident AI builders—no coding
+                background needed.
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href="#courses-list"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2755D8] transition-colors shadow-lg shadow-blue-500/25 whitespace-nowrap"
                 >
-                  <span>Explore Offline AI Courses</span>
+                  <span>Browse 3 Tracks</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <Link
                   to="/brochure/course-syllabus"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#182033] bg-[#F6F8FC] border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 border border-white/20 rounded-xl hover:bg-white/20 transition-colors whitespace-nowrap"
                 >
-                  <FileDown className="w-4 h-4 text-[#356BFF]" aria-hidden="true" />
-                  <span>Course Syllabus Sheet</span>
+                  <FileDown className="w-4 h-4" aria-hidden="true" />
+                  <span>PDF Syllabus</span>
                 </Link>
               </div>
-              <p className="mt-3 text-xs text-slate-500">
-                Not sure which track fits?{' '}
-                <a
-                  href="#enquiry"
-                  className="font-medium text-[#356BFF] hover:text-[#2755D8] underline underline-offset-2"
-                >
-                  Book a counselling call
-                </a>
-              </p>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="h-full min-h-[280px] lg:min-h-[400px] rounded-2xl overflow-hidden border border-slate-200">
+              <div className="rounded-3xl overflow-hidden border border-white/20 shadow-2xl aspect-[16/10]">
                 <ResilientImage
                   src={ACADEMY_CONFIG.assets.offlineLab}
                   alt="Learners practicing AI workflows and web prototypes in an offline Varanasi classroom"
@@ -89,83 +138,28 @@ export function OfflineCoursesPage() {
         </div>
       </section>
 
-      {/* 2. Who should join & 3. Potential skills learners can develop */}
-      <section className="py-16 lg:py-20 bg-[#F6F8FC] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8">
-              <p className="text-xs font-medium text-[#356BFF] mb-2">Who Should Join</p>
-              <h2 className="text-2xl font-bold text-[#0B1020] mb-4">
-                Built for everyday learners—not just programmers.
-              </h2>
-              <ul className="space-y-3 text-sm text-slate-600 leading-relaxed">
-                {[
-                  'College students across Arts, Commerce, Science, Management, and Engineering',
-                  'Fresh graduates wanting practical digital fluency before entering the workplace',
-                  'Beginners interested in AI who do not know where to start',
-                  'Learners from non-technical backgrounds seeking plain-English guidance',
-                  'Early-career professionals and local entrepreneurs exploring faster workflows',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-[#356BFF] shrink-0 mt-1" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8">
-              <p className="text-xs font-medium text-[#356BFF] mb-2">Potential Learning Areas</p>
-              <h2 className="text-2xl font-bold text-[#0B1020] mb-3">
-                Practical skills explored across our tracks.
-              </h2>
-              <p className="text-xs text-slate-500 mb-4">
-                Topics vary by course level below; see individual course pages for exact modules.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#182033]">
-                {[
-                  'AI fundamentals & plain-English literacy',
-                  'Prompt engineering & structured communication',
-                  'AI tools for study, research & productivity',
-                  'AI-assisted content & creative workflows',
-                  'No-code website & prototype creation',
-                  'Introduction to data analysis & automation',
-                  'Understanding AI workflows & agent concepts',
-                  'Responsible & critical use of AI',
-                ].map((skill) => (
-                  <div
-                    key={skill}
-                    className="p-3 rounded-lg bg-[#F6F8FC] border border-slate-200 text-xs sm:text-sm font-medium"
-                  >
-                    {skill}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Course Modules & Levels (Beginner, Intermediate, Advanced) */}
-      <section id="courses-list" className="py-16 lg:py-24 bg-white border-b border-slate-200">
+      {/* 2. Course Tracks — Visual Cover Cards */}
+      <section id="courses-list" className="py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-medium text-[#356BFF] mb-2">Structured Pathways</p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#0B1020] tracking-tight">
-                Course Tracks by Experience Level
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+                Structured Pathways
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight">
+                Pick your track
               </h2>
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-[#F6F8FC] border border-slate-200 rounded-lg w-fit">
+            <div className="flex items-center gap-1 p-1 bg-[#F6F8FC] border border-slate-200 rounded-xl w-fit">
               {LEVEL_FILTERS.map((level) => (
                 <button
                   key={level}
                   type="button"
                   onClick={() => setSelectedLevel(level)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     selectedLevel === level
-                      ? 'bg-white text-[#0B1020] shadow-sm border border-slate-200'
+                      ? 'bg-[#0B1020] text-white shadow-sm'
                       : 'text-slate-600 hover:text-[#0B1020]'
                   }`}
                 >
@@ -175,146 +169,196 @@ export function OfflineCoursesPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {visibleCourses.map((course) => (
-              <article
-                key={course.slug}
-                className="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <p className="text-xs text-slate-500 mb-2">
-                    <span className="font-semibold text-[#356BFF]">{course.level} Track</span>
-                    <span aria-hidden="true"> · </span>
-                    <span>Offline Varanasi</span>
-                  </p>
-                  <h3 className="text-xl font-bold text-[#0B1020] mb-3">{course.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                    {course.shortDescription}
-                  </p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            {visibleCourses.map((course) => {
+              const visual = COURSE_VISUALS[course.slug] ?? {
+                image: ACADEMY_CONFIG.assets.offlineLab,
+                accent: 'from-blue-500 to-indigo-500',
+                badge: 'bg-[#356BFF] text-white',
+              };
+              return (
+                <article
+                  key={course.slug}
+                  className="group bg-[#F8FAFC] border border-slate-200 rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
+                      <ResilientImage
+                        src={visual.image}
+                        alt={course.title}
+                        fallbackTitle={course.level}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/80 via-[#0B1020]/20 to-transparent" />
+                      <span
+                        className={`absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${visual.badge}`}
+                      >
+                        {course.level} Track
+                      </span>
+                      <span className="absolute bottom-3 left-4 right-4 text-xs font-medium text-blue-200">
+                        Offline Lab · Varanasi
+                      </span>
+                    </div>
 
-                  <div className="space-y-2 text-xs text-slate-600 border-t border-slate-200 pt-4 mb-6">
-                    <p>
-                      <strong className="text-[#0B1020]">Duration:</strong> {course.duration}
-                    </p>
-                    <p>
-                      <strong className="text-[#0B1020]">Schedule:</strong> {course.batchSchedule}
-                    </p>
-                    <p>
-                      <strong className="text-[#0B1020]">Fees:</strong> {course.feesPlaceholder}
-                    </p>
+                    <div className="p-6">
+                      <h3 className="text-xl font-bold text-[#0B1020] mb-2 leading-snug">
+                        {course.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                        {course.shortDescription}
+                      </p>
+
+                      <div className="space-y-2.5 text-xs text-slate-700 border-t border-slate-200 pt-4">
+                        <p className="flex items-center gap-2">
+                          <Clock className="w-4 h-4 text-[#356BFF] shrink-0" aria-hidden="true" />
+                          <span>{course.duration}</span>
+                        </p>
+                        <p className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4 text-[#356BFF] shrink-0" aria-hidden="true" />
+                          <span>{course.batchSchedule}</span>
+                        </p>
+                        <p className="flex items-center gap-2">
+                          <Wallet className="w-4 h-4 text-[#356BFF] shrink-0" aria-hidden="true" />
+                          <span>{course.feesPlaceholder}</span>
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <Link
-                    to={`/courses/${course.slug}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0B1020] rounded-lg hover:bg-[#182033] transition-colors whitespace-nowrap"
+                  <div className="px-6 pb-6 flex items-center gap-3">
+                    <Link
+                      to={`/courses/${course.slug}`}
+                      className="inline-flex items-center justify-center gap-2 flex-1 px-4 py-3 text-sm font-semibold text-white bg-[#0B1020] rounded-xl hover:bg-slate-800 transition-colors whitespace-nowrap"
+                    >
+                      <span>View Syllabus</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      to={`/brochure/course-syllabus?course=${course.slug}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-3 text-xs font-semibold text-[#356BFF] bg-white border border-slate-200 rounded-xl hover:border-[#356BFF] whitespace-nowrap"
+                    >
+                      <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>PDF</span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Visual Who Should Join + Skill Tiles */}
+      <section className="py-16 bg-[#F6F8FC] bg-dot-light border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+              Who It&apos;s For
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1020] mb-6">
+              Built for everyday learners—not just coders.
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {AUDIENCE_CHIPS.map((chip) => {
+                const Icon = chip.icon;
+                return (
+                  <div
+                    key={chip.title}
+                    className="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-3.5 shadow-sm"
                   >
-                    <span>View Course Syllabus</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    to={`/brochure/course-syllabus?course=${course.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#356BFF] hover:text-[#2755D8] whitespace-nowrap"
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#356BFF] flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-[#0B1020]">{chip.title}</h3>
+                      <p className="text-xs text-slate-600 mt-0.5">{chip.sub}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+              Skills You&apos;ll Build
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {SKILL_TILES.map((tile) => {
+                const Icon = tile.icon;
+                return (
+                  <div
+                    key={tile.label}
+                    className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col items-start gap-3 hover:-translate-y-0.5 hover:shadow-md transition-all"
                   >
-                    <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>PDF Sheet</span>
-                  </Link>
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center ${tile.color}`}
+                    >
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <span className="text-sm font-bold text-[#0B1020]">{tile.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Visual Admission Steps Strip */}
+      <section className="py-14 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-xl mx-auto mb-10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-1.5">
+              How to Join
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1020]">
+              4 simple steps to start
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              { icon: MessageCircle, step: '01', title: 'Send Enquiry', sub: 'Pick your track interest' },
+              { icon: Users, step: '02', title: 'Quick Call', sub: 'Find the right level' },
+              { icon: Calendar, step: '03', title: 'Choose Batch', sub: 'Weekday or weekend' },
+              { icon: Play, step: '04', title: 'Start Building', sub: 'Hands-on Varanasi lab' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 text-center flex flex-col items-center gap-3"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-[#0B1020] text-white flex items-center justify-center shadow-sm">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <p className="font-mono text-xs font-bold text-[#356BFF]">Step {item.step}</p>
+                  <h3 className="text-base font-bold text-[#0B1020]">{item.title}</h3>
+                  <p className="text-xs text-slate-600 flex items-center gap-1">
+                    <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                    {item.sub}
+                  </p>
                 </div>
-              </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 5. Hands-on Projects & 6. Teaching Methodology */}
-      <section className="py-16 lg:py-20 bg-[#F6F8FC] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-            <div className="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8">
-              <p className="text-xs font-medium text-[#356BFF] mb-2">Hands-On Projects</p>
-              <h2 className="text-2xl font-bold text-[#0B1020] mb-3">
-                Practice through realistic mini-projects.
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed mb-5">
-                Every course includes guided in-class activities where you turn ideas into
-                testable work—such as study blueprints, verified research summaries, data charts, or
-                no-code web prototypes.
-              </p>
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#356BFF] hover:text-[#2755D8]"
-              >
-                <span>See Conceptual Project Examples</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8">
-              <p className="text-xs font-medium text-[#356BFF] mb-2">Teaching Methodology</p>
-              <h2 className="text-2xl font-bold text-[#0B1020] mb-3">
-                How offline sessions run in Varanasi.
-              </h2>
-              <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                <li>1. Short, clear concept explanation using everyday examples.</li>
-                <li>2. Live demonstration on screen showing mistakes as well as successes.</li>
-                <li>3. Guided hands-on laptop exercises with direct mentor feedback.</li>
-                <li>4. Critical review of accuracy, ethics, and real-world usefulness.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. Batch Structure & 8. Schedule / Fees Placeholders & 9. Admission Process */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6">
-              <p className="font-mono text-xs text-[#356BFF] mb-2">Format &amp; Batch Size</p>
-              <h3 className="text-lg font-bold text-[#0B1020] mb-2">Small In-Person Cohorts</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Intentionally compact offline classrooms in Varanasi so every learner receives
-                individual attention during laptop exercises. Exact batch caps are updated per
-                track.
-              </p>
-            </div>
-
-            <div className="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6">
-              <p className="font-mono text-xs text-[#356BFF] mb-2">Schedule &amp; Fees</p>
-              <h3 className="text-lg font-bold text-[#0B1020] mb-2">Upcoming Batches &amp; Fees</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Weekday and weekend Varanasi batch dates, seat availability, and fee details are
-                shared directly during your counselling call so you can choose a schedule that fits
-                your college or work routine.
-              </p>
-            </div>
-
-            <div className="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6">
-              <p className="font-mono text-xs text-[#356BFF] mb-2">Admission Steps</p>
-              <h3 className="text-lg font-bold text-[#0B1020] mb-2">Simple Counselling First</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Submit an enquiry → Have a short counselling conversation to pick the right level →
-                Confirm your preferred batch timing → Begin in-person classes.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. FAQs & 11. Final Admission Enquiry CTA */}
+      {/* 5. FAQs & Enquiry Form */}
       <section id="enquiry" className="py-16 lg:py-24 bg-[#F6F8FC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <p className="text-xs font-medium text-[#356BFF] mb-2">Admissions &amp; Clarity</p>
-                <h2 className="text-3xl font-bold text-[#0B1020] tracking-tight mb-3 text-balance">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+                  Admissions
+                </p>
+                <h2 className="text-3xl font-extrabold text-[#0B1020] tracking-tight mb-3 text-balance">
                   Ask about upcoming Varanasi batches.
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Not sure whether Beginner or Intermediate fits your current experience? Book a
-                  counselling call or send your questions below.
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Unsure which track fits you? Send a quick enquiry for a friendly counselling call.
                 </p>
               </div>
               <FaqAccordion items={courseFaqs} />

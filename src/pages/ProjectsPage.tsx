@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Target, Lightbulb, Wrench, Sparkles, CheckCircle2 } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/projectsData';
 import { SeoHead } from '../components/seo/SeoHead';
 import { ResilientImage } from '../components/ui/ResilientImage';
@@ -24,57 +24,61 @@ export function ProjectsPage() {
         path="/projects"
       />
 
-      {/* Hero */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+      {/* Visual Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#060A17] via-[#0B1020] to-[#131E40] text-white">
+        <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6">
-              <p className="text-xs font-medium text-[#356BFF] mb-3">
-                Projects &amp; Practical Outcomes
-              </p>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1020] tracking-tight leading-[1.1] text-balance mb-4">
-                Build real things instead of only watching videos.
+            <div className="lg:col-span-6 space-y-5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
+                <Sparkles className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+                <span>Hands-On Outcomes</span>
+              </span>
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
+                Build real things—not just watch videos.
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-4">
-                Below are conceptual project blueprints showing the types of solutions school
-                students and offline learners design during hands-on modules.
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-lg">
+                Preview the types of working guides, websites, and campaigns students build in our
+                Varanasi labs.
               </p>
-              <p className="text-xs text-slate-500">
-                Transparency note: Every card below is explicitly marked as a{' '}
-                <strong>Conceptual Learning Example</strong> illustrating curriculum outcomes—not
-                presented as past graduate work.
+              <p className="inline-flex items-center gap-2 text-xs text-blue-200/90 bg-white/5 border border-white/10 rounded-lg px-3 py-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+                <span>Each card is a Conceptual Learning Example illustrating course outcomes.</span>
               </p>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200">
+              <div className="relative rounded-3xl overflow-hidden border border-white/20 shadow-2xl aspect-[16/10]">
                 <ResilientImage
                   src={ACADEMY_CONFIG.assets.projectsShowcase}
                   alt="Student project desk with web interface prototype and system flow wireframe sketches"
                   fallbackTitle="Conceptual Project Showcase"
                   className="w-full h-full object-cover"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/60 via-transparent to-transparent" />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Filter & Showcase Grid */}
-      <section className="py-16 bg-[#F6F8FC]">
+      {/* Filter & Visual Project Gallery */}
+      <section className="py-16 bg-[#F6F8FC] bg-dot-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <h2 className="text-2xl font-bold text-[#0B1020]">Conceptual Project Gallery</h2>
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-white border border-slate-200 rounded-lg">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1020]">
+              Project Gallery
+            </h2>
+            <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-white border border-slate-200 rounded-xl shadow-sm">
               {AUDIENCE_FILTERS.map((item) => (
                 <button
                   key={item}
                   type="button"
                   onClick={() => setFilter(item)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     filter === item
                       ? 'bg-[#0B1020] text-white'
-                      : 'text-slate-600 hover:text-[#0B1020]'
+                      : 'text-slate-600 hover:text-[#0B1020] hover:bg-slate-50'
                   }`}
                 >
                   {item}
@@ -84,72 +88,125 @@ export function ProjectsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {visibleProjects.map((project) => (
-              <article
-                key={project.slug}
-                className="bg-white border border-slate-200 rounded-2xl p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <p className="text-xs text-slate-500 mb-2">
-                    <span className="font-semibold text-[#356BFF]">Conceptual Learning Example</span>
-                    <span aria-hidden="true"> · </span>
-                    <span>{project.category}</span>
-                    <span aria-hidden="true"> · </span>
-                    <span>{project.audience}</span>
-                  </p>
-                  <h3 className="text-xl font-bold text-[#0B1020] mb-4">{project.title}</h3>
+            {visibleProjects.map((project, idx) => {
+              const isFeaturedLast =
+                visibleProjects.length % 2 === 1 && idx === visibleProjects.length - 1;
+              return (
+                <article
+                  key={project.slug}
+                  className={`group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${
+                    isFeaturedLast ? 'md:col-span-2 md:grid md:grid-cols-12' : ''
+                  }`}
+                >
+                  <div className={isFeaturedLast ? 'md:contents' : ''}>
+                    {/* Cover Image Banner */}
+                    <div
+                      className={`relative overflow-hidden bg-slate-900 ${
+                        isFeaturedLast ? 'aspect-[16/9] md:aspect-auto md:col-span-5 md:h-full' : 'aspect-[16/9]'
+                      }`}
+                    >
+                      <ResilientImage
+                        src={project.image || ACADEMY_CONFIG.assets.projectsShowcase}
+                        alt={project.title}
+                        fallbackTitle={project.category}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/80 via-[#0B1020]/20 to-transparent" />
+                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                        <span className="px-3 py-1 rounded-full bg-white/95 text-[#0B1020] text-[11px] font-bold shadow-sm">
+                          {project.category}
+                        </span>
+                        <span className="px-3 py-1 rounded-full bg-[#356BFF] text-white text-[11px] font-semibold shadow-sm">
+                          {project.audience}
+                        </span>
+                      </div>
+                      <h3 className="absolute bottom-4 left-5 right-5 text-xl sm:text-2xl font-extrabold text-white leading-tight">
+                        {project.title}
+                      </h3>
+                    </div>
 
-                  <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
-                    <div>
-                      <p className="text-xs font-semibold text-[#0B1020]">Problem</p>
-                      <p>{project.problem}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-[#0B1020]">Idea</p>
-                      <p>{project.idea}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-[#0B1020]">
-                        Tools or Concepts Used
-                      </p>
-                      <p>{project.toolsUsed.join(' · ')}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-[#0B1020]">
-                        What the Learner Creates
-                      </p>
-                      <p>{project.whatLearnerCreates}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-[#0B1020]">Skills Demonstrated</p>
-                      <p>{project.skillsDemonstrated.join(' · ')}</p>
+                    {/* Scannable Visual Grid */}
+                    <div
+                      className={`p-6 space-y-4 ${
+                        isFeaturedLast ? 'md:col-span-7 md:p-8 flex flex-col justify-center' : ''
+                      }`}
+                    >
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1">
+                            <Target className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Challenge</span>
+                          </p>
+                          <p className="text-xs text-slate-700 leading-relaxed">{project.problem}</p>
+                        </div>
+                        <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#356BFF] mb-1">
+                            <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Output</span>
+                          </p>
+                          <p className="text-xs text-slate-700 leading-relaxed">
+                            {project.whatLearnerCreates}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Tool Pills */}
+                      <div>
+                        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                          <Wrench className="w-3 h-3" aria-hidden="true" />
+                          <span>Tools &amp; Concepts</span>
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {project.toolsUsed.map((tool) => (
+                            <span
+                              key={tool}
+                              className="px-2.5 py-1 rounded-lg bg-[#F6F8FC] border border-slate-200 text-[11px] font-semibold text-slate-700"
+                            >
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Skill Chips */}
+                      <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        {project.skillsDemonstrated.map((skill) => (
+                          <span
+                            key={skill}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-medium"
+                          >
+                            <CheckCircle2 className="w-3 h-3 text-emerald-600" aria-hidden="true" />
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
 
-          <div className="mt-12 bg-[#0B1020] text-white rounded-2xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="mt-14 bg-gradient-to-r from-[#070B19] to-[#131E40] text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
             <div>
-              <h3 className="text-xl font-bold mb-1">
-                Ready to see how students build projects like these?
+              <h3 className="text-2xl font-extrabold mb-1">
+                Want to build projects like these?
               </h3>
               <p className="text-sm text-slate-300">
-                Choose the School Partnership Programme or our Offline AI Courses in Varanasi.
+                Join our School Partnership or Offline AI Courses in Varanasi.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 to="/schools"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8]"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2755D8]"
               >
                 <span>School Programme</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/courses"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#0B1020] bg-white rounded-lg hover:bg-slate-100"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#0B1020] bg-white rounded-xl hover:bg-slate-100"
               >
                 <span>Offline Courses</span>
               </Link>

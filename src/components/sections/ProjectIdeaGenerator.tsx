@@ -11,6 +11,9 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
+import { ACADEMY_CONFIG } from '../../data/academyConfig';
+import { ResilientImage } from '../ui/ResilientImage';
+
 type SubjectId = 'science' | 'commerce' | 'history' | 'local-business';
 
 interface MiniProjectIdea {
@@ -30,6 +33,8 @@ interface SubjectMeta {
   id: SubjectId;
   label: string;
   icon: typeof FlaskConical;
+  image: string;
+  accent: string;
   ideas: MiniProjectIdea[];
 }
 
@@ -38,6 +43,8 @@ const SUBJECTS: SubjectMeta[] = [
     id: 'science',
     label: 'Science',
     icon: FlaskConical,
+    image: ACADEMY_CONFIG.assets.courseFoundations,
+    accent: 'from-blue-500 to-cyan-500',
     ideas: [
       {
         title: 'Chapter-Based Active Recall Quiz Page',
@@ -99,6 +106,8 @@ const SUBJECTS: SubjectMeta[] = [
     id: 'commerce',
     label: 'Commerce',
     icon: TrendingUp,
+    image: ACADEMY_CONFIG.assets.offlineLab,
+    accent: 'from-emerald-500 to-teal-500',
     ideas: [
       {
         title: 'Personal Monthly Budget & Expense Tracker',
@@ -160,6 +169,8 @@ const SUBJECTS: SubjectMeta[] = [
     id: 'history',
     label: 'History',
     icon: Landmark,
+    image: ACADEMY_CONFIG.assets.aboutVaranasi,
+    accent: 'from-amber-500 to-orange-500',
     ideas: [
       {
         title: 'Varanasi Heritage Walking Guide Prototype',
@@ -221,6 +232,8 @@ const SUBJECTS: SubjectMeta[] = [
     id: 'local-business',
     label: 'Local Business',
     icon: Store,
+    image: ACADEMY_CONFIG.assets.projectCreative,
+    accent: 'from-violet-500 to-fuchsia-500',
     ideas: [
       {
         title: 'Simple Showcase Website for a Local Shop',
@@ -416,33 +429,50 @@ export function ProjectIdeaGenerator() {
               </div>
             </div>
 
-            {/* Right 3-Step Lab Plan & Verification Check */}
-            <div className="lg:col-span-5 bg-[#0B1020] text-white p-7 sm:p-10 flex flex-col justify-between gap-6">
-              <div>
-                <p className="text-xs font-semibold text-blue-300 mb-4">
-                  How We Build It in Lab
-                </p>
-                <ol className="space-y-4">
-                  {currentIdea.steps.map((step, idx) => (
-                    <li key={step} className="flex items-start gap-3">
-                      <span className="font-mono text-xs font-semibold text-blue-300 tabular-nums mt-0.5 shrink-0">
-                        0{idx + 1}.
-                      </span>
-                      <p className="text-sm text-slate-100 leading-relaxed">{step}</p>
-                    </li>
-                  ))}
-                </ol>
+            {/* Right Photo-Backed 3-Step Lab Plan & Verification Check */}
+            <div className="lg:col-span-5 bg-[#0B1020] text-white flex flex-col justify-between overflow-hidden">
+              <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
+                <ResilientImage
+                  src={activeSubject.image}
+                  alt={`${activeSubject.label} AI mini-project visual preview`}
+                  fallbackTitle={activeSubject.label}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/30 to-transparent" />
+                <span
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r ${activeSubject.accent} text-white text-xs font-bold absolute top-4 left-4 shadow-md`}
+                >
+                  {activeSubject.label} Lab Build
+                </span>
               </div>
 
-              <div className="pt-5 border-t border-slate-800 space-y-2">
-                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
-                  <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Responsible AI Check</span>
-                </p>
-                <p className="text-xs text-slate-300 leading-relaxed flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-emerald-300 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{currentIdea.verificationCheck}</span>
-                </p>
+              <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-6">
+                <div>
+                  <p className="text-xs font-semibold text-blue-300 mb-4">
+                    3 Steps in the Lab
+                  </p>
+                  <ol className="space-y-3.5">
+                    {currentIdea.steps.map((step, idx) => (
+                      <li key={step} className="flex items-start gap-3">
+                        <span className="w-6 h-6 rounded-full bg-blue-500/20 text-blue-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                          {idx + 1}
+                        </span>
+                        <p className="text-sm text-slate-100 leading-snug">{step}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="pt-4 border-t border-slate-800 space-y-1.5">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                    <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Safety &amp; Accuracy Check</span>
+                  </p>
+                  <p className="text-xs text-slate-300 leading-relaxed flex items-start gap-2">
+                    <Check className="w-3.5 h-3.5 text-emerald-300 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{currentIdea.verificationCheck}</span>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
