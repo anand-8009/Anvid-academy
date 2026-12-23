@@ -59,7 +59,7 @@ const SHOWCASE_TILES = [
     title: 'Live AI Labs',
     tag: 'Varanasi Studio',
     image: ACADEMY_CONFIG.assets.courseFoundations,
-    alt: 'Students collaborating over laptops in the bright Anvid studio',
+    alt: 'Students collaborating over laptops in the bright Anvid Academy studio',
     to: '/courses',
     span: 'md:col-span-2 md:row-span-2',
     aspect: 'aspect-[4/3] md:aspect-auto md:h-full',
@@ -131,7 +131,7 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Anvid – Practical AI Education in Varanasi"
+        title="Anvid Academy – Practical AI Education in Varanasi"
         description="Learn AI. Build with AI. Think Beyond AI. Practical AI education in Varanasi for schools, college students, and professionals."
         path="/"
         structuredData={{
@@ -226,7 +226,7 @@ export function HomePage() {
                   <ResilientImage
                     src={ACADEMY_CONFIG.assets.heroStudio}
                     alt="Students collaborating in Varanasi AI learning studio"
-                    fallbackTitle="Anvid Studio"
+                    fallbackTitle="Anvid Academy Studio"
                     className="w-full h-full object-cover aspect-[4/3]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/70 via-transparent to-transparent pointer-events-none" />
@@ -265,7 +265,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Visual Bento Gallery — Inside Anvid */}
+      {/* 2. Visual Bento Gallery — Inside Anvid Academy */}
       <section className="py-14 lg:py-18 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">

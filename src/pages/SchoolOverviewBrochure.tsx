@@ -15,16 +15,16 @@ export function SchoolOverviewBrochure() {
   return (
     <div className="min-h-screen bg-slate-100 print:bg-white text-[#182033]">
       <SeoHead
-        title="School Partnership Overview (Printable Brochure) – Anvid"
-        description="A concise 2-page overview of Anvid's practical, responsible AI literacy programme for schools in Varanasi (Classes 8–10+)."
+        title="School Partnership Overview (Printable Brochure) – Anvid Academy"
+        description="A concise 2-page overview of Anvid Academy's practical, responsible AI literacy programme for schools in Varanasi (Classes 8–10+)."
         path="/brochure/school-overview"
       />
 
       <BrochureToolbar
         backTo="/schools"
         backLabel="Back to School Partnerships"
-        documentTitle="Anvid-School-Partnership-Overview"
-        whatsappMessage="Sharing the School Partnership Overview from Anvid (Varanasi) — practical, responsible AI literacy for Classes 8–10+:"
+        documentTitle="Anvid-Academy-School-Partnership-Overview"
+        whatsappMessage="Sharing the School Partnership Overview from Anvid Academy (Varanasi) — practical, responsible AI literacy for Classes 8–10+:"
       />
 
       <main className="py-8 px-4 sm:px-6 print:p-0 space-y-8 print:space-y-0">
@@ -128,7 +128,7 @@ export function SchoolOverviewBrochure() {
         <article className="brochure-sheet brochure-page-break max-w-[210mm] mx-auto bg-white border border-slate-200 shadow-sm rounded-xl print:border-0 print:shadow-none print:rounded-none p-7 sm:p-11 print:p-0">
           <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-slate-200">
             <p className="text-sm font-bold text-[#0B1020]">
-              Anvid · School Partnership Overview
+              Anvid Academy · School Partnership Overview
             </p>
             <p className="text-xs text-slate-500">Curriculum Model &amp; Next Steps</p>
           </div>

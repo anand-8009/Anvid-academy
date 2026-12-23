@@ -15,7 +15,7 @@ export function BrochureHeader({ documentLabel, title, subtitle }: BrochureHeade
             src={ACADEMY_CONFIG.assets.logoEmblem}
             alt={ACADEMY_CONFIG.name}
             referrerPolicy="no-referrer"
-            className="w-11 h-11 object-contain shrink-0"
+            className="w-12 h-12 rounded-lg bg-[#F7F6F2] border border-slate-200 p-0.5 object-contain shrink-0"
           />
           <div>
             <p className="font-display text-xl font-extrabold text-[#0B1020] tracking-tight leading-tight">

@@ -53,7 +53,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title="About Us – Our Mission & Philosophy in Varanasi"
-        description="Learn why Anvid started in Varanasi, our hands-on teaching philosophy, and our vision for practical, responsible AI education."
+        description="Learn why Anvid Academy started in Varanasi, our hands-on teaching philosophy, and our vision for practical, responsible AI education."
         path="/about"
       />
 
@@ -65,7 +65,7 @@ export function AboutPage() {
             <div className="lg:col-span-6 space-y-5">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
                 <MapPin className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
-                <span>About Anvid · Varanasi</span>
+                <span>About Anvid Academy · Varanasi</span>
               </span>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
                 Practical AI education, built for real people.
@@ -80,7 +80,7 @@ export function AboutPage() {
                 <ResilientImage
                   src={ACADEMY_CONFIG.assets.aboutVaranasi}
                   alt="Modern educational campus architecture in Varanasi combining warm sandstone and glass"
-                  fallbackTitle="Anvid, Varanasi"
+                  fallbackTitle="Anvid Academy, Varanasi"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -208,7 +208,7 @@ export function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h2 className="text-2xl font-extrabold text-[#0B1020]">
-              Ready to explore Anvid?
+              Ready to explore Anvid Academy?
             </h2>
             <p className="text-sm text-slate-600 mt-1">
               Pick the pathway built for your school or personal goals.

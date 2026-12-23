@@ -175,7 +175,7 @@ export function AdminPage() {
     <>
       <SeoHead
         title="Academy Console"
-        description="Restricted administrative console for Anvid enquiries and content."
+        description="Restricted administrative console for Anvid Academy enquiries and content."
         path="/admin"
       />
 
@@ -211,7 +211,7 @@ export function AdminPage() {
               <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h1 className="text-2xl font-bold text-[#0B1020]">
-                    Anvid Console
+                    Anvid Academy Console
                   </h1>
                   <p className="text-xs text-slate-500 mt-1">
                     Signed in as {user.email}

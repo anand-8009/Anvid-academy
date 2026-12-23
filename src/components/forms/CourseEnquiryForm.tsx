@@ -115,7 +115,7 @@ export function CourseEnquiryForm({
   }
 
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello Anvid, I am ${form.fullName || 'interested in learning AI'} (${
+    `Hello Anvid Academy, I am ${form.fullName || 'interested in learning AI'} (${
       form.courseTitle
     }) and would like details about upcoming offline batches in Varanasi.`
   );

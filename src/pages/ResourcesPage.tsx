@@ -28,7 +28,7 @@ export function ResourcesPage() {
     <>
       <SeoHead
         title="AI Learning Hub & Resources – Plain-English Guides"
-        description="Read plain-English guides on AI for beginners, students, schools, productivity, projects, and responsible AI from Anvid in Varanasi."
+        description="Read plain-English guides on AI for beginners, students, schools, productivity, projects, and responsible AI from Anvid Academy in Varanasi."
         path="/resources"
       />
 

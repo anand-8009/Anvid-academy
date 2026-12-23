@@ -12,7 +12,7 @@ export function ResilientImage({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Anvid',
+  fallbackTitle = 'Anvid Academy',
 }: ResilientImageProps) {
   const [failed, setFailed] = useState(false);
 

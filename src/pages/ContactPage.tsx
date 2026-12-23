@@ -9,7 +9,7 @@ export function ContactPage() {
   const [enquiryTrack, setEnquiryTrack] = useState<'individual' | 'school'>('individual');
   const hasContactDetails = hasConfiguredContactChannels();
   const whatsappHref = buildWhatsAppUrl(
-    'Hello Anvid, I would like to connect regarding your Varanasi AI programmes.'
+    'Hello Anvid Academy, I would like to connect regarding your Varanasi AI programmes.'
   );
 
   const configuredSocials = Object.entries(ACADEMY_CONFIG.socialLinks).filter(([, url]) =>
@@ -19,8 +19,8 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Us – Anvid Varanasi"
-        description="Reach out to Anvid in Varanasi for school partnership discussions, offline AI courses, or general enquiries."
+        title="Contact Us – Anvid Academy Varanasi"
+        description="Reach out to Anvid Academy in Varanasi for school partnership discussions, offline AI courses, or general enquiries."
         path="/contact"
       />
 
@@ -130,7 +130,7 @@ export function ContactPage() {
             <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
               {ACADEMY_CONFIG.googleMapsEmbedUrl ? (
                 <iframe
-                  title="Anvid Varanasi Map"
+                  title="Anvid Academy Varanasi Map"
                   src={ACADEMY_CONFIG.googleMapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

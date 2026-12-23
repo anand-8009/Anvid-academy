@@ -107,7 +107,7 @@ export function CopyingVsThinkingStrip() {
             </div>
           </div>
 
-          {/* Right: Anvid Standard */}
+          {/* Right: Anvid Academy Standard */}
           <div className="bg-[#0B1020] text-white border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
             <div className="px-6 py-5 bg-gradient-to-r from-[#131C38] to-[#1A2954] border-b border-slate-800 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -115,7 +115,7 @@ export function CopyingVsThinkingStrip() {
                   <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">Anvid Responsible Learning</h3>
+                  <h3 className="text-lg font-bold text-white">Anvid Academy Responsible Learning</h3>
                   <p className="text-xs text-blue-200">Thinking with AI, led by humans</p>
                 </div>
               </div>

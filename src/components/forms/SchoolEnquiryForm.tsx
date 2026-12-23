@@ -93,7 +93,7 @@ export function SchoolEnquiryForm({
   }
 
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello Anvid, I am ${form.contactPersonName || 'from a school'} (${
+    `Hello Anvid Academy, I am ${form.contactPersonName || 'from a school'} (${
       form.schoolName || 'School Partnership'
     }) and would like to discuss bringing practical AI education to our school.`
   );

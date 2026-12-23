@@ -15,8 +15,8 @@ export function LegalPage({ mode }: LegalPageProps) {
         title={isPrivacy ? 'Privacy Policy' : 'Terms of Use'}
         description={
           isPrivacy
-            ? 'Privacy practices, enquiry data handling, and consent details for Anvid.'
-            : 'Terms of use and educational disclaimers for Anvid.'
+            ? 'Privacy practices, enquiry data handling, and consent details for Anvid Academy.'
+            : 'Terms of use and educational disclaimers for Anvid Academy.'
         }
         path={isPrivacy ? '/privacy-policy' : '/terms'}
       />

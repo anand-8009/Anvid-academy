@@ -1,13 +1,13 @@
 import type { TeamMember } from '../types/academy';
 
 /**
- * Central editable configuration for Anvid.
+ * Central editable configuration for Anvid Academy.
  * Contact channels, exact street address, map embed, and analytics IDs
  * remain empty or marked as placeholders until finalized by the academy.
  */
 export const ACADEMY_CONFIG = {
-  name: 'Anvid',
-  shortName: 'Anvid',
+  name: 'Anvid Academy',
+  shortName: 'Anvid Academy',
   tagline: 'Learn AI. Build with AI. Think Beyond AI.',
   city: 'Varanasi',
   state: 'Uttar Pradesh',
@@ -32,7 +32,7 @@ export const ACADEMY_CONFIG = {
     googleAnalyticsId: '',
   },
   assets: {
-    logoEmblem: '/assets/aistudio/Gradient_rounded-diamond_spiral_logo_179edd0c.png',
+    logoEmblem: '/assets/aistudio/Anvid_Academy_Logo_Primary_07f253d1.png',
     heroStudio: '/src/assets/images/hero_academy_studio_1797582631000.jpg',
     schoolClassroom: '/src/assets/images/school_classroom_workshop_1797582652439.jpg',
     offlineLab: '/src/assets/images/offline_courses_lab_1797582634686.jpg',

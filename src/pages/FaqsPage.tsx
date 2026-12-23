@@ -26,7 +26,7 @@ export function FaqsPage() {
   return (
     <>
       <SeoHead
-        title="Frequently Asked Questions – Anvid"
+        title="Frequently Asked Questions – Anvid Academy"
         description="Transparent answers about our School Partnership Programme, Offline AI Courses in Varanasi, admissions, learning requirements, and student safety."
         path="/faqs"
         structuredData={{

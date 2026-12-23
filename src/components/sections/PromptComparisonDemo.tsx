@@ -301,7 +301,7 @@ export function PromptComparisonDemo() {
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                     <span>Structured Prompt</span>
                   </div>
-                  <span className="text-xs text-blue-300">4-part Anvid framework</span>
+                  <span className="text-xs text-blue-300">4-part Anvid Academy framework</span>
                 </div>
 
                 <div>

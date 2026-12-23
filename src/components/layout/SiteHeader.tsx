@@ -27,12 +27,12 @@ export function SiteHeader() {
           to="/"
           className="flex items-center gap-3 text-[#0B1020] whitespace-nowrap shrink-0 group"
         >
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-slate-200 bg-[#0B1020] shadow-sm group-hover:scale-105 transition-transform">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-slate-200 bg-[#F7F6F2] shadow-sm group-hover:scale-105 transition-transform p-0.5">
             <ResilientImage
               src={ACADEMY_CONFIG.assets.logoEmblem}
-              alt="Anvid Logo Emblem"
-              fallbackTitle="A"
-              className="w-full h-full object-cover"
+              alt="Anvid Academy Logo"
+              fallbackTitle="AA"
+              className="w-full h-full object-contain"
             />
           </div>
           <span className="font-display text-xl sm:text-2xl font-extrabold tracking-tight">
