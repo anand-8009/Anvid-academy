@@ -25,13 +25,13 @@ export function ProjectsPage() {
       />
 
       {/* Visual Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-deep via-brand-navy to-brand-navy-mid text-white">
+      <section className="relative overflow-hidden bg-brand-navy text-white">
         <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
-                <Sparkles className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-brand-accent-light">
+                <Sparkles className="w-3.5 h-3.5 text-brand-accent-light" aria-hidden="true" />
                 <span>Hands-On Outcomes</span>
               </span>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
@@ -41,7 +41,7 @@ export function ProjectsPage() {
                 Preview the types of working guides, websites, and campaigns students build in our
                 Varanasi labs.
               </p>
-              <p className="inline-flex items-center gap-2 text-xs text-blue-200/90 bg-white/5 border border-white/10 rounded-lg px-3 py-2">
+              <p className="inline-flex items-center gap-2 text-xs text-brand-accent-light bg-white/5 border border-white/10 rounded-lg px-3 py-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
                 <span>Each card is a Conceptual Learning Example illustrating course outcomes.</span>
               </p>
@@ -69,7 +69,7 @@ export function ProjectsPage() {
             <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy">
               Project Gallery
             </h2>
-            <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-white border border-brand-border rounded-xl shadow-sm">
               {AUDIENCE_FILTERS.map((item) => (
                 <button
                   key={item}
@@ -78,7 +78,7 @@ export function ProjectsPage() {
                   className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     filter === item
                       ? 'bg-brand-navy text-white'
-                      : 'text-slate-600 hover:text-brand-navy hover:bg-slate-50'
+                      : 'text-brand-slate hover:text-brand-navy hover:bg-slate-50'
                   }`}
                 >
                   {item}
@@ -94,7 +94,7 @@ export function ProjectsPage() {
               return (
                 <article
                   key={project.slug}
-                  className={`group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${
+                  className={`group bg-white border border-brand-border rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${
                     isFeaturedLast ? 'md:col-span-2 md:grid md:grid-cols-12' : ''
                   }`}
                 >
@@ -139,7 +139,7 @@ export function ProjectsPage() {
                           </p>
                           <p className="text-xs text-slate-700 leading-relaxed">{project.problem}</p>
                         </div>
-                        <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+                        <div className="p-3.5 rounded-xl bg-brand-primary/5 border border-brand-primary/15">
                           <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-primary mb-1">
                             <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Output</span>
@@ -160,7 +160,7 @@ export function ProjectsPage() {
                           {project.toolsUsed.map((tool) => (
                             <span
                               key={tool}
-                              className="px-2.5 py-1 rounded-lg bg-brand-surface border border-slate-200 text-[11px] font-semibold text-slate-700"
+                              className="px-2.5 py-1 rounded-lg bg-brand-surface border border-brand-border text-[11px] font-semibold text-slate-700"
                             >
                               {tool}
                             </span>
@@ -187,7 +187,7 @@ export function ProjectsPage() {
             })}
           </div>
 
-          <div className="mt-14 bg-gradient-to-r from-brand-navy-deep to-brand-navy-mid text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
+          <div className="mt-14 bg-brand-navy text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h3 className="text-2xl font-extrabold mb-1">
                 Want to build projects like these?

@@ -151,7 +151,7 @@ export function PromptComparisonDemo() {
     <section
       id="prompt-demo"
       aria-labelledby="prompt-demo-heading"
-      className="py-20 bg-gradient-to-b from-brand-surface-alt to-white border-b border-slate-200"
+      className="py-20 bg-brand-surface border-b border-brand-border"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -165,7 +165,7 @@ export function PromptComparisonDemo() {
           >
             See the difference a structured prompt makes.
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-brand-slate leading-relaxed">
             Pick a real scenario below and compare a typical one-line prompt against the 4-part
             clarity framework taught in our Varanasi classrooms.
           </p>
@@ -176,7 +176,7 @@ export function PromptComparisonDemo() {
           <div
             role="tablist"
             aria-label="Prompt scenarios"
-            className="inline-flex flex-wrap justify-center p-1 bg-slate-100 border border-slate-200 rounded-xl gap-1"
+            className="inline-flex flex-wrap justify-center p-1 bg-slate-100 border border-brand-border rounded-xl gap-1"
           >
             {SCENARIOS.map((item) => {
               const active = item.id === scenario.id;
@@ -190,7 +190,7 @@ export function PromptComparisonDemo() {
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-200 whitespace-nowrap cursor-pointer ${
                     active
                       ? 'bg-brand-navy text-white shadow-sm'
-                      : 'text-slate-600 hover:text-brand-navy'
+                      : 'text-brand-slate hover:text-brand-navy'
                   }`}
                 >
                   {item.label}
@@ -202,7 +202,7 @@ export function PromptComparisonDemo() {
           <div
             role="group"
             aria-label="Comparison view mode"
-            className="inline-flex p-1 bg-white border border-slate-200 rounded-xl gap-1"
+            className="inline-flex p-1 bg-white border border-brand-border rounded-xl gap-1"
           >
             {(
               [
@@ -218,7 +218,7 @@ export function PromptComparisonDemo() {
                 className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors duration-200 whitespace-nowrap cursor-pointer ${
                   viewMode === mode.id
                     ? 'bg-brand-primary text-white'
-                    : 'text-slate-600 hover:text-brand-navy'
+                    : 'text-brand-slate hover:text-brand-navy'
                 }`}
               >
                 {mode.label}
@@ -248,7 +248,7 @@ export function PromptComparisonDemo() {
         >
           {/* Weak Prompt Card */}
           {showWeak && (
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-200">
+            <div className="bg-white border border-brand-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-200">
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
                   <div className="flex items-center gap-2 text-sm font-bold text-brand-ink">
@@ -260,7 +260,7 @@ export function PromptComparisonDemo() {
 
                 <div>
                   <p className="text-xs font-medium text-slate-500 mb-2">Input given to AI</p>
-                  <p className="font-mono text-sm text-brand-ink bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <p className="font-mono text-sm text-brand-ink bg-slate-50 border border-brand-border rounded-xl p-4">
                     “{scenario.weak.prompt}”
                   </p>
                 </div>
@@ -279,7 +279,7 @@ export function PromptComparisonDemo() {
 
               <div className="mt-6 pt-5 border-t border-slate-100">
                 <p className="text-xs font-semibold text-slate-700 mb-2.5">Why this falls short</p>
-                <ul className="space-y-1.5 text-xs sm:text-sm text-slate-600">
+                <ul className="space-y-1.5 text-xs sm:text-sm text-brand-slate">
                   {scenario.weak.issues.map((issue) => (
                     <li key={issue} className="flex items-start gap-2">
                       <span className="text-amber-600 font-bold" aria-hidden="true">
@@ -302,7 +302,7 @@ export function PromptComparisonDemo() {
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                     <span>Structured Prompt</span>
                   </div>
-                  <span className="text-xs text-blue-300">
+                  <span className="text-xs text-brand-accent-light">
                     4-part {BRAND.identity.name} framework
                   </span>
                 </div>
@@ -312,10 +312,10 @@ export function PromptComparisonDemo() {
                   <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-2.5 text-xs sm:text-sm leading-relaxed">
                     {scenario.structured.parts.map((part) => {
                       const badgeColors: Record<string, string> = {
-                        Context: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
-                        Role: 'bg-violet-500/20 text-violet-300 border-violet-500/30',
-                        Task: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
-                        Boundaries: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+                        Context: 'bg-brand-primary/20 text-brand-accent-light border-brand-primary/40',
+                        Role: 'bg-white/10 text-white border-white/20',
+                        Task: 'bg-brand-primary/20 text-brand-accent-light border-brand-primary/40',
+                        Boundaries: 'bg-white/10 text-slate-200 border-white/20',
                       };
                       const cls =
                         badgeColors[part.label] ?? 'bg-slate-700 text-slate-200 border-slate-600';
@@ -337,7 +337,7 @@ export function PromptComparisonDemo() {
                   <p className="text-xs font-medium text-slate-400 mb-2">
                     Resulting Output · {scenario.structured.outputTitle}
                   </p>
-                  <div className="bg-brand-navy-elevated border border-blue-500/30 rounded-xl p-4 space-y-2.5 text-sm text-slate-100 leading-relaxed">
+                  <div className="bg-brand-navy-elevated border border-brand-primary/35 rounded-xl p-4 space-y-2.5 text-sm text-slate-100 leading-relaxed">
                     {scenario.structured.outputBody.map((line, i) => (
                       <p key={i}>{line}</p>
                     ))}
@@ -346,7 +346,7 @@ export function PromptComparisonDemo() {
               </div>
 
               <div className="mt-6 pt-5 border-t border-slate-800">
-                <p className="text-xs font-semibold text-blue-300 mb-2.5">Why this works better</p>
+                <p className="text-xs font-semibold text-brand-accent-light mb-2.5">Why this works better</p>
                 <ul className="space-y-1.5 text-xs sm:text-sm text-slate-300">
                   {scenario.structured.whyItWorks.map((point) => (
                     <li key={point} className="flex items-start gap-2">
@@ -364,7 +364,7 @@ export function PromptComparisonDemo() {
 
         {/* Quiet Action Footer */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
-          <span className="text-sm text-slate-600">
+          <span className="text-sm text-brand-slate">
             Learners practice frameworks like this live in our Varanasi sessions.
           </span>
           <div className="flex items-center gap-4">

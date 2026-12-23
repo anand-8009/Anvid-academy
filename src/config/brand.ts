@@ -2,16 +2,19 @@
  * ============================================================================
  * CENTRAL BRAND SYSTEM — SINGLE SOURCE OF TRUTH
  * ============================================================================
+ * Official Anvid Academy Brand Style Guide tokens and visual guidelines.
+ * Reference sheet: /assets/aistudio/Anvid_Academy_Brand_Guidelines_e90ed45d.html
+ *
  * Update brand identity, logo, colors, typography, or imagery here once,
  * and every page, component, brochure, and interactive section across the
  * website updates automatically.
  *
  * - Colors & fonts are synced to CSS custom properties on app boot via
  *   `applyBrandTheme()` (called in `src/main.tsx`) and mapped to Tailwind
- *   utilities (`bg-brand-primary`, `text-brand-navy`, `font-display`, etc.)
- *   in `src/index.css`.
- * - Keep `:root` fallback values in `src/index.css` aligned if you want
- *   instant pre-hydration color matching on initial load.
+ *   utilities (`bg-brand-primary`, `text-brand-navy`, `text-brand-slate`,
+ *   `border-brand-border`, `font-display`, etc.) in `src/index.css`.
+ * - Keep `:root` fallback values in `src/index.css` aligned for instant
+ *   pre-hydration color matching on initial load.
  */
 export const BRAND = {
   identity: {
@@ -28,33 +31,39 @@ export const BRAND = {
   logo: {
     primary: '/assets/aistudio/Anvid_Academy_Logo_Primary_07f253d1.png',
     alt: 'Anvid Academy Logo',
-    /** Background canvas behind the square logo mark (matches the logo backdrop) */
-    surfaceBg: '#F7F6F2',
+    /** Clean flat #FFFFFF logo container background per official style guide */
+    surfaceBg: '#FFFFFF',
   },
 
   colors: {
-    /** Primary brand accent — primary buttons, links, active states, highlights */
-    primary: '#356BFF',
-    /** Hover/pressed shade of primary accent */
-    primaryHover: '#2755D8',
-    /** Secondary highlight accent */
-    secondary: '#8B5CF6',
-    /** Primary dark brand tone — headings, dark sections, secondary dark buttons */
-    navy: '#0B1020',
-    /** Deepest dark gradient start for hero banners and CTA panels */
-    navyDeep: '#060A17',
-    /** Mid dark gradient end for hero banners and featured dark cards */
-    navyMid: '#131E40',
-    /** Elevated surface tone used inside dark cards (e.g., prompt demo output) */
-    navyElevated: '#131C38',
-    /** Default readable body text color */
-    ink: '#182033',
-    /** Primary soft page canvas tint */
-    surface: '#F6F8FC',
-    /** Alternate light section / card surface */
-    surfaceAlt: '#F8FAFC',
-    /** Square logo container background */
-    logoBg: '#F7F6F2',
+    /** Primary — Warm Vermilion · RGB(224, 90, 43) */
+    primary: '#E05A2B',
+    /** Hover/pressed shade of Warm Vermilion */
+    primaryHover: '#C54B20',
+    /** Light Warm Vermilion highlight for text/icons on Deep Obsidian surfaces */
+    accentLight: '#F2845C',
+    /** Secondary highlight for dark surfaces (kept strictly in Warm Vermilion family) */
+    secondary: '#F2845C',
+    /** Secondary — Deep Obsidian · RGB(17, 19, 24) */
+    navy: '#111318',
+    /** Deeper Obsidian shade for dark framing and footer bands */
+    navyDeep: '#0B0D11',
+    /** Mid Obsidian shade for dark panels and matte dividers */
+    navyMid: '#1A1D25',
+    /** Elevated Obsidian surface used inside dark interactive cards */
+    navyElevated: '#171A21',
+    /** Primary body ink — Deep Obsidian */
+    ink: '#111318',
+    /** Accent / Secondary Text — Muted Slate · RGB(74, 78, 90) */
+    slate: '#4A4E5A',
+    /** Official warm neutral border for cards, dividers, and logo containers */
+    border: '#E2DFD7',
+    /** Background — Warm Off-White · RGB(247, 245, 240) */
+    surface: '#F7F5F0',
+    /** Alternate soft warm section surface */
+    surfaceAlt: '#FBF9F5',
+    /** Flat 2D logo container background (no drop shadow, 1px #E2DFD7 border) */
+    logoBg: '#FFFFFF',
     /** WhatsApp action colors */
     whatsapp: '#25D366',
     whatsappHover: '#20bc5a',
@@ -63,15 +72,48 @@ export const BRAND = {
   },
 
   typography: {
-    displayFont: 'Plus Jakarta Sans',
-    bodyFont: 'DM Sans',
+    displayFont: 'Montserrat',
+    bodyFont: 'Inter',
     monoFont: 'JetBrains Mono',
-    displayStack: '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif',
-    bodyStack: '"DM Sans", ui-sans-serif, system-ui, sans-serif',
+    displayStack: '"Montserrat", ui-sans-serif, system-ui, sans-serif',
+    bodyStack: '"Inter", ui-sans-serif, system-ui, sans-serif',
     monoStack: '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace',
     /** Google Fonts stylesheet URL loaded dynamically when fonts change */
     googleFontsUrl:
-      'https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap',
+      'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap',
+  },
+
+  guidelines: {
+    documentPath: '/assets/aistudio/Anvid_Academy_Brand_Guidelines_e90ed45d.html',
+    palette: [
+      { role: 'Primary', name: 'Warm Vermilion', hex: '#E05A2B', rgb: 'RGB(224, 90, 43)' },
+      { role: 'Secondary', name: 'Deep Obsidian', hex: '#111318', rgb: 'RGB(17, 19, 24)' },
+      { role: 'Background', name: 'Warm Off-White', hex: '#F7F5F0', rgb: 'RGB(247, 245, 240)' },
+      { role: 'Accent', name: 'Muted Slate', hex: '#4A4E5A', rgb: 'RGB(74, 78, 90)' },
+    ],
+    typographySpec: {
+      heading: {
+        family: 'Montserrat',
+        weight: 'Bold (700)',
+        usage: 'Use for headlines, poster titles, slide headers, and callouts.',
+      },
+      body: {
+        family: 'Inter',
+        weight: 'Regular (400)',
+        usage: 'Use for body copy, labels, and digital interfaces.',
+      },
+    },
+    visualDos: [
+      'Feature the signature split-stroke Anvid Academy monogram and geometric upward-arrow motif as clean, flat graphic accents.',
+      'Keep photography bright, grounded, and human-centered with natural daylight, tidy workspaces, laptops, and youth actively building with AI tools.',
+      'Place the flat 2D Anvid Academy logo cleanly in a top or bottom corner with generous negative space, never as a 3D object inside a scene.',
+      'Use bold geometric typographic hierarchy, crisp grids, and matte color panels with ample breathing room.',
+    ],
+    visualDonts: [
+      'Never use glowing neon brains, futuristic blue holograms, generic robot clichés, or glossy 3D gradients.',
+      'Never redraw, distort, add drop shadows to, or recolor the Anvid Academy logo.',
+      'Avoid cluttered layouts or artificial stock visuals disconnected from real hands-on learning.',
+    ],
   },
 
   assets: {
@@ -101,12 +143,15 @@ export function applyBrandTheme(): void {
   const cssVars: Record<string, string> = {
     '--brand-primary': colors.primary,
     '--brand-primary-hover': colors.primaryHover,
+    '--brand-accent-light': colors.accentLight,
     '--brand-secondary': colors.secondary,
     '--brand-navy': colors.navy,
     '--brand-navy-deep': colors.navyDeep,
     '--brand-navy-mid': colors.navyMid,
     '--brand-navy-elevated': colors.navyElevated,
     '--brand-ink': colors.ink,
+    '--brand-slate': colors.slate,
+    '--brand-border': colors.border,
     '--brand-surface': colors.surface,
     '--brand-surface-alt': colors.surfaceAlt,
     '--brand-logo-bg': colors.logoBg,

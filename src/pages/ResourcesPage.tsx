@@ -33,13 +33,13 @@ export function ResourcesPage() {
       />
 
       {/* Visual Hero & Search */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-deep via-brand-navy to-brand-navy-mid text-white">
+      <section className="relative overflow-hidden bg-brand-navy text-white">
         <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200 mb-4">
-                <BookOpen className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-brand-accent-light mb-4">
+                <BookOpen className="w-3.5 h-3.5 text-brand-accent-light" aria-hidden="true" />
                 <span>AI Learning Hub</span>
               </span>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance mb-4">
@@ -94,7 +94,7 @@ export function ResourcesPage() {
                 className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-brand-navy text-white border-brand-navy'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-brand-navy'
+                    : 'bg-white text-brand-slate border-brand-border hover:border-slate-300 hover:text-brand-navy'
                 }`}
               >
                 {cat}
@@ -103,11 +103,11 @@ export function ResourcesPage() {
           </div>
 
           {filteredArticles.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+            <div className="bg-white border border-brand-border rounded-2xl p-10 text-center">
               <p className="text-base font-semibold text-brand-navy mb-2">
                 No matching articles found
               </p>
-              <p className="text-sm text-slate-600 mb-4">
+              <p className="text-sm text-brand-slate mb-4">
                 Try clearing your search or switching back to all categories.
               </p>
               <button
@@ -126,10 +126,10 @@ export function ResourcesPage() {
               {filteredArticles.map((article) => (
                 <article
                   key={article.slug}
-                  className="group bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="group bg-white border border-brand-border rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
                 >
                   <div>
-                    <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden border-b border-slate-200">
+                    <div className="relative aspect-[16/10] bg-slate-900 overflow-hidden border-b border-brand-border">
                       <ResilientImage
                         src={article.coverImage}
                         alt={article.coverAlt}
@@ -152,7 +152,7 @@ export function ResourcesPage() {
                           {article.title}
                         </Link>
                       </h2>
-                      <p className="text-sm text-slate-600 leading-relaxed">
+                      <p className="text-sm text-brand-slate leading-relaxed">
                         {article.description}
                       </p>
                     </div>

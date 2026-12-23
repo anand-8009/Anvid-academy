@@ -14,7 +14,7 @@ export function CourseDetailPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center">
         <h1 className="text-3xl font-bold text-brand-navy mb-3">Course Not Found</h1>
-        <p className="text-slate-600 mb-6">
+        <p className="text-brand-slate mb-6">
           The requested course track could not be found. Browse our available offline courses
           below.
         </p>
@@ -48,7 +48,7 @@ export function CourseDetailPage() {
       />
 
       {/* Header */}
-      <section className="bg-white border-b border-slate-200">
+      <section className="bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <Link
             to="/courses"
@@ -68,14 +68,14 @@ export function CourseDetailPage() {
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.1] text-balance mb-4">
                 {course.title}
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-brand-slate leading-relaxed max-w-2xl">
                 {course.fullDescription}
               </p>
             </div>
 
             {/* Key Batch Info Summary Card (Editable Placeholders) */}
-            <div className="lg:col-span-5 bg-brand-surface border border-slate-200 rounded-2xl p-6 space-y-3 text-sm">
-              <h2 className="text-base font-bold text-brand-navy pb-2 border-b border-slate-200">
+            <div className="lg:col-span-5 bg-brand-surface border border-brand-border rounded-2xl p-6 space-y-3 text-sm">
+              <h2 className="text-base font-bold text-brand-navy pb-2 border-b border-brand-border">
                 Course Snapshot
               </h2>
               <div>
@@ -89,7 +89,7 @@ export function CourseDetailPage() {
               <div>
                 <p className="text-xs text-slate-500">Batch Size &amp; Schedule</p>
                 <p className="font-medium text-brand-navy">{course.batchSize}</p>
-                <p className="text-xs text-slate-600 mt-0.5">{course.batchSchedule}</p>
+                <p className="text-xs text-brand-slate mt-0.5">{course.batchSchedule}</p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Upcoming Batch</p>
@@ -120,11 +120,11 @@ export function CourseDetailPage() {
       </section>
 
       {/* Ideal Learner & Prerequisites */}
-      <section className="py-14 bg-brand-surface border-b border-slate-200">
+      <section className="py-14 bg-brand-surface border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-white border border-slate-200 rounded-2xl p-7">
+          <div className="bg-white border border-brand-border rounded-2xl p-7">
             <h2 className="text-xl font-bold text-brand-navy mb-4">Ideal Learner Profile</h2>
-            <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+            <ul className="space-y-2.5 text-sm text-brand-slate leading-relaxed">
               {course.idealLearnerProfile.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-brand-primary shrink-0 mt-1" aria-hidden="true" />
@@ -134,9 +134,9 @@ export function CourseDetailPage() {
             </ul>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-7">
+          <div className="bg-white border border-brand-border rounded-2xl p-7">
             <h2 className="text-xl font-bold text-brand-navy mb-4">Prerequisites</h2>
-            <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+            <ul className="space-y-2.5 text-sm text-brand-slate leading-relaxed">
               {course.prerequisites.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-brand-primary shrink-0 mt-1" aria-hidden="true" />
@@ -149,16 +149,16 @@ export function CourseDetailPage() {
       </section>
 
       {/* Modules & Topics */}
-      <section className="py-14 bg-white border-b border-slate-200">
+      <section className="py-14 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-8">
             Modules &amp; Topics Covered
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {course.modules.map((mod) => (
-              <div key={mod.title} className="bg-brand-surface border border-slate-200 rounded-2xl p-6">
+              <div key={mod.title} className="bg-brand-surface border border-brand-border rounded-2xl p-6">
                 <h3 className="text-lg font-bold text-brand-navy mb-3">{mod.title}</h3>
-                <ul className="space-y-2 text-sm text-slate-600 leading-relaxed">
+                <ul className="space-y-2 text-sm text-brand-slate leading-relaxed">
                   {mod.topics.map((topic) => (
                     <li key={topic} className="flex items-start gap-2">
                       <span className="text-brand-primary font-bold" aria-hidden="true">
@@ -175,11 +175,11 @@ export function CourseDetailPage() {
       </section>
 
       {/* Learning Outcomes & Hands-On Projects */}
-      <section className="py-14 bg-brand-surface border-b border-slate-200">
+      <section className="py-14 bg-brand-surface border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-white border border-slate-200 rounded-2xl p-7">
+          <div className="bg-white border border-brand-border rounded-2xl p-7">
             <h2 className="text-xl font-bold text-brand-navy mb-4">Learning Outcomes</h2>
-            <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+            <ul className="space-y-2.5 text-sm text-brand-slate leading-relaxed">
               {course.learningOutcomes.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-brand-primary shrink-0 mt-1" aria-hidden="true" />
@@ -189,9 +189,9 @@ export function CourseDetailPage() {
             </ul>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl p-7">
+          <div className="bg-white border border-brand-border rounded-2xl p-7">
             <h2 className="text-xl font-bold text-brand-navy mb-4">Hands-On Projects</h2>
-            <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+            <ul className="space-y-2.5 text-sm text-brand-slate leading-relaxed">
               {course.handsOnProjects.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-brand-primary shrink-0 mt-1" aria-hidden="true" />
@@ -209,7 +209,7 @@ export function CourseDetailPage() {
           <div className="lg:col-span-5 space-y-6">
             <div>
               <h2 className="text-2xl font-bold text-brand-navy mb-2">Course Questions</h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-brand-slate">
                 Have questions before joining? Read common answers below or send an enquiry.
               </p>
             </div>

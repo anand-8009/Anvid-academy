@@ -9,7 +9,7 @@ interface BrochureHeaderProps {
 
 export function BrochureHeader({ documentLabel, title, subtitle }: BrochureHeaderProps) {
   return (
-    <header className="pb-6 mb-7 border-b border-slate-200">
+    <header className="pb-6 mb-7 border-b border-brand-border">
       <div className="flex items-start justify-between gap-6 mb-5">
         <div className="flex items-center gap-3">
           <BrandLogo size="lg" />
@@ -31,7 +31,7 @@ export function BrochureHeader({ documentLabel, title, subtitle }: BrochureHeade
       <h1 className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight leading-tight text-balance mb-2">
         {title}
       </h1>
-      <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">{subtitle}</p>
+      <p className="text-sm text-brand-slate leading-relaxed max-w-2xl">{subtitle}</p>
     </header>
   );
 }

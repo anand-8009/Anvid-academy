@@ -44,11 +44,11 @@ export function QuickEnquiryDrawer() {
       />
 
       {/* Slide-over Panel */}
-      <div className="relative z-10 w-full max-w-xl bg-white h-full shadow-2xl border-l border-slate-200 flex flex-col">
+      <div className="relative z-10 w-full max-w-xl bg-white h-full shadow-2xl border-l border-brand-border flex flex-col">
         {/* Sticky Drawer Header */}
-        <div className="px-6 py-5 border-b border-slate-200 flex items-start justify-between gap-4 shrink-0 bg-white">
+        <div className="px-6 py-5 border-b border-brand-border flex items-start justify-between gap-4 shrink-0 bg-white">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-blue-50 text-brand-primary flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-9 h-9 rounded-lg bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0 mt-0.5">
               <PhoneCall className="w-4 h-4" aria-hidden="true" />
             </div>
             <div>
@@ -58,7 +58,7 @@ export function QuickEnquiryDrawer() {
               >
                 Quick Enquiry &amp; Callback
               </h2>
-              <p className="text-xs text-slate-600 mt-0.5">
+              <p className="text-xs text-brand-slate mt-0.5">
                 Get batch timings, fees, or a school briefing from our Varanasi team.
               </p>
             </div>
@@ -68,7 +68,7 @@ export function QuickEnquiryDrawer() {
             type="button"
             onClick={closeDrawer}
             aria-label="Close quick enquiry drawer"
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 text-slate-600 hover:text-brand-navy hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-brand-border text-brand-slate hover:text-brand-navy hover:bg-slate-50 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -79,7 +79,7 @@ export function QuickEnquiryDrawer() {
           <div
             role="tablist"
             aria-label="Choose enquiry type"
-            className="grid grid-cols-2 gap-1.5 p-1 bg-white border border-slate-200 rounded-xl"
+            className="grid grid-cols-2 gap-1.5 p-1 bg-white border border-brand-border rounded-xl"
           >
             <button
               type="button"
@@ -89,7 +89,7 @@ export function QuickEnquiryDrawer() {
               className={`px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 state.track === 'individual'
                   ? 'bg-brand-primary text-white'
-                  : 'text-slate-600 hover:text-brand-navy'
+                  : 'text-brand-slate hover:text-brand-navy'
               }`}
             >
               Course / Counselling
@@ -102,7 +102,7 @@ export function QuickEnquiryDrawer() {
               className={`px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 state.track === 'school'
                   ? 'bg-brand-navy text-white'
-                  : 'text-slate-600 hover:text-brand-navy'
+                  : 'text-brand-slate hover:text-brand-navy'
               }`}
             >
               School Partnership
@@ -114,26 +114,29 @@ export function QuickEnquiryDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {state.track === 'individual' ? (
             <CourseEnquiryForm
-              key={`drawer-course-${state.courseSlug ?? 'default'}-${state.enquiryType}`}
+              key={`drawer-course-${state.courseSlug ?? 'default'}-${state.enquiryType}-${state.learnerProfile ?? ''}-${state.defaultMessage ?? ''}`}
               variant="drawer"
               sourcePage={state.sourcePage}
               defaultCourseSlug={state.courseSlug}
               defaultEnquiryType={state.enquiryType}
+              defaultLearnerProfile={state.learnerProfile}
+              defaultMessage={state.defaultMessage}
               ctaLabel="Request Callback & Details"
             />
           ) : (
             <SchoolEnquiryForm
-              key={`drawer-school-${state.schoolProgramme ?? 'default'}`}
+              key={`drawer-school-${state.schoolProgramme ?? 'default'}-${state.defaultMessage ?? ''}`}
               variant="drawer"
               sourcePage={state.sourcePage}
               defaultProgramme={state.schoolProgramme}
+              defaultMessage={state.defaultMessage}
               ctaLabel="Request School Callback"
             />
           )}
         </div>
 
         {/* Quiet Footer Link */}
-        <div className="px-6 py-3.5 border-t border-slate-200 bg-brand-surface-alt flex items-center justify-between gap-3 text-xs text-slate-600 shrink-0">
+        <div className="px-6 py-3.5 border-t border-brand-border bg-brand-surface-alt flex items-center justify-between gap-3 text-xs text-brand-slate shrink-0">
           <span>Prefer full contact options?</span>
           <Link
             to="/contact"

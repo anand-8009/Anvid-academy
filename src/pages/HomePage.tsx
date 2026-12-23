@@ -25,6 +25,8 @@ import { PromptComparisonDemo } from '../components/sections/PromptComparisonDem
 import { TrackSelector } from '../components/sections/TrackSelector';
 import { CopyingVsThinkingStrip } from '../components/sections/CopyingVsThinkingStrip';
 import { ProjectIdeaGenerator } from '../components/sections/ProjectIdeaGenerator';
+import { AiReadinessQuiz } from '../components/sections/AiReadinessQuiz';
+import { DemoSessionStrip } from '../components/sections/DemoSessionStrip';
 import { useEnquiryDrawer } from '../context/EnquiryDrawerContext';
 
 const CORE_PILLARS = [
@@ -32,25 +34,25 @@ const CORE_PILLARS = [
     icon: Lightbulb,
     title: 'Learn by Doing',
     desc: 'Hands-on laptop labs, not passive videos.',
-    accent: 'from-blue-500 to-indigo-600',
+    tileClass: 'bg-brand-primary text-white',
   },
   {
     icon: GraduationCap,
     title: 'Zero Jargon',
     desc: 'Plain-English lessons for every stream.',
-    accent: 'from-violet-500 to-purple-600',
+    tileClass: 'bg-brand-navy text-white',
   },
   {
     icon: Sparkles,
     title: 'Real Projects',
     desc: 'Ship study tools, sites & workflows.',
-    accent: 'from-emerald-500 to-teal-600',
+    tileClass: 'bg-brand-primary text-white',
   },
   {
     icon: ShieldCheck,
     title: 'Responsible AI',
     desc: 'Privacy, fact-checking & safe habits.',
-    accent: 'from-amber-500 to-orange-600',
+    tileClass: 'bg-brand-navy text-white',
   },
 ];
 
@@ -99,28 +101,28 @@ const PROCESS_STEPS = [
     icon: Compass,
     title: 'Grasp',
     detail: 'Live demos with everyday examples.',
-    color: 'from-blue-500 to-cyan-400',
+    tileClass: 'bg-brand-primary text-white',
   },
   {
     step: '02',
     icon: Laptop,
     title: 'Practice',
     detail: 'Side-by-side mentor lab coaching.',
-    color: 'from-indigo-500 to-blue-400',
+    tileClass: 'bg-brand-navy-elevated border border-white/15 text-brand-accent-light',
   },
   {
     step: '03',
     icon: Rocket,
     title: 'Build',
     detail: 'Ship a working guide or web app.',
-    color: 'from-violet-500 to-fuchsia-400',
+    tileClass: 'bg-brand-primary text-white',
   },
   {
     step: '04',
     icon: Eye,
     title: 'Verify',
     detail: 'Fact-check accuracy & safety.',
-    color: 'from-emerald-500 to-teal-400',
+    tileClass: 'bg-brand-navy-elevated border border-white/15 text-brand-accent-light',
   },
 ];
 
@@ -143,22 +145,24 @@ export function HomePage() {
       />
 
       {/* 1. Visual-First Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-deep via-brand-navy to-brand-navy-mid text-white py-14 lg:py-20">
-        <div className="absolute inset-0 bg-grid-dark opacity-70 pointer-events-none" />
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/25 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden bg-hero-brand-gradient text-white py-14 lg:py-20">
+        <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
+        <div
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-navy-deep/55 to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs font-semibold text-blue-200">
-                <MapPin className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-brand-accent-light">
+                <MapPin className="w-3.5 h-3.5 text-brand-accent-light" aria-hidden="true" />
                 <span>In-Person AI Academy · Varanasi</span>
               </div>
 
               <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.04] text-balance">
                 Learn AI.{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-300 to-violet-400">
+                <span className="text-brand-primary">
                   Build with AI.
                 </span>{' '}
                 Think Beyond AI.
@@ -172,7 +176,7 @@ export function HomePage() {
               <div className="flex flex-wrap gap-3.5 pt-1">
                 <Link
                   to="/schools"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-all duration-200 shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-colors duration-200 whitespace-nowrap"
                 >
                   <Users className="w-4 h-4" aria-hidden="true" />
                   <span>For Schools</span>
@@ -182,13 +186,13 @@ export function HomePage() {
                   to="/courses"
                   className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
                 >
-                  <PlayCircle className="w-4 h-4 text-blue-300" aria-hidden="true" />
+                  <PlayCircle className="w-4 h-4 text-brand-accent-light" aria-hidden="true" />
                   <span>AI Courses</span>
                 </Link>
                 <button
                   type="button"
                   onClick={() => openDrawer({ sourcePage: '/ (Hero Callback)' })}
-                  className="inline-flex items-center gap-2 px-4 py-3.5 text-sm font-medium text-blue-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-3.5 text-sm font-medium text-brand-accent-light hover:text-white transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <PhoneCall className="w-4 h-4" aria-hidden="true" />
                   <span>Request Callback</span>
@@ -220,9 +224,7 @@ export function HomePage() {
             {/* Layered Visual Collage Right Column */}
             <div className="lg:col-span-6 relative">
               <div className="relative mx-auto max-w-xl lg:max-w-none">
-                <div className="absolute -inset-2 bg-gradient-to-r from-blue-600/40 via-indigo-500/30 to-violet-600/40 rounded-[2rem] blur-xl opacity-60 pointer-events-none" />
-
-                <div className="relative rounded-3xl overflow-hidden border border-white/20 bg-slate-900 shadow-2xl">
+                <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-brand-navy-elevated">
                   <ResilientImage
                     src={ACADEMY_CONFIG.assets.heroStudio}
                     alt="Students collaborating in Varanasi AI learning studio"
@@ -232,9 +234,9 @@ export function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent pointer-events-none" />
                 </div>
 
-                {/* Floating Glass Badge 1 */}
-                <div className="hidden sm:flex items-center gap-3 absolute -top-5 -left-5 bg-brand-navy/85 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 shadow-xl animate-float-slow">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-brand-navy shrink-0">
+                {/* Floating Badge */}
+                <div className="hidden sm:flex items-center gap-3 absolute -top-5 -left-5 bg-brand-navy border border-white/20 rounded-2xl px-4 py-3 animate-float-slow">
+                  <div className="w-9 h-9 rounded-xl bg-brand-primary flex items-center justify-center text-white shrink-0">
                     <Sparkles className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -265,8 +267,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Visual Bento Gallery — Inside Anvid Academy */}
-      <section className="py-14 lg:py-18 bg-white border-b border-slate-200">
+      {/* 2. Compact 2-Step "Which Track Fits Me?" Selector (Parents, Schools, Students, Professionals) */}
+      <TrackSelector />
+
+      {/* 3. Visual Bento Gallery — Inside Anvid Academy */}
+      <section className="py-14 lg:py-18 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
@@ -291,7 +296,7 @@ export function HomePage() {
               <Link
                 key={tile.title}
                 to={tile.to}
-                className={`group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300 ${tile.span} ${tile.aspect}`}
+                className={`group relative rounded-2xl overflow-hidden border border-brand-border bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300 ${tile.span} ${tile.aspect}`}
               >
                 <ResilientImage
                   src={tile.image}
@@ -320,7 +325,7 @@ export function HomePage() {
       </section>
 
       {/* 3. Visual Pillars Strip */}
-      <section className="py-12 bg-brand-surface bg-dot-light border-b border-slate-200">
+      <section className="py-12 bg-brand-surface bg-dot-light border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CORE_PILLARS.map((pillar) => {
@@ -328,16 +333,16 @@ export function HomePage() {
               return (
                 <div
                   key={pillar.title}
-                  className="bg-white border border-slate-200 rounded-2xl p-5 flex items-center gap-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
+                  className="bg-white border border-brand-border rounded-2xl p-5 flex items-center gap-4 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
                 >
                   <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${pillar.accent} text-white flex items-center justify-center shrink-0 shadow-sm`}
+                    className={`w-12 h-12 rounded-xl ${pillar.tileClass} flex items-center justify-center shrink-0`}
                   >
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-brand-navy">{pillar.title}</h3>
-                    <p className="text-xs text-slate-600 mt-0.5 leading-snug">{pillar.desc}</p>
+                    <p className="text-xs text-brand-slate mt-0.5 leading-snug">{pillar.desc}</p>
                   </div>
                 </div>
               );
@@ -346,11 +351,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Compact 2-Step "Which Track Fits Me?" Selector */}
-      <TrackSelector />
-
       {/* 5. Dedicated Pathways — Image-Driven Cards */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
+      <section className="py-16 lg:py-20 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-xs font-semibold tracking-wider uppercase text-brand-primary mb-2">
@@ -363,7 +365,7 @@ export function HomePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* School Card */}
-            <div className="group bg-brand-surface-alt border border-slate-200 rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <div className="group bg-brand-surface-alt border border-brand-border rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
               <div>
                 <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
                   <ResilientImage
@@ -387,7 +389,7 @@ export function HomePage() {
                       (tag) => (
                         <span
                           key={tag}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-brand-border text-xs font-semibold text-slate-700"
                         >
                           <Check className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
                           {tag}
@@ -408,7 +410,7 @@ export function HomePage() {
                 </Link>
                 <Link
                   to="/brochure/school-overview"
-                  className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto py-3.5 px-4 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:border-brand-primary hover:text-brand-primary transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto py-3.5 px-4 text-xs font-semibold text-slate-700 bg-white border border-brand-border rounded-xl hover:border-brand-primary hover:text-brand-primary transition-colors whitespace-nowrap"
                 >
                   <FileDown className="w-4 h-4" aria-hidden="true" />
                   <span>PDF Overview</span>
@@ -417,7 +419,7 @@ export function HomePage() {
             </div>
 
             {/* Individual Courses Card */}
-            <div className="group bg-brand-surface-alt border border-slate-200 rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <div className="group bg-brand-surface-alt border border-brand-border rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
               <div>
                 <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
                   <ResilientImage
@@ -441,7 +443,7 @@ export function HomePage() {
                       (tag) => (
                         <span
                           key={tag}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-brand-border text-xs font-semibold text-slate-700"
                         >
                           <Check className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
                           {tag}
@@ -462,7 +464,7 @@ export function HomePage() {
                 </Link>
                 <Link
                   to="/brochure/course-syllabus"
-                  className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto py-3.5 px-4 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:border-brand-primary hover:text-brand-primary transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto py-3.5 px-4 text-xs font-semibold text-slate-700 bg-white border border-brand-border rounded-xl hover:border-brand-primary hover:text-brand-primary transition-colors whitespace-nowrap"
                 >
                   <FileDown className="w-4 h-4" aria-hidden="true" />
                   <span>PDF Syllabus</span>
@@ -473,12 +475,15 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. Visual 4-Step Lab Process Timeline */}
+      {/* 6. Free Demo Lab & School Leadership Briefing Conversion Strip */}
+      <DemoSessionStrip sourcePage="/ (Home Demo Strip)" />
+
+      {/* 7. Visual 4-Step Lab Process Timeline */}
       <section className="relative overflow-hidden py-16 lg:py-20 bg-brand-navy text-white">
         <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-xl mx-auto mb-12">
-            <p className="text-xs font-semibold tracking-wider uppercase text-blue-300 mb-2">
+            <p className="text-xs font-semibold tracking-wider uppercase text-brand-accent-light mb-2">
               How Sessions Work
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -488,7 +493,7 @@ export function HomePage() {
 
           <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div
-              className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-blue-500/40 via-violet-500/40 to-emerald-500/40 pointer-events-none"
+              className="hidden lg:block absolute top-11 left-[12%] right-[12%] h-px bg-white/15 pointer-events-none"
               aria-hidden="true"
             />
             {PROCESS_STEPS.map((step) => {
@@ -496,7 +501,7 @@ export function HomePage() {
               return (
                 <div
                   key={step.step}
-                  className="relative bg-slate-900/90 border border-slate-800 rounded-2xl p-6 hover:border-blue-500/50 transition-colors overflow-hidden"
+                  className="relative bg-brand-navy-elevated border border-white/10 rounded-2xl p-6 hover:border-brand-primary/60 transition-colors overflow-hidden"
                 >
                   <span
                     className="absolute -top-3 right-3 font-display text-6xl font-extrabold text-white/[0.04] select-none pointer-events-none"
@@ -505,11 +510,11 @@ export function HomePage() {
                     {step.step}
                   </span>
                   <div
-                    className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${step.color} text-white flex items-center justify-center shadow-lg mb-5 relative z-10`}
+                    className={`w-12 h-12 rounded-2xl ${step.tileClass} flex items-center justify-center mb-5 relative z-10`}
                   >
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <p className="font-mono text-xs text-blue-300 mb-1">Step {step.step}</p>
+                  <p className="font-mono text-xs text-brand-accent-light mb-1">Step {step.step}</p>
                   <h3 className="text-xl font-bold text-white mb-1">{step.title}</h3>
                   <p className="text-sm text-slate-300">{step.detail}</p>
                 </div>
@@ -522,10 +527,13 @@ export function HomePage() {
       {/* 7. Interactive Weak vs. Structured Prompt Demo */}
       <PromptComparisonDemo />
 
-      {/* 8. Visual Copying vs. Thinking With AI Trust Strip */}
+      {/* 9. Visual Copying vs. Thinking With AI Trust Strip */}
       <CopyingVsThinkingStrip />
 
-      {/* 9. Interactive Project Idea Generator */}
+      {/* 10. 60-Second AI Readiness Self-Check */}
+      <AiReadinessQuiz />
+
+      {/* 11. Interactive Project Idea Generator */}
       <ProjectIdeaGenerator />
 
       {/* 10. FAQ Section */}
@@ -563,10 +571,10 @@ export function HomePage() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy-deep via-brand-navy/90 to-brand-navy-mid/90 pointer-events-none" />
+        <div className="absolute inset-0 bg-brand-navy/90 pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
-            <Sparkles className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-brand-accent-light">
+            <Sparkles className="w-3.5 h-3.5 text-brand-accent-light" aria-hidden="true" />
             <span>Start in Varanasi</span>
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-balance">
@@ -576,7 +584,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => openDrawer({ sourcePage: '/ (Final CTA)' })}
-              className="inline-flex items-center gap-2 px-7 py-4 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-all shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-7 py-4 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-colors cursor-pointer whitespace-nowrap"
             >
               <PhoneCall className="w-4 h-4" aria-hidden="true" />
               <span>Request a Callback</span>

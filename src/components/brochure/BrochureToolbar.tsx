@@ -46,12 +46,12 @@ export function BrochureToolbar({
   };
 
   return (
-    <div className="print:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div className="print:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-brand-border">
       <div className="max-w-[210mm] mx-auto px-4 sm:px-6 py-3 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to={backTo}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-navy transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-slate hover:text-brand-navy transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>{backLabel}</span>

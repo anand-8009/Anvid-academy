@@ -19,7 +19,7 @@ export function SiteHeader() {
   const { openDrawer } = useEnquiryDrawer();
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Centralized Brand Logo & Wordmark */}
         <Link
@@ -32,7 +32,7 @@ export function SiteHeader() {
         {/* Zone 2: Clean single-line text navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-brand-slate"
         >
           {NAV_ITEMS.map((item) => (
             <NavLink
@@ -68,7 +68,7 @@ export function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-brand-border text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -79,7 +79,7 @@ export function SiteHeader() {
       {mobileOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-1"
+          className="lg:hidden bg-white border-b border-brand-border px-4 py-4 space-y-1"
         >
           {NAV_ITEMS.map((item) => (
             <NavLink

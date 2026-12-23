@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, RotateCcw, Building2, GraduationCap, Briefcase } from 'lucide-react';
+import { ArrowRight, RotateCcw, Building2, GraduationCap, Briefcase, Users } from 'lucide-react';
 import {
   useEnquiryDrawer,
   type OpenEnquiryDrawerOptions,
 } from '../../context/EnquiryDrawerContext';
 
-type RoleId = 'school_leader' | 'college_student' | 'professional';
+type RoleId = 'parent' | 'school_leader' | 'college_student' | 'professional';
 
 interface GoalOption {
   id: string;
@@ -32,6 +32,81 @@ interface RoleConfig {
 }
 
 const ROLE_CONFIGS: RoleConfig[] = [
+  {
+    id: 'parent',
+    label: 'Parent / Guardian',
+    sublabel: 'Classes 8–12 & college families',
+    icon: Users,
+    goals: [
+      {
+        id: 'parent-safe-habits',
+        label: 'Build safe, non-copying AI habits',
+        hint: 'Stop shortcuts, strengthen thinking',
+        recommendation: {
+          kicker: 'Parent Counselling · Responsible AI',
+          title: 'Free Demo Lab & Parent Orientation Call',
+          summary:
+            'See firsthand how our Varanasi mentors teach students to fact-check against textbooks, protect privacy, and think independently with AI.',
+          primaryCta: 'Book Parent Counselling Call',
+          drawerOptions: {
+            track: 'individual',
+            courseSlug: 'ai-foundations-and-practical-literacy',
+            enquiryType: 'counselling_call',
+            learnerProfile: 'Parent / Guardian Enquiring for Learner',
+            defaultMessage:
+              'I am a parent looking for safe, structured AI learning and non-copying study habits for my child in Varanasi.',
+            sourcePage: '/ (Track Selector · Parent)',
+          },
+          secondaryCta: 'Read Safety FAQs',
+          secondaryHref: '/faqs',
+        },
+      },
+      {
+        id: 'parent-exam-skills',
+        label: 'Help my child build real skills',
+        hint: 'Beginner offline lab (no coding)',
+        recommendation: {
+          kicker: 'Offline Course · Beginner Level',
+          title: 'AI Foundations & Practical Literacy',
+          summary:
+            'In-person small-batch sessions in Varanasi where students build active study workflows, clear presentations, and guided mini-projects.',
+          primaryCta: 'Ask About Next Batch',
+          drawerOptions: {
+            track: 'individual',
+            courseSlug: 'ai-foundations-and-practical-literacy',
+            enquiryType: 'course_admission',
+            learnerProfile: 'Parent / Guardian Enquiring for Learner',
+            defaultMessage:
+              'Enquiring as a parent for the Beginner AI Foundations offline batch in Varanasi.',
+            sourcePage: '/ (Track Selector · Parent)',
+          },
+          secondaryCta: 'View Syllabus PDF',
+          secondaryHref: '/brochure/course-syllabus?course=ai-foundations-and-practical-literacy',
+        },
+      },
+      {
+        id: 'parent-recommend-school',
+        label: 'Introduce this to my child’s school',
+        hint: 'Share overview with principal',
+        recommendation: {
+          kicker: 'School Partnership · Parent Referral',
+          title: 'Share Our 2-Page School Overview PDF',
+          summary:
+            'Download a concise overview written for school principals and coordinators—or introduce us so we can arrange a free awareness briefing.',
+          primaryCta: 'Connect Us With Your School',
+          drawerOptions: {
+            track: 'school',
+            schoolProgramme: 'Introductory AI Awareness Workshop',
+            defaultMessage:
+              'I am a parent who would like to introduce your School AI Workshop to our school principal/coordinator.',
+            sourcePage: '/ (Track Selector · Parent Referral)',
+          },
+          secondaryCta: 'Download School PDF',
+          secondaryHref: '/brochure/school-overview',
+        },
+      },
+    ],
+  },
   {
     id: 'school_leader',
     label: 'School Leader',
@@ -259,10 +334,10 @@ export function TrackSelector() {
     <section
       id="track-finder"
       aria-labelledby="track-finder-heading"
-      className="bg-brand-surface-alt border-b border-slate-200 py-8 sm:py-10"
+      className="bg-brand-surface-alt border-b border-brand-border py-8 sm:py-10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div className="bg-white border border-brand-border rounded-2xl p-6 sm:p-8 shadow-sm">
           {/* Top bar: Heading + Step indicator + Reset */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
             <div>
@@ -272,7 +347,7 @@ export function TrackSelector() {
               >
                 Which Track Fits Me?
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+              <p className="text-xs sm:text-sm text-brand-slate mt-0.5">
                 Answer 2 quick questions to jump straight to the right programme.
               </p>
             </div>
@@ -296,7 +371,7 @@ export function TrackSelector() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-brand-navy transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-brand-slate hover:text-brand-navy transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Reset</span>
@@ -308,9 +383,9 @@ export function TrackSelector() {
           {/* Step 1: Role Chooser */}
           <div>
             <p className="text-xs font-medium text-slate-500 mb-3">
-              Step 1 · Are you a School Leader, College Student, or Professional?
+              Step 1 · Choose who you are exploring for
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {ROLE_CONFIGS.map((role) => {
                 const Icon = role.icon;
                 const isSelected = selectedRole === role.id;
@@ -323,12 +398,12 @@ export function TrackSelector() {
                     className={`flex items-center gap-3.5 p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                       isSelected
                         ? 'bg-brand-navy text-white border-brand-navy shadow-sm'
-                        : 'bg-brand-surface-alt text-brand-ink border-slate-200 hover:border-brand-primary/50 hover:bg-white'
+                        : 'bg-brand-surface-alt text-brand-ink border-brand-border hover:border-brand-primary/50 hover:bg-white'
                     }`}
                   >
                     <div
                       className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                        isSelected ? 'bg-brand-primary text-white' : 'bg-white border border-slate-200 text-brand-primary'
+                        isSelected ? 'bg-brand-primary text-white' : 'bg-white border border-brand-border text-brand-primary'
                       }`}
                     >
                       <Icon className="w-5 h-5" aria-hidden="true" />
@@ -367,7 +442,7 @@ export function TrackSelector() {
                       className={`p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                         isSelected
                           ? 'bg-brand-primary/8 text-brand-navy border-brand-primary'
-                          : 'bg-white text-brand-ink border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                          : 'bg-white text-brand-ink border-brand-border hover:border-slate-300 hover:bg-slate-50'
                       }`}
                     >
                       <span className="block text-sm font-semibold leading-snug">{goal.label}</span>
@@ -387,7 +462,7 @@ export function TrackSelector() {
               className="mt-6 bg-brand-navy text-white rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
             >
               <div className="max-w-2xl">
-                <p className="text-xs font-medium text-blue-300 mb-1">
+                <p className="text-xs font-medium text-brand-accent-light mb-1">
                   Recommended Match · {activeGoal.recommendation.kicker}
                 </p>
                 <h3 className="text-lg sm:text-xl font-bold tracking-tight mb-1.5">

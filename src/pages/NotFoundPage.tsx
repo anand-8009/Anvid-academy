@@ -15,7 +15,7 @@ export function NotFoundPage() {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-4">
           This page could not be found.
         </h1>
-        <p className="text-base text-slate-600 mb-8">
+        <p className="text-base text-brand-slate mb-8">
           The link may have moved or been mistyped. Choose one of the main sections below to
           continue.
         </p>

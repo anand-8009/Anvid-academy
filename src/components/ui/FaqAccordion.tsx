@@ -17,7 +17,7 @@ export function FaqAccordion({ items, showCategoryLabel = false }: FaqAccordionP
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl bg-white overflow-hidden">
+    <div className="divide-y divide-brand-border border border-brand-border rounded-2xl bg-white overflow-hidden">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -46,7 +46,7 @@ export function FaqAccordion({ items, showCategoryLabel = false }: FaqAccordionP
               />
             </button>
             {isOpen && (
-              <div className="px-6 pb-5 pt-0 text-sm text-slate-600 leading-relaxed max-w-3xl">
+              <div className="px-6 pb-5 pt-0 text-sm text-brand-slate leading-relaxed max-w-3xl">
                 {item.answer}
               </div>
             )}

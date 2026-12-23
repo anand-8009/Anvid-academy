@@ -5,36 +5,42 @@
  * Edit colors or fonts in src/config/brand.ts to update the entire site from one place.
  */
 :root {
-  --brand-primary: #356BFF;
-  --brand-primary-hover: #2755D8;
-  --brand-secondary: #8B5CF6;
-  --brand-navy: #0B1020;
-  --brand-navy-deep: #060A17;
-  --brand-navy-mid: #131E40;
-  --brand-navy-elevated: #131C38;
-  --brand-ink: #182033;
-  --brand-surface: #F6F8FC;
-  --brand-surface-alt: #F8FAFC;
-  --brand-logo-bg: #F7F6F2;
+  --brand-primary: #E05A2B;
+  --brand-primary-hover: #C54B20;
+  --brand-accent-light: #F2845C;
+  --brand-secondary: #F2845C;
+  --brand-navy: #111318;
+  --brand-navy-deep: #0B0D11;
+  --brand-navy-mid: #1A1D25;
+  --brand-navy-elevated: #171A21;
+  --brand-ink: #111318;
+  --brand-slate: #4A4E5A;
+  --brand-border: #E2DFD7;
+  --brand-surface: #F7F5F0;
+  --brand-surface-alt: #FBF9F5;
+  --brand-logo-bg: #FFFFFF;
   --brand-whatsapp: #25D366;
   --brand-whatsapp-hover: #20bc5a;
   --brand-whatsapp-dark: #1F9E4E;
   --brand-whatsapp-dark-hover: #198240;
 
-  --brand-font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --brand-font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --brand-font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --brand-font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --brand-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @theme inline {
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-accent-light: var(--brand-accent-light);
   --color-brand-secondary: var(--brand-secondary);
   --color-brand-navy: var(--brand-navy);
   --color-brand-navy-deep: var(--brand-navy-deep);
   --color-brand-navy-mid: var(--brand-navy-mid);
   --color-brand-navy-elevated: var(--brand-navy-elevated);
   --color-brand-ink: var(--brand-ink);
+  --color-brand-slate: var(--brand-slate);
+  --color-brand-border: var(--brand-border);
   --color-brand-surface: var(--brand-surface);
   --color-brand-surface-alt: var(--brand-surface-alt);
   --color-brand-logo-bg: var(--brand-logo-bg);
@@ -66,7 +72,7 @@
   }
 }
 
-/* Subtle visual polish utilities for engaging, editorial layouts */
+/* Crisp flat geometric grid utilities per official Anvid Academy guidelines */
 .bg-grid-dark {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -76,10 +82,46 @@
 
 .bg-dot-light {
   background-image: radial-gradient(
-    color-mix(in srgb, var(--brand-primary) 14%, transparent) 1px,
+    color-mix(in srgb, var(--brand-slate) 12%, transparent) 1px,
     transparent 1px
   );
   background-size: 24px 24px;
+}
+
+@keyframes heroGradientShift {
+  0% {
+    background-position: 0% 45%;
+  }
+  50% {
+    background-position: 100% 55%;
+  }
+  100% {
+    background-position: 0% 45%;
+  }
+}
+
+.bg-hero-brand-gradient {
+  background-color: var(--brand-navy);
+  background-image:
+    radial-gradient(
+      62% 78% at 16% 24%,
+      color-mix(in srgb, var(--brand-primary) 28%, transparent) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      52% 68% at 86% 78%,
+      color-mix(in srgb, var(--brand-accent-light) 18%, transparent) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      125deg,
+      var(--brand-navy-deep) 0%,
+      var(--brand-navy) 46%,
+      color-mix(in srgb, var(--brand-primary) 18%, var(--brand-navy-mid)) 78%,
+      var(--brand-navy-deep) 100%
+    );
+  background-size: 160% 160%;
+  animation: heroGradientShift 14s ease-in-out infinite;
 }
 
 @keyframes floatSlow {

@@ -44,7 +44,7 @@ const SUBJECTS: SubjectMeta[] = [
     label: 'Science',
     icon: FlaskConical,
     image: ACADEMY_CONFIG.assets.courseFoundations,
-    accent: 'from-blue-500 to-cyan-500',
+    accent: 'bg-brand-primary',
     ideas: [
       {
         title: 'Chapter-Based Active Recall Quiz Page',
@@ -107,7 +107,7 @@ const SUBJECTS: SubjectMeta[] = [
     label: 'Commerce',
     icon: TrendingUp,
     image: ACADEMY_CONFIG.assets.offlineLab,
-    accent: 'from-emerald-500 to-teal-500',
+    accent: 'bg-brand-navy',
     ideas: [
       {
         title: 'Personal Monthly Budget & Expense Tracker',
@@ -170,7 +170,7 @@ const SUBJECTS: SubjectMeta[] = [
     label: 'History',
     icon: Landmark,
     image: ACADEMY_CONFIG.assets.aboutVaranasi,
-    accent: 'from-amber-500 to-orange-500',
+    accent: 'bg-brand-slate',
     ideas: [
       {
         title: 'Varanasi Heritage Walking Guide Prototype',
@@ -233,7 +233,7 @@ const SUBJECTS: SubjectMeta[] = [
     label: 'Local Business',
     icon: Store,
     image: ACADEMY_CONFIG.assets.projectCreative,
-    accent: 'from-violet-500 to-fuchsia-500',
+    accent: 'bg-brand-primary',
     ideas: [
       {
         title: 'Simple Showcase Website for a Local Shop',
@@ -321,7 +321,7 @@ export function ProjectIdeaGenerator() {
     <section
       id="project-idea-generator"
       aria-labelledby="project-idea-heading"
-      className="py-20 bg-brand-surface-alt border-b border-slate-200"
+      className="py-20 bg-brand-surface-alt border-b border-brand-border"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
@@ -335,7 +335,7 @@ export function ProjectIdeaGenerator() {
           >
             See what you could actually build in our lab.
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-brand-slate leading-relaxed">
             Pick a subject below to explore a concrete, mentor-guided mini-project students and
             teachers can create without prior coding experience.
           </p>
@@ -346,7 +346,7 @@ export function ProjectIdeaGenerator() {
           <div
             role="group"
             aria-label="Choose a subject"
-            className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 bg-white border border-slate-200 rounded-2xl shadow-sm"
+            className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 bg-white border border-brand-border rounded-2xl shadow-sm"
           >
             {SUBJECTS.map((subject) => {
               const Icon = subject.icon;
@@ -360,7 +360,7 @@ export function ProjectIdeaGenerator() {
                   className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
                       ? 'bg-brand-navy text-white shadow-sm'
-                      : 'text-slate-600 hover:text-brand-navy hover:bg-brand-surface-alt'
+                      : 'text-brand-slate hover:text-brand-navy hover:bg-brand-surface-alt'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -374,7 +374,7 @@ export function ProjectIdeaGenerator() {
         {/* Generated Mini-Project Card */}
         <div
           aria-live="polite"
-          className="max-w-5xl mx-auto bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm"
+          className="max-w-5xl mx-auto bg-white border border-brand-border rounded-3xl overflow-hidden shadow-sm"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Primary Project Brief */}
@@ -396,11 +396,11 @@ export function ProjectIdeaGenerator() {
                 <h3 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight text-balance mb-3">
                   {currentIdea.title}
                 </h3>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+                <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-6">
                   {currentIdea.summary}
                 </p>
 
-                <div className="pt-5 border-t border-slate-200 space-y-2 text-sm">
+                <div className="pt-5 border-t border-brand-border space-y-2 text-sm">
                   <p className="text-xs font-semibold text-slate-500">What You Finish With</p>
                   <p className="font-medium text-brand-navy leading-relaxed">{currentIdea.output}</p>
                   <p className="text-xs text-slate-500 pt-1">
@@ -409,7 +409,7 @@ export function ProjectIdeaGenerator() {
                 </div>
               </div>
 
-              <div className="pt-7 mt-7 border-t border-slate-200 flex flex-wrap items-center gap-3">
+              <div className="pt-7 mt-7 border-t border-brand-border flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={handleNextIdea}
@@ -440,7 +440,7 @@ export function ProjectIdeaGenerator() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/30 to-transparent" />
                 <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r ${activeSubject.accent} text-white text-xs font-bold absolute top-4 left-4 shadow-md`}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${activeSubject.accent} text-white text-xs font-bold absolute top-4 left-4`}
                 >
                   {activeSubject.label} Lab Build
                 </span>
@@ -448,13 +448,13 @@ export function ProjectIdeaGenerator() {
 
               <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-6">
                 <div>
-                  <p className="text-xs font-semibold text-blue-300 mb-4">
+                  <p className="text-xs font-semibold text-brand-accent-light mb-4">
                     3 Steps in the Lab
                   </p>
                   <ol className="space-y-3.5">
                     {currentIdea.steps.map((step, idx) => (
                       <li key={step} className="flex items-start gap-3">
-                        <span className="w-6 h-6 rounded-full bg-blue-500/20 text-blue-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <span className="w-6 h-6 rounded-full bg-brand-primary/20 text-brand-accent-light font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
                         <p className="text-sm text-slate-100 leading-snug">{step}</p>

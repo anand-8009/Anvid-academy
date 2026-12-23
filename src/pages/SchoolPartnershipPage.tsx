@@ -29,12 +29,13 @@ import { SeoHead } from '../components/seo/SeoHead';
 import { ResilientImage } from '../components/ui/ResilientImage';
 import { FaqAccordion } from '../components/ui/FaqAccordion';
 import { SchoolEnquiryForm } from '../components/forms/SchoolEnquiryForm';
+import { useEnquiryDrawer } from '../context/EnquiryDrawerContext';
 
 const STAKEHOLDER_ICONS = [
-  { icon: Building2, color: 'from-blue-500 to-indigo-600' },
-  { icon: Users, color: 'from-violet-500 to-purple-600' },
-  { icon: HeartHandshake, color: 'from-emerald-500 to-teal-600' },
-  { icon: GraduationCap, color: 'from-amber-500 to-orange-600' },
+  { icon: Building2, tileClass: 'bg-brand-primary text-white' },
+  { icon: Users, tileClass: 'bg-brand-navy text-white' },
+  { icon: HeartHandshake, tileClass: 'bg-brand-slate text-white' },
+  { icon: GraduationCap, tileClass: 'bg-brand-primary text-white' },
 ];
 
 const STAGE_VISUALS = [
@@ -45,13 +46,14 @@ const STAGE_VISUALS = [
 ];
 
 const WEEK_COLORS = [
-  { bar: 'w-1/4 bg-blue-500', text: 'text-blue-600' },
-  { bar: 'w-2/4 bg-indigo-500', text: 'text-indigo-600' },
-  { bar: 'w-3/4 bg-violet-500', text: 'text-violet-600' },
-  { bar: 'w-full bg-emerald-500', text: 'text-emerald-600' },
+  { bar: 'w-1/4 bg-brand-primary', text: 'text-brand-primary' },
+  { bar: 'w-2/4 bg-brand-navy', text: 'text-brand-navy' },
+  { bar: 'w-3/4 bg-brand-slate', text: 'text-brand-slate' },
+  { bar: 'w-full bg-brand-primary', text: 'text-brand-primary' },
 ];
 
 export function SchoolPartnershipPage() {
+  const { openDrawer } = useEnquiryDrawer();
   const [selectedStage, setSelectedStage] = useState(0);
   const schoolFaqs = FAQS_DATA.filter((f) => f.category === 'School Partnership Questions');
   const activeStageVisual = STAGE_VISUALS[selectedStage] ?? STAGE_VISUALS[0];
@@ -65,13 +67,13 @@ export function SchoolPartnershipPage() {
       />
 
       {/* Visual Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-deep via-brand-navy to-brand-navy-mid text-white">
+      <section className="relative overflow-hidden bg-brand-navy text-white">
         <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
-                <Building2 className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-brand-accent-light">
+                <Building2 className="w-3.5 h-3.5 text-brand-accent-light" aria-hidden="true" />
                 <span>School Partnerships · Classes 8–10+</span>
               </span>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
@@ -82,13 +84,22 @@ export function SchoolPartnershipPage() {
                 disruption to core academics.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
-                <a
-                  href="#enquiry"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-colors shadow-lg shadow-blue-500/25 whitespace-nowrap"
+                <button
+                  type="button"
+                  onClick={() =>
+                    openDrawer({
+                      track: 'school',
+                      schoolProgramme: 'Introductory AI Awareness Workshop',
+                      defaultMessage:
+                        'We would like to book a 20-minute School Leadership Briefing to explore an AI workshop or term module.',
+                      sourcePage: '/schools (Hero Briefing)',
+                    })
+                  }
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Book a School Briefing</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </a>
+                </button>
                 <Link
                   to="/brochure/school-overview"
                   className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 border border-white/20 rounded-xl hover:bg-white/20 transition-colors whitespace-nowrap"
@@ -114,7 +125,7 @@ export function SchoolPartnershipPage() {
       </section>
 
       {/* Stakeholders Benefit Grid */}
-      <section className="py-16 bg-brand-surface bg-dot-light border-b border-slate-200">
+      <section className="py-16 bg-brand-surface bg-dot-light border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-2">
@@ -132,15 +143,15 @@ export function SchoolPartnershipPage() {
               return (
                 <div
                   key={card.title}
-                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
+                  className="bg-white border border-brand-border rounded-2xl p-6 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all"
                 >
                   <div
-                    className={`w-11 h-11 rounded-xl bg-gradient-to-br ${meta.color} text-white flex items-center justify-center shadow-sm mb-4`}
+                    className={`w-11 h-11 rounded-xl ${meta.tileClass} flex items-center justify-center mb-4`}
                   >
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <h3 className="text-base font-bold text-brand-navy mb-3">{card.title}</h3>
-                  <ul className="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <ul className="space-y-2 text-xs sm:text-sm text-brand-slate leading-relaxed">
                     {card.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2">
                         <Check className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" aria-hidden="true" />
@@ -156,7 +167,7 @@ export function SchoolPartnershipPage() {
       </section>
 
       {/* Interactive 4-Stage Student Journey with Dynamic Visual Photo */}
-      <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
+      <section className="py-16 lg:py-20 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-2">
@@ -180,12 +191,12 @@ export function SchoolPartnershipPage() {
                     className={`w-full text-left p-5 rounded-2xl border transition-all flex items-center gap-4 cursor-pointer ${
                       isSelected
                         ? 'bg-brand-navy text-white border-brand-navy shadow-lg'
-                        : 'bg-brand-surface-alt text-brand-ink border-slate-200 hover:border-brand-primary/50'
+                        : 'bg-brand-surface-alt text-brand-ink border-brand-border hover:border-brand-primary/50'
                     }`}
                   >
                     <div
                       className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-                        isSelected ? 'bg-brand-primary text-white' : 'bg-white border border-slate-200 text-brand-primary'
+                        isSelected ? 'bg-brand-primary text-white' : 'bg-white border border-brand-border text-brand-primary'
                       }`}
                     >
                       <Icon className="w-5 h-5" aria-hidden="true" />
@@ -193,7 +204,7 @@ export function SchoolPartnershipPage() {
                     <div>
                       <span
                         className={`block font-mono text-xs mb-0.5 ${
-                          isSelected ? 'text-blue-300' : 'text-brand-primary'
+                          isSelected ? 'text-brand-accent-light' : 'text-brand-primary'
                         }`}
                       >
                         {stage.stage}
@@ -205,7 +216,7 @@ export function SchoolPartnershipPage() {
               })}
             </div>
 
-            <div className="lg:col-span-7 bg-brand-surface-alt border border-slate-200 rounded-3xl overflow-hidden shadow-sm flex flex-col">
+            <div className="lg:col-span-7 bg-brand-surface-alt border border-brand-border rounded-3xl overflow-hidden shadow-sm flex flex-col">
               <div className="relative aspect-[16/8] overflow-hidden bg-slate-900">
                 <ResilientImage
                   src={activeStageVisual.image}
@@ -215,7 +226,7 @@ export function SchoolPartnershipPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/20 to-transparent" />
                 <div className="absolute bottom-4 left-6 right-6">
-                  <p className="font-mono text-xs text-blue-300 mb-1">
+                  <p className="font-mono text-xs text-brand-accent-light mb-1">
                     {FOUR_STAGES[selectedStage].stage}
                   </p>
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
@@ -231,7 +242,7 @@ export function SchoolPartnershipPage() {
                   {FOUR_STAGES[selectedStage].points.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-start gap-2.5 text-sm text-brand-ink bg-white border border-slate-200 rounded-xl px-4 py-3"
+                      className="flex items-start gap-2.5 text-sm text-brand-ink bg-white border border-brand-border rounded-xl px-4 py-3"
                     >
                       <Check className="w-4 h-4 text-brand-primary shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{pt}</span>
@@ -245,7 +256,7 @@ export function SchoolPartnershipPage() {
       </section>
 
       {/* Sample 12-Week Structure with Visual Progress Bars */}
-      <section id="curriculum" className="py-16 lg:py-20 bg-brand-surface border-b border-slate-200">
+      <section id="curriculum" className="py-16 lg:py-20 bg-brand-surface border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-2">
@@ -254,7 +265,7 @@ export function SchoolPartnershipPage() {
             <h2 className="text-3xl font-extrabold text-brand-navy tracking-tight mb-2">
               Sample 12-week roadmap
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-brand-slate">
               Adaptable to your school&apos;s grade levels, lab hours, and calendar.
             </p>
           </div>
@@ -265,7 +276,7 @@ export function SchoolPartnershipPage() {
               return (
                 <div
                   key={block.phase}
-                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"
+                  className="bg-white border border-brand-border rounded-2xl p-6 shadow-sm"
                 >
                   <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mb-4">
                     <div className={`h-full rounded-full ${color.bar}`} />
@@ -274,7 +285,7 @@ export function SchoolPartnershipPage() {
                     {block.phase}
                   </p>
                   <h3 className="text-lg font-bold text-brand-navy mb-2">{block.focus}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{block.activities}</p>
+                  <p className="text-sm text-brand-slate leading-relaxed">{block.activities}</p>
                 </div>
               );
             })}
@@ -302,14 +313,14 @@ export function SchoolPartnershipPage() {
               return (
                 <div
                   key={item.title}
-                  className="bg-white border border-slate-200 rounded-2xl p-6 flex items-start gap-4"
+                  className="bg-white border border-brand-border rounded-2xl p-6 flex items-start gap-4"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-primary flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-brand-navy mb-1">{item.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{item.text}</p>
+                    <p className="text-sm text-brand-slate leading-relaxed">{item.text}</p>
                   </div>
                 </div>
               );
@@ -319,7 +330,7 @@ export function SchoolPartnershipPage() {
       </section>
 
       {/* Implementation Process */}
-      <section className="py-16 bg-white border-b border-slate-200">
+      <section className="py-16 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-2">
@@ -335,14 +346,14 @@ export function SchoolPartnershipPage() {
               return (
                 <div
                   key={step.num}
-                  className="bg-brand-surface-alt border border-slate-200 rounded-2xl p-6 text-center flex flex-col items-center gap-2.5"
+                  className="bg-brand-surface-alt border border-brand-border rounded-2xl p-6 text-center flex flex-col items-center gap-2.5"
                 >
                   <div className="w-12 h-12 rounded-2xl bg-brand-navy text-white flex items-center justify-center shadow-sm mb-1">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <p className="font-mono text-xs font-bold text-brand-primary">Step {step.num}</p>
                   <h3 className="text-base font-bold text-brand-navy">{step.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-600">{step.text}</p>
+                  <p className="text-xs sm:text-sm text-brand-slate">{step.text}</p>
                 </div>
               );
             })}

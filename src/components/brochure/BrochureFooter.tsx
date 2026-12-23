@@ -16,7 +16,7 @@ export function BrochureFooter({ enquiryPath, note, pageLabel }: BrochureFooterP
     typeof window !== 'undefined' ? `${window.location.origin}${enquiryPath}` : enquiryPath;
 
   return (
-    <footer className="mt-8 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-xs text-slate-500">
+    <footer className="mt-8 pt-4 border-t border-brand-border flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-xs text-slate-500">
       <div className="space-y-1">
         <p className="font-semibold text-brand-navy">
           {ACADEMY_CONFIG.name} · {ACADEMY_CONFIG.locationSummary}

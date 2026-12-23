@@ -10,6 +10,8 @@ interface CourseEnquiryFormProps {
   sourcePage: string;
   defaultCourseSlug?: string;
   defaultEnquiryType?: EnquiryType;
+  defaultLearnerProfile?: string;
+  defaultMessage?: string;
   heading?: string;
   description?: string;
   ctaLabel?: string;
@@ -28,6 +30,8 @@ export function CourseEnquiryForm({
   sourcePage,
   defaultCourseSlug = COURSES_DATA[0].slug,
   defaultEnquiryType = 'course_admission',
+  defaultLearnerProfile,
+  defaultMessage = '',
   heading = 'Enquire About Upcoming Batches & Counselling',
   description = 'Share your learning goals below. After submitting, our Varanasi team connects with you to clarify batch timings, fees, and whether Beginner or Intermediate fits best.',
   ctaLabel = 'Ask About Upcoming Batches',
@@ -38,18 +42,22 @@ export function CourseEnquiryForm({
 
   const initialCourse =
     COURSES_DATA.find((c) => c.slug === defaultCourseSlug) ?? COURSES_DATA[0];
+  const initialProfile =
+    defaultLearnerProfile && LEARNER_PROFILES.includes(defaultLearnerProfile)
+      ? defaultLearnerProfile
+      : LEARNER_PROFILES[0];
 
   const [form, setForm] = useState<CourseEnquiryInput>({
     fullName: '',
     email: '',
     phone: '',
     city: 'Varanasi',
-    learnerProfile: LEARNER_PROFILES[0],
+    learnerProfile: initialProfile,
     courseSlug: defaultCourseSlug === 'general' ? 'general' : initialCourse.slug,
     courseTitle:
       defaultCourseSlug === 'general' ? 'General Academy Enquiry' : initialCourse.title,
     enquiryType: defaultEnquiryType,
-    message: '',
+    message: defaultMessage,
     sourcePage,
   });
 
@@ -127,14 +135,14 @@ export function CourseEnquiryForm({
         className={
           variant === 'drawer'
             ? 'py-2'
-            : 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-8'
+            : 'bg-white border border-brand-border rounded-2xl p-6 sm:p-8'
         }
       >
         <div className="flex items-start gap-3 mb-4">
           <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
             <h3 className="text-xl font-bold text-brand-navy">Course Enquiry Submitted</h3>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-brand-slate mt-1">
               Reference ID: <span className="font-mono text-xs text-brand-navy">{submittedId}</span>
             </p>
           </div>
@@ -151,7 +159,7 @@ export function CourseEnquiryForm({
               setSubmittedId(null);
               setForm((prev) => ({ ...prev, message: '' }));
             }}
-            className="px-4 py-2.5 text-sm font-medium border border-slate-200 rounded-lg text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-sm font-medium border border-brand-border rounded-lg text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
           >
             Send Another Enquiry
           </button>
@@ -178,13 +186,13 @@ export function CourseEnquiryForm({
       className={
         variant === 'drawer'
           ? 'space-y-4'
-          : 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5'
+          : 'bg-white border border-brand-border rounded-2xl p-6 sm:p-8 space-y-5'
       }
     >
       {variant === 'card' && (
         <div>
           <h3 className="text-xl font-bold text-brand-navy tracking-tight">{heading}</h3>
-          <p className="text-sm text-slate-600 mt-1">{description}</p>
+          <p className="text-sm text-brand-slate mt-1">{description}</p>
         </div>
       )}
 
@@ -340,7 +348,7 @@ export function CourseEnquiryForm({
                 className={`px-3.5 py-2.5 text-xs font-medium rounded-lg border text-left transition-colors cursor-pointer ${
                   form.enquiryType === option.value
                     ? 'border-brand-primary bg-brand-primary/8 text-brand-navy'
-                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                    : 'border-brand-border bg-white text-brand-slate hover:border-slate-300'
                 }`}
               >
                 {option.label}
@@ -383,7 +391,7 @@ export function CourseEnquiryForm({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-brand-ink border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-brand-ink border border-brand-border rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 text-emerald-600" aria-hidden="true" />
             <span>Talk on WhatsApp</span>

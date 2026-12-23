@@ -8,6 +8,8 @@ export interface OpenEnquiryDrawerOptions {
   courseSlug?: string;
   schoolProgramme?: string;
   enquiryType?: EnquiryType;
+  learnerProfile?: string;
+  defaultMessage?: string;
   sourcePage?: string;
 }
 
@@ -17,6 +19,8 @@ interface EnquiryDrawerState {
   courseSlug?: string;
   schoolProgramme?: string;
   enquiryType: EnquiryType;
+  learnerProfile?: string;
+  defaultMessage?: string;
   sourcePage: string;
 }
 
@@ -33,6 +37,8 @@ const DEFAULT_STATE: EnquiryDrawerState = {
   courseSlug: undefined,
   schoolProgramme: undefined,
   enquiryType: 'counselling_call',
+  learnerProfile: undefined,
+  defaultMessage: undefined,
   sourcePage: '/',
 };
 
@@ -53,6 +59,8 @@ export function EnquiryDrawerProvider({ children }: { children: ReactNode }) {
       courseSlug: options?.courseSlug,
       schoolProgramme: options?.schoolProgramme,
       enquiryType: options?.enquiryType ?? 'counselling_call',
+      learnerProfile: options?.learnerProfile,
+      defaultMessage: options?.defaultMessage,
       sourcePage: options?.sourcePage ?? `${currentPath} (Quick Drawer)`,
     });
   }, []);

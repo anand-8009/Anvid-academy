@@ -25,14 +25,14 @@ export function CourseSyllabusBrochure() {
   const backLabel = isSingle ? `Back to ${selectedCourses[0].level} Track` : 'Back to Offline Courses';
 
   const filterControls = (
-    <div className="flex flex-wrap items-center gap-1 p-1 bg-brand-surface border border-slate-200 rounded-lg">
+    <div className="flex flex-wrap items-center gap-1 p-1 bg-brand-surface border border-brand-border rounded-lg">
       <button
         type="button"
         onClick={() => setSearchParams({})}
         className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
           !isSingle
             ? 'bg-brand-navy text-white'
-            : 'text-slate-600 hover:text-brand-navy'
+            : 'text-brand-slate hover:text-brand-navy'
         }`}
       >
         All 3 Tracks
@@ -45,7 +45,7 @@ export function CourseSyllabusBrochure() {
           className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
             activeSlug === course.slug
               ? 'bg-brand-navy text-white'
-              : 'text-slate-600 hover:text-brand-navy'
+              : 'text-brand-slate hover:text-brand-navy'
           }`}
         >
           {course.level}
@@ -87,7 +87,7 @@ export function CourseSyllabusBrochure() {
               key={course.slug}
               className={`brochure-sheet ${
                 !isFirst ? 'brochure-page-break' : ''
-              } max-w-[210mm] mx-auto bg-white border border-slate-200 shadow-sm rounded-xl print:border-0 print:shadow-none print:rounded-none p-7 sm:p-11 print:p-0`}
+              } max-w-[210mm] mx-auto bg-white border border-brand-border shadow-sm rounded-xl print:border-0 print:shadow-none print:rounded-none p-7 sm:p-11 print:p-0`}
             >
               {isFirst ? (
                 <BrochureHeader
@@ -96,7 +96,7 @@ export function CourseSyllabusBrochure() {
                   subtitle={course.fullDescription}
                 />
               ) : (
-                <div className="pb-5 mb-6 border-b border-slate-200">
+                <div className="pb-5 mb-6 border-b border-brand-border">
                   <div className="flex items-center justify-between gap-4 mb-3">
                     <p className="text-xs font-semibold text-brand-navy">
                       {BRAND.identity.name} · {BRAND.identity.city}
@@ -108,14 +108,14 @@ export function CourseSyllabusBrochure() {
                   <h2 className="text-2xl font-extrabold text-brand-navy tracking-tight mb-2">
                     {course.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-brand-slate leading-relaxed">
                     {course.fullDescription}
                   </p>
                 </div>
               )}
 
               {/* Course Snapshot Table */}
-              <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-lg bg-brand-surface-alt border border-slate-200 mb-6 text-xs break-inside-avoid">
+              <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-lg bg-brand-surface-alt border border-brand-border mb-6 text-xs break-inside-avoid">
                 <div>
                   <p className="text-slate-500 font-medium">Delivery Format</p>
                   <p className="text-brand-navy font-semibold mt-0.5">{course.deliveryFormat}</p>
@@ -127,12 +127,12 @@ export function CourseSyllabusBrochure() {
                 <div>
                   <p className="text-slate-500 font-medium">Batch Size &amp; Schedule</p>
                   <p className="text-brand-navy font-semibold mt-0.5">{course.batchSize}</p>
-                  <p className="text-slate-600 mt-0.5">{course.batchSchedule}</p>
+                  <p className="text-brand-slate mt-0.5">{course.batchSchedule}</p>
                 </div>
                 <div>
                   <p className="text-slate-500 font-medium">Fees &amp; Upcoming Batch</p>
                   <p className="text-brand-navy font-semibold mt-0.5">{course.feesPlaceholder}</p>
-                  <p className="text-slate-600 mt-0.5">{course.upcomingBatch}</p>
+                  <p className="text-brand-slate mt-0.5">{course.upcomingBatch}</p>
                 </div>
               </section>
 
@@ -173,7 +173,7 @@ export function CourseSyllabusBrochure() {
                   {course.modules.map((mod) => (
                     <div
                       key={mod.title}
-                      className="p-4 rounded-lg border border-slate-200 break-inside-avoid"
+                      className="p-4 rounded-lg border border-brand-border break-inside-avoid"
                     >
                       <h4 className="text-xs sm:text-sm font-bold text-brand-navy mb-2">
                         {mod.title}
@@ -195,7 +195,7 @@ export function CourseSyllabusBrochure() {
 
               {/* Outcomes & Hands-On Projects */}
               <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 break-inside-avoid">
-                <div className="p-4 rounded-lg bg-brand-surface-alt border border-slate-200">
+                <div className="p-4 rounded-lg bg-brand-surface-alt border border-brand-border">
                   <h3 className="text-xs font-bold text-brand-navy mb-2">Learning Outcomes</h3>
                   <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
                     {course.learningOutcomes.map((item) => (
@@ -207,7 +207,7 @@ export function CourseSyllabusBrochure() {
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-lg bg-brand-surface-alt border border-slate-200">
+                <div className="p-4 rounded-lg bg-brand-surface-alt border border-brand-border">
                   <h3 className="text-xs font-bold text-brand-navy mb-2">Hands-On Projects</h3>
                   <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
                     {course.handsOnProjects.map((item) => (

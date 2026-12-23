@@ -25,13 +25,13 @@ export function BrandLogo({
   className = '',
 }: BrandLogoProps) {
   const borderClass =
-    tone === 'dark' ? 'border-slate-700/60' : 'border-slate-200 shadow-sm';
+    tone === 'dark' ? 'border-slate-700/60' : 'border-brand-border';
   const nameClass = tone === 'dark' ? 'text-white' : 'text-brand-navy';
 
   return (
     <span className={`inline-flex items-center gap-3 ${className}`}>
       <span
-        className={`${SIZE_MAP[size]} overflow-hidden border ${borderClass} bg-brand-logo-bg p-0.5 shrink-0 block transition-transform group-hover:scale-105`}
+        className={`${SIZE_MAP[size]} overflow-hidden border ${borderClass} bg-brand-logo-bg p-1 shrink-0 block`}
       >
         <ResilientImage
           src={BRAND.logo.primary}

@@ -183,14 +183,14 @@ export function AdminPage() {
       <section className="py-12 lg:py-16 bg-brand-surface min-h-[75vh]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {!authReady ? (
-            <div className="bg-white border border-slate-200 rounded-2xl p-8 text-sm text-slate-600">
+            <div className="bg-white border border-brand-border rounded-2xl p-8 text-sm text-brand-slate">
               Checking authentication state...
             </div>
           ) : !user ? (
-            <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-8 text-center">
+            <div className="max-w-md mx-auto bg-white border border-brand-border rounded-2xl p-8 text-center">
               <ShieldCheck className="w-8 h-8 text-brand-primary mx-auto mb-3" aria-hidden="true" />
               <h1 className="text-2xl font-bold text-brand-navy mb-2">Academy Admin Console</h1>
-              <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+              <p className="text-sm text-brand-slate mb-6 leading-relaxed">
                 Sign in with the authorized academy Google account to review school partnership
                 leads, individual course enquiries, and catalogue records.
               </p>
@@ -209,7 +209,7 @@ export function AdminPage() {
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-white border border-brand-border rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h1 className="text-2xl font-bold text-brand-navy">
                     {ACADEMY_CONFIG.name} Console
@@ -223,7 +223,7 @@ export function AdminPage() {
                     type="button"
                     onClick={loadEnquiries}
                     disabled={loadingData}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border border-brand-border rounded-lg hover:bg-slate-50 cursor-pointer"
                   >
                     <RefreshCw
                       className={`w-3.5 h-3.5 ${loadingData ? 'animate-spin' : ''}`}
@@ -234,7 +234,7 @@ export function AdminPage() {
                   <button
                     type="button"
                     onClick={() => signOut(auth)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 border border-brand-border rounded-lg hover:bg-slate-50 cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Sign Out</span>
@@ -259,7 +259,7 @@ export function AdminPage() {
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border cursor-pointer ${
                     activeTab === 'school_leads'
                       ? 'bg-brand-navy text-white border-brand-navy'
-                      : 'bg-white text-slate-600 border-slate-200'
+                      : 'bg-white text-brand-slate border-brand-border'
                   }`}
                 >
                   School Partnership Leads ({schoolLeads.length})
@@ -270,7 +270,7 @@ export function AdminPage() {
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border cursor-pointer ${
                     activeTab === 'course_enquiries'
                       ? 'bg-brand-navy text-white border-brand-navy'
-                      : 'bg-white text-slate-600 border-slate-200'
+                      : 'bg-white text-brand-slate border-brand-border'
                   }`}
                 >
                   Individual Course Enquiries ({courseEnquiries.length})
@@ -281,7 +281,7 @@ export function AdminPage() {
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border cursor-pointer ${
                     activeTab === 'cms'
                       ? 'bg-brand-navy text-white border-brand-navy'
-                      : 'bg-white text-slate-600 border-slate-200'
+                      : 'bg-white text-brand-slate border-brand-border'
                   }`}
                 >
                   Content Structure Sync
@@ -291,14 +291,14 @@ export function AdminPage() {
               {activeTab === 'school_leads' && (
                 <div className="space-y-4">
                   {schoolLeads.length === 0 ? (
-                    <div className="bg-white border border-slate-200 rounded-2xl p-8 text-sm text-slate-600">
+                    <div className="bg-white border border-brand-border rounded-2xl p-8 text-sm text-brand-slate">
                       No school partnership enquiries recorded yet.
                     </div>
                   ) : (
                     schoolLeads.map((lead) => (
                       <div
                         key={lead.id}
-                        className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-start justify-between gap-4"
+                        className="bg-white border border-brand-border rounded-2xl p-6 flex flex-col lg:flex-row lg:items-start justify-between gap-4"
                       >
                         <div className="space-y-1.5 text-sm">
                           <p className="text-xs text-slate-500">
@@ -317,7 +317,7 @@ export function AdminPage() {
                             Interest: {lead.preferredProgramme}
                           </p>
                           {lead.message && (
-                            <p className="text-sm text-slate-600 pt-1">{lead.message}</p>
+                            <p className="text-sm text-brand-slate pt-1">{lead.message}</p>
                           )}
                         </div>
 
@@ -351,14 +351,14 @@ export function AdminPage() {
               {activeTab === 'course_enquiries' && (
                 <div className="space-y-4">
                   {courseEnquiries.length === 0 ? (
-                    <div className="bg-white border border-slate-200 rounded-2xl p-8 text-sm text-slate-600">
+                    <div className="bg-white border border-brand-border rounded-2xl p-8 text-sm text-brand-slate">
                       No individual course enquiries recorded yet.
                     </div>
                   ) : (
                     courseEnquiries.map((item) => (
                       <div
                         key={item.id}
-                        className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-start justify-between gap-4"
+                        className="bg-white border border-brand-border rounded-2xl p-6 flex flex-col lg:flex-row lg:items-start justify-between gap-4"
                       >
                         <div className="space-y-1.5 text-sm">
                           <p className="text-xs text-slate-500">
@@ -378,7 +378,7 @@ export function AdminPage() {
                             Track: {item.courseTitle}
                           </p>
                           {item.message && (
-                            <p className="text-sm text-slate-600 pt-1">{item.message}</p>
+                            <p className="text-sm text-brand-slate pt-1">{item.message}</p>
                           )}
                         </div>
 
@@ -410,11 +410,11 @@ export function AdminPage() {
               )}
 
               {activeTab === 'cms' && (
-                <div className="bg-white border border-slate-200 rounded-2xl p-7 space-y-4">
+                <div className="bg-white border border-brand-border rounded-2xl p-7 space-y-4">
                   <h2 className="text-lg font-bold text-brand-navy">
                     Firestore Catalogue Management
                   </h2>
-                  <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
+                  <p className="text-sm text-brand-slate leading-relaxed max-w-2xl">
                     Courses, conceptual projects, articles, and FAQs are pre-configured in modular
                     data files (`src/data/*`) and backed by matching Firestore collections
                     (`/courses`, `/projects`, `/articles`, `/faqs`). Click below to seed or refresh

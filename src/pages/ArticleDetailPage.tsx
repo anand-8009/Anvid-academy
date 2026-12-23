@@ -13,7 +13,7 @@ export function ArticleDetailPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center">
         <h1 className="text-3xl font-bold text-brand-navy mb-3">Article Not Found</h1>
-        <p className="text-slate-600 mb-6">
+        <p className="text-brand-slate mb-6">
           That learning guide could not be located. Browse our full AI Learning Hub below.
         </p>
         <Link
@@ -51,7 +51,7 @@ export function ArticleDetailPage() {
         }}
       />
 
-      <article className="bg-white border-b border-slate-200">
+      <article className="bg-white border-b border-brand-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <Link
             to="/resources"
@@ -74,9 +74,9 @@ export function ArticleDetailPage() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.12] text-balance mb-5">
             {article.title}
           </h1>
-          <p className="text-lg text-slate-600 leading-relaxed mb-8">{article.description}</p>
+          <p className="text-lg text-brand-slate leading-relaxed mb-8">{article.description}</p>
 
-          <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-slate-200 mb-10">
+          <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-brand-border mb-10">
             <ResilientImage
               src={article.coverImage}
               alt={article.coverAlt}
@@ -88,7 +88,7 @@ export function ArticleDetailPage() {
           {/* Table of Contents */}
           <nav
             aria-label="Table of contents"
-            className="bg-brand-surface border border-slate-200 rounded-xl p-5 mb-10"
+            className="bg-brand-surface border border-brand-border rounded-xl p-5 mb-10"
           >
             <p className="text-xs font-semibold text-brand-navy mb-2.5">In This Guide</p>
             <ul className="space-y-1.5 text-sm">
@@ -96,7 +96,7 @@ export function ArticleDetailPage() {
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="text-slate-600 hover:text-brand-primary transition-colors"
+                    className="text-brand-slate hover:text-brand-primary transition-colors"
                   >
                     {idx + 1}. {section.heading}
                   </a>
@@ -158,14 +158,14 @@ export function ArticleDetailPage() {
             <h2 className="text-xl font-bold text-brand-navy mb-6">Related Articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {relatedArticles.map((rel) => (
-                <div key={rel.slug} className="bg-white border border-slate-200 rounded-xl p-6">
+                <div key={rel.slug} className="bg-white border border-brand-border rounded-xl p-6">
                   <p className="text-xs text-brand-primary font-medium mb-1">{rel.category}</p>
                   <h3 className="text-base font-bold text-brand-navy mb-2">
                     <Link to={`/resources/${rel.slug}`} className="hover:text-brand-primary">
                       {rel.title}
                     </Link>
                   </h3>
-                  <p className="text-xs text-slate-600">{rel.description}</p>
+                  <p className="text-xs text-brand-slate">{rel.description}</p>
                 </div>
               ))}
             </div>

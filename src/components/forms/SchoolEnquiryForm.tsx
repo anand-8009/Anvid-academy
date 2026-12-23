@@ -7,6 +7,7 @@ import { ACADEMY_CONFIG, buildWhatsAppUrl } from '../../data/academyConfig';
 interface SchoolEnquiryFormProps {
   sourcePage: string;
   defaultProgramme?: string;
+  defaultMessage?: string;
   ctaLabel?: string;
   variant?: 'card' | 'drawer';
 }
@@ -30,6 +31,7 @@ const STUDENT_SIZE_OPTIONS = [
 export function SchoolEnquiryForm({
   sourcePage,
   defaultProgramme = PROGRAMME_OPTIONS[1],
+  defaultMessage = '',
   ctaLabel = 'Discuss an AI Programme for Your School',
   variant = 'card',
 }: SchoolEnquiryFormProps) {
@@ -44,7 +46,7 @@ export function SchoolEnquiryForm({
     city: 'Varanasi',
     studentCount: STUDENT_SIZE_OPTIONS[1],
     preferredProgramme: defaultProgramme,
-    message: '',
+    message: defaultMessage,
     sourcePage,
   });
 
@@ -105,14 +107,14 @@ export function SchoolEnquiryForm({
         className={
           variant === 'drawer'
             ? 'py-2'
-            : 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-8'
+            : 'bg-white border border-brand-border rounded-2xl p-6 sm:p-8'
         }
       >
         <div className="flex items-start gap-3 mb-4">
           <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
             <h3 className="text-xl font-bold text-brand-navy">School Partnership Enquiry Received</h3>
-            <p className="text-sm text-slate-600 mt-1">
+            <p className="text-sm text-brand-slate mt-1">
               Reference ID: <span className="font-mono text-xs text-brand-navy">{submittedId}</span>
             </p>
           </div>
@@ -129,7 +131,7 @@ export function SchoolEnquiryForm({
               setSubmittedId(null);
               setForm((prev) => ({ ...prev, message: '' }));
             }}
-            className="px-4 py-2.5 text-sm font-medium border border-slate-200 rounded-lg text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-sm font-medium border border-brand-border rounded-lg text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
           >
             Submit Another School Enquiry
           </button>
@@ -156,7 +158,7 @@ export function SchoolEnquiryForm({
       className={
         variant === 'drawer'
           ? 'space-y-4'
-          : 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5'
+          : 'bg-white border border-brand-border rounded-2xl p-6 sm:p-8 space-y-5'
       }
     >
       {variant === 'card' && (
@@ -164,7 +166,7 @@ export function SchoolEnquiryForm({
           <h3 className="text-xl font-bold text-brand-navy tracking-tight">
             Request a School Partnership Discussion
           </h3>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-brand-slate mt-1">
             Share your school details below. After submission, we prepare a brief walkthrough adapted
             to your grade levels and timetable.
           </p>
@@ -384,7 +386,7 @@ export function SchoolEnquiryForm({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-brand-ink border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-brand-ink border border-brand-border rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 text-emerald-600" aria-hidden="true" />
             <span>Talk on WhatsApp</span>

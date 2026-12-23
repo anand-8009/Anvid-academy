@@ -44,7 +44,7 @@ export function FaqsPage() {
         }}
       />
 
-      <section className="bg-white border-b border-slate-200">
+      <section className="bg-white border-b border-brand-border">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
           <p className="text-xs font-medium text-brand-primary mb-2">
             Transparent Answers
@@ -52,7 +52,7 @@ export function FaqsPage() {
           <h1 className="text-3xl sm:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.1] text-balance mb-4">
             Frequently Asked Questions
           </h1>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
+          <p className="text-base sm:text-lg text-brand-slate leading-relaxed mb-8 max-w-2xl">
             Honest, direct answers on what we teach, who our programmes fit, and how we protect
             student learning integrity.
           </p>
@@ -88,7 +88,7 @@ export function FaqsPage() {
                 className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-brand-navy text-white border-brand-navy'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-brand-navy'
+                    : 'bg-white text-brand-slate border-brand-border hover:border-slate-300 hover:text-brand-navy'
                 }`}
               >
                 {cat}
@@ -97,7 +97,7 @@ export function FaqsPage() {
           </div>
 
           {filteredFaqs.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
+            <div className="bg-white border border-brand-border rounded-2xl p-10 text-center">
               <p className="text-base font-semibold text-brand-navy mb-2">No matching questions</p>
               <button
                 type="button"
@@ -114,10 +114,10 @@ export function FaqsPage() {
             <FaqAccordion items={filteredFaqs} showCategoryLabel />
           )}
 
-          <div className="mt-10 bg-white border border-slate-200 rounded-2xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-10 bg-white border border-brand-border rounded-2xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-bold text-brand-navy">Still have a specific question?</h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-brand-slate">
                 Send a school or individual enquiry and our Varanasi team will respond clearly.
               </p>
             </div>

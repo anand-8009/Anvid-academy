@@ -21,7 +21,7 @@ export function LegalPage({ mode }: LegalPageProps) {
         path={isPrivacy ? '/privacy-policy' : '/terms'}
       />
 
-      <section className="bg-white border-b border-slate-200">
+      <section className="bg-white border-b border-brand-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <p className="text-xs font-medium text-brand-primary mb-2">
             Legal &amp; Transparency · {ACADEMY_CONFIG.name}
@@ -29,7 +29,7 @@ export function LegalPage({ mode }: LegalPageProps) {
           <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-4">
             {isPrivacy ? 'Privacy Policy' : 'Terms of Use'}
           </h1>
-          <div className="p-4 rounded-xl bg-brand-surface border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed mb-8">
+          <div className="p-4 rounded-xl bg-brand-surface border border-brand-border text-xs sm:text-sm text-slate-700 leading-relaxed mb-8">
             <strong>Review Notice:</strong> This standard legal template is provided for{' '}
             {ACADEMY_CONFIG.name} ({ACADEMY_CONFIG.locationSummary}) and has not been independently
             certified by legal counsel. Please review and customize all contact details and terms

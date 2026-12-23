@@ -29,37 +29,35 @@ import { SeoHead } from '../components/seo/SeoHead';
 import { ResilientImage } from '../components/ui/ResilientImage';
 import { FaqAccordion } from '../components/ui/FaqAccordion';
 import { CourseEnquiryForm } from '../components/forms/CourseEnquiryForm';
+import { useEnquiryDrawer } from '../context/EnquiryDrawerContext';
 import type { CourseLevel } from '../types/academy';
 
 const LEVEL_FILTERS: ('All' | CourseLevel)[] = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 
-const COURSE_VISUALS: Record<string, { image: string; accent: string; badge: string }> = {
+const COURSE_VISUALS: Record<string, { image: string; badge: string }> = {
   'ai-foundations-and-practical-literacy': {
     image: ACADEMY_CONFIG.assets.courseFoundations,
-    accent: 'from-blue-500 to-cyan-500',
-    badge: 'bg-blue-600 text-white',
+    badge: 'bg-brand-primary text-white',
   },
   'ai-builder-no-code-and-workflows': {
     image: ACADEMY_CONFIG.assets.projectsShowcase,
-    accent: 'from-violet-500 to-fuchsia-500',
-    badge: 'bg-violet-600 text-white',
+    badge: 'bg-brand-navy text-white',
   },
   'applied-ai-systems-and-agentic-workflows': {
     image: ACADEMY_CONFIG.assets.heroStudio,
-    accent: 'from-emerald-500 to-teal-500',
-    badge: 'bg-emerald-600 text-white',
+    badge: 'bg-brand-slate text-white',
   },
 };
 
 const SKILL_TILES = [
-  { icon: BookOpen, label: 'AI Fundamentals', color: 'bg-blue-50 text-blue-600' },
-  { icon: MessageSquare, label: 'Prompt Design', color: 'bg-indigo-50 text-indigo-600' },
-  { icon: Lightbulb, label: 'Study & Research', color: 'bg-amber-50 text-amber-600' },
-  { icon: Sparkles, label: 'Creative Workflows', color: 'bg-pink-50 text-pink-600' },
-  { icon: Globe, label: 'No-Code Websites', color: 'bg-violet-50 text-violet-600' },
-  { icon: BarChart3, label: 'Data & Charts', color: 'bg-emerald-50 text-emerald-600' },
-  { icon: Workflow, label: 'AI Agents & Flows', color: 'bg-cyan-50 text-cyan-600' },
-  { icon: ShieldCheck, label: 'Responsible AI', color: 'bg-slate-100 text-slate-700' },
+  { icon: BookOpen, label: 'AI Fundamentals', color: 'bg-brand-primary/10 text-brand-primary' },
+  { icon: MessageSquare, label: 'Prompt Design', color: 'bg-brand-surface text-brand-navy border border-brand-border' },
+  { icon: Lightbulb, label: 'Study & Research', color: 'bg-brand-primary/10 text-brand-primary' },
+  { icon: Sparkles, label: 'Creative Workflows', color: 'bg-brand-surface text-brand-navy border border-brand-border' },
+  { icon: Globe, label: 'No-Code Websites', color: 'bg-brand-primary/10 text-brand-primary' },
+  { icon: BarChart3, label: 'Data & Charts', color: 'bg-brand-surface text-brand-navy border border-brand-border' },
+  { icon: Workflow, label: 'AI Agents & Flows', color: 'bg-brand-primary/10 text-brand-primary' },
+  { icon: ShieldCheck, label: 'Responsible AI', color: 'bg-brand-surface text-brand-navy border border-brand-border' },
 ];
 
 const AUDIENCE_CHIPS = [
@@ -70,6 +68,7 @@ const AUDIENCE_CHIPS = [
 ];
 
 export function OfflineCoursesPage() {
+  const { openDrawer } = useEnquiryDrawer();
   const [selectedLevel, setSelectedLevel] = useState<'All' | CourseLevel>('All');
 
   const visibleCourses =
@@ -90,13 +89,13 @@ export function OfflineCoursesPage() {
       />
 
       {/* 1. Visual Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-deep via-brand-navy to-brand-navy-mid text-white">
+      <section className="relative overflow-hidden bg-brand-navy text-white">
         <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
-                <Laptop className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-brand-accent-light">
+                <Laptop className="w-3.5 h-3.5 text-brand-accent-light" aria-hidden="true" />
                 <span>In-Person Labs · Varanasi</span>
               </span>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
@@ -107,12 +106,28 @@ export function OfflineCoursesPage() {
                 background needed.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openDrawer({
+                      track: 'individual',
+                      courseSlug: 'ai-foundations-and-practical-literacy',
+                      enquiryType: 'counselling_call',
+                      defaultMessage:
+                        'I would like to reserve a seat for the next Free 45-Minute Demo Lab in Varanasi.',
+                      sourcePage: '/courses (Hero Free Demo)',
+                    })
+                  }
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <span>Book Free Demo Lab</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
                 <a
                   href="#courses-list"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-colors shadow-lg shadow-blue-500/25 whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-white/10 border border-white/20 rounded-xl hover:bg-white/20 transition-colors whitespace-nowrap"
                 >
                   <span>Browse 3 Tracks</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <Link
                   to="/brochure/course-syllabus"
@@ -139,7 +154,7 @@ export function OfflineCoursesPage() {
       </section>
 
       {/* 2. Course Tracks — Visual Cover Cards */}
-      <section id="courses-list" className="py-16 lg:py-20 bg-white border-b border-slate-200">
+      <section id="courses-list" className="py-16 lg:py-20 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
@@ -151,7 +166,7 @@ export function OfflineCoursesPage() {
               </h2>
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-brand-surface border border-slate-200 rounded-xl w-fit">
+            <div className="flex items-center gap-1 p-1 bg-brand-surface border border-brand-border rounded-xl w-fit">
               {LEVEL_FILTERS.map((level) => (
                 <button
                   key={level}
@@ -160,7 +175,7 @@ export function OfflineCoursesPage() {
                   className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     selectedLevel === level
                       ? 'bg-brand-navy text-white shadow-sm'
-                      : 'text-slate-600 hover:text-brand-navy'
+                      : 'text-brand-slate hover:text-brand-navy'
                   }`}
                 >
                   {level}
@@ -173,13 +188,12 @@ export function OfflineCoursesPage() {
             {visibleCourses.map((course) => {
               const visual = COURSE_VISUALS[course.slug] ?? {
                 image: ACADEMY_CONFIG.assets.offlineLab,
-                accent: 'from-blue-500 to-indigo-500',
                 badge: 'bg-brand-primary text-white',
               };
               return (
                 <article
                   key={course.slug}
-                  className="group bg-brand-surface-alt border border-slate-200 rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="group bg-brand-surface-alt border border-brand-border rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
                 >
                   <div>
                     <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
@@ -195,7 +209,7 @@ export function OfflineCoursesPage() {
                       >
                         {course.level} Track
                       </span>
-                      <span className="absolute bottom-3 left-4 right-4 text-xs font-medium text-blue-200">
+                      <span className="absolute bottom-3 left-4 right-4 text-xs font-medium text-brand-accent-light">
                         Offline Lab · Varanasi
                       </span>
                     </div>
@@ -204,11 +218,11 @@ export function OfflineCoursesPage() {
                       <h3 className="text-xl font-bold text-brand-navy mb-2 leading-snug">
                         {course.title}
                       </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                      <p className="text-sm text-brand-slate leading-relaxed mb-5">
                         {course.shortDescription}
                       </p>
 
-                      <div className="space-y-2.5 text-xs text-slate-700 border-t border-slate-200 pt-4">
+                      <div className="space-y-2.5 text-xs text-slate-700 border-t border-brand-border pt-4">
                         <p className="flex items-center gap-2">
                           <Clock className="w-4 h-4 text-brand-primary shrink-0" aria-hidden="true" />
                           <span>{course.duration}</span>
@@ -235,7 +249,7 @@ export function OfflineCoursesPage() {
                     </Link>
                     <Link
                       to={`/brochure/course-syllabus?course=${course.slug}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-3 text-xs font-semibold text-brand-primary bg-white border border-slate-200 rounded-xl hover:border-brand-primary whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-3 text-xs font-semibold text-brand-primary bg-white border border-brand-border rounded-xl hover:border-brand-primary whitespace-nowrap"
                     >
                       <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>PDF</span>
@@ -249,7 +263,7 @@ export function OfflineCoursesPage() {
       </section>
 
       {/* 3. Visual Who Should Join + Skill Tiles */}
-      <section className="py-16 bg-brand-surface bg-dot-light border-b border-slate-200">
+      <section className="py-16 bg-brand-surface bg-dot-light border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-2">
@@ -264,14 +278,14 @@ export function OfflineCoursesPage() {
                 return (
                   <div
                     key={chip.title}
-                    className="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-3.5 shadow-sm"
+                    className="bg-white border border-brand-border rounded-2xl p-5 flex items-start gap-3.5 shadow-sm"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-primary flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
                       <h3 className="text-sm font-bold text-brand-navy">{chip.title}</h3>
-                      <p className="text-xs text-slate-600 mt-0.5">{chip.sub}</p>
+                      <p className="text-xs text-brand-slate mt-0.5">{chip.sub}</p>
                     </div>
                   </div>
                 );
@@ -289,7 +303,7 @@ export function OfflineCoursesPage() {
                 return (
                   <div
                     key={tile.label}
-                    className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col items-start gap-3 hover:-translate-y-0.5 hover:shadow-md transition-all"
+                    className="bg-white border border-brand-border rounded-2xl p-5 flex flex-col items-start gap-3 hover:-translate-y-0.5 hover:shadow-md transition-all"
                   >
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center ${tile.color}`}
@@ -306,7 +320,7 @@ export function OfflineCoursesPage() {
       </section>
 
       {/* 4. Visual Admission Steps Strip */}
-      <section className="py-14 bg-white border-b border-slate-200">
+      <section className="py-14 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-1.5">
@@ -327,14 +341,14 @@ export function OfflineCoursesPage() {
               return (
                 <div
                   key={item.step}
-                  className="bg-brand-surface-alt border border-slate-200 rounded-2xl p-6 text-center flex flex-col items-center gap-3"
+                  className="bg-brand-surface-alt border border-brand-border rounded-2xl p-6 text-center flex flex-col items-center gap-3"
                 >
                   <div className="w-12 h-12 rounded-2xl bg-brand-navy text-white flex items-center justify-center shadow-sm">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <p className="font-mono text-xs font-bold text-brand-primary">Step {item.step}</p>
                   <h3 className="text-base font-bold text-brand-navy">{item.title}</h3>
-                  <p className="text-xs text-slate-600 flex items-center gap-1">
+                  <p className="text-xs text-brand-slate flex items-center gap-1">
                     <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                     {item.sub}
                   </p>
@@ -357,7 +371,7 @@ export function OfflineCoursesPage() {
                 <h2 className="text-3xl font-extrabold text-brand-navy tracking-tight mb-3 text-balance">
                   Ask about upcoming Varanasi batches.
                 </h2>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-brand-slate leading-relaxed">
                   Unsure which track fits you? Send a quick enquiry for a friendly counselling call.
                 </p>
               </div>
