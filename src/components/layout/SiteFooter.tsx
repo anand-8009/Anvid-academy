@@ -171,12 +171,18 @@ export function SiteFooter() {
                 </div>
               </div>
 
-              {hasContactDetails ? (
+              {hasContactDetails && (
                 <div className="space-y-2 pt-2 border-t border-white/10 text-xs text-slate-300">
                   {ACADEMY_CONFIG.phoneNumber && (
                     <p className="flex items-center gap-2">
                       <Phone className="w-3.5 h-3.5 text-brand-accent-light shrink-0" aria-hidden="true" />
                       <span>{ACADEMY_CONFIG.phoneNumber}</span>
+                    </p>
+                  )}
+                  {ACADEMY_CONFIG.whatsappNumber && (
+                    <p className="flex items-center gap-2">
+                      <Phone className="w-3.5 h-3.5 text-brand-accent-light shrink-0" aria-hidden="true" />
+                      <span>WhatsApp: +{ACADEMY_CONFIG.whatsappNumber.slice(0, 2)} {ACADEMY_CONFIG.whatsappNumber.slice(2, 7)} {ACADEMY_CONFIG.whatsappNumber.slice(7)}</span>
                     </p>
                   )}
                   {ACADEMY_CONFIG.publicEmail && (
@@ -186,26 +192,26 @@ export function SiteFooter() {
                     </p>
                   )}
                 </div>
-              ) : (
-                <div className="pt-2.5 border-t border-white/10">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openDrawer({
-                        track: 'individual',
-                        enquiryType: 'counselling_call',
-                        defaultMessage:
-                          'I would like campus visit details and upcoming batch timings in Varanasi.',
-                        sourcePage: 'Footer Centre Card',
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent-light hover:text-white transition-colors cursor-pointer"
-                  >
-                    <span>Book a campus visit or demo lab</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </div>
               )}
+
+              <div className="pt-2.5 border-t border-white/10">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openDrawer({
+                      track: 'individual',
+                      enquiryType: 'counselling_call',
+                      defaultMessage:
+                        'I would like campus visit details and upcoming batch timings in Varanasi.',
+                      sourcePage: 'Footer Centre Card',
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent-light hover:text-white transition-colors cursor-pointer"
+                >
+                  <span>Book a campus visit or demo lab</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

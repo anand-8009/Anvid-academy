@@ -20,7 +20,7 @@ export const ACADEMY_CONFIG = {
   addressLine: '',
   addressPlaceholder: 'Varanasi training centre — exact campus visit details shared upon enquiry',
   phoneNumber: '',
-  whatsappNumber: '', // Format when configured: '919XXXXXXXXX' (without +)
+  whatsappNumber: '917408769190', // Format when configured: '919XXXXXXXXX' (without +)
   publicEmail: '',
   googleMapsEmbedUrl: '',
   googleBusinessProfileUrl: '',
