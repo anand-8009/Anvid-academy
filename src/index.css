@@ -1,17 +1,59 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+/*
+ * Default brand tokens (synced at runtime from src/config/brand.ts via applyBrandTheme()).
+ * Edit colors or fonts in src/config/brand.ts to update the entire site from one place.
+ */
+:root {
+  --brand-primary: #356BFF;
+  --brand-primary-hover: #2755D8;
+  --brand-secondary: #8B5CF6;
+  --brand-navy: #0B1020;
+  --brand-navy-deep: #060A17;
+  --brand-navy-mid: #131E40;
+  --brand-navy-elevated: #131C38;
+  --brand-ink: #182033;
+  --brand-surface: #F6F8FC;
+  --brand-surface-alt: #F8FAFC;
+  --brand-logo-bg: #F7F6F2;
+  --brand-whatsapp: #25D366;
+  --brand-whatsapp-hover: #20bc5a;
+  --brand-whatsapp-dark: #1F9E4E;
+  --brand-whatsapp-dark-hover: #198240;
+
+  --brand-font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --brand-font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --brand-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-navy-deep: var(--brand-navy-deep);
+  --color-brand-navy-mid: var(--brand-navy-mid);
+  --color-brand-navy-elevated: var(--brand-navy-elevated);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-surface: var(--brand-surface);
+  --color-brand-surface-alt: var(--brand-surface-alt);
+  --color-brand-logo-bg: var(--brand-logo-bg);
+  --color-brand-whatsapp: var(--brand-whatsapp);
+  --color-brand-whatsapp-hover: var(--brand-whatsapp-hover);
+  --color-brand-whatsapp-dark: var(--brand-whatsapp-dark);
+  --color-brand-whatsapp-dark-hover: var(--brand-whatsapp-dark-hover);
+
+  --font-display: var(--brand-font-display);
+  --font-sans: var(--brand-font-sans);
+  --font-mono: var(--brand-font-mono);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color: #182033;
-    background-color: #F6F8FC;
+    color: var(--brand-ink);
+    background-color: var(--brand-surface);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -19,7 +61,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #356BFF;
+    outline: 2px solid var(--brand-primary);
     outline-offset: 2px;
   }
 }
@@ -33,7 +75,10 @@
 }
 
 .bg-dot-light {
-  background-image: radial-gradient(rgba(53, 107, 255, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--brand-primary) 14%, transparent) 1px,
+    transparent 1px
+  );
   background-size: 24px 24px;
 }
 
@@ -74,7 +119,7 @@
   html,
   body {
     background-color: #ffffff !important;
-    color: #182033 !important;
+    color: var(--brand-ink) !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

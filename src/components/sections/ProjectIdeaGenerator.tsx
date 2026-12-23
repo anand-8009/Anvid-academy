@@ -321,17 +321,17 @@ export function ProjectIdeaGenerator() {
     <section
       id="project-idea-generator"
       aria-labelledby="project-idea-heading"
-      className="py-20 bg-[#F8FAFC] border-b border-slate-200"
+      className="py-20 bg-brand-surface-alt border-b border-slate-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="max-w-2xl mx-auto text-center mb-10">
-          <p className="text-xs font-semibold tracking-wider uppercase text-[#356BFF] mb-2">
+          <p className="text-xs font-semibold tracking-wider uppercase text-brand-primary mb-2">
             Try It Now
           </p>
           <h2
             id="project-idea-heading"
-            className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight text-balance mb-3"
+            className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight text-balance mb-3"
           >
             See what you could actually build in our lab.
           </h2>
@@ -359,8 +359,8 @@ export function ProjectIdeaGenerator() {
                   onClick={() => handleSubjectChange(subject.id)}
                   className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-semibold rounded-xl transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-[#0B1020] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-[#0B1020] hover:bg-[#F8FAFC]'
+                      ? 'bg-brand-navy text-white shadow-sm'
+                      : 'text-slate-600 hover:text-brand-navy hover:bg-brand-surface-alt'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -382,7 +382,7 @@ export function ProjectIdeaGenerator() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-3">
                   <p>
-                    <span className="font-semibold text-[#356BFF]">{activeSubject.label}</span>
+                    <span className="font-semibold text-brand-primary">{activeSubject.label}</span>
                     <span aria-hidden="true"> · </span>
                     <span>{currentIdea.level}</span>
                     <span aria-hidden="true"> · </span>
@@ -393,7 +393,7 @@ export function ProjectIdeaGenerator() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#0B1020] tracking-tight text-balance mb-3">
+                <h3 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight text-balance mb-3">
                   {currentIdea.title}
                 </h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
@@ -402,7 +402,7 @@ export function ProjectIdeaGenerator() {
 
                 <div className="pt-5 border-t border-slate-200 space-y-2 text-sm">
                   <p className="text-xs font-semibold text-slate-500">What You Finish With</p>
-                  <p className="font-medium text-[#0B1020] leading-relaxed">{currentIdea.output}</p>
+                  <p className="font-medium text-brand-navy leading-relaxed">{currentIdea.output}</p>
                   <p className="text-xs text-slate-500 pt-1">
                     Best suited for: <span className="text-slate-700 font-medium">{currentIdea.audience}</span>
                   </p>
@@ -413,15 +413,15 @@ export function ProjectIdeaGenerator() {
                 <button
                   type="button"
                   onClick={handleNextIdea}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0B1020] bg-[#F8FAFC] border border-slate-300 rounded-xl hover:bg-slate-100 transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-brand-navy bg-brand-surface-alt border border-slate-300 rounded-xl hover:bg-slate-100 transition-colors whitespace-nowrap cursor-pointer"
                 >
-                  <RefreshCw className="w-4 h-4 text-[#356BFF]" aria-hidden="true" />
+                  <RefreshCw className="w-4 h-4 text-brand-primary" aria-hidden="true" />
                   <span>Try Another Idea</span>
                 </button>
 
                 <Link
                   to={currentIdea.ctaTo}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2855D8] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-colors whitespace-nowrap"
                 >
                   <span>{currentIdea.ctaLabel}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -430,7 +430,7 @@ export function ProjectIdeaGenerator() {
             </div>
 
             {/* Right Photo-Backed 3-Step Lab Plan & Verification Check */}
-            <div className="lg:col-span-5 bg-[#0B1020] text-white flex flex-col justify-between overflow-hidden">
+            <div className="lg:col-span-5 bg-brand-navy text-white flex flex-col justify-between overflow-hidden">
               <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
                 <ResilientImage
                   src={activeSubject.image}
@@ -438,7 +438,7 @@ export function ProjectIdeaGenerator() {
                   fallbackTitle={activeSubject.label}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020] via-[#0B1020]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/30 to-transparent" />
                 <span
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r ${activeSubject.accent} text-white text-xs font-bold absolute top-4 left-4 shadow-md`}
                 >
@@ -482,7 +482,7 @@ export function ProjectIdeaGenerator() {
           Curated sample mini-projects showing our hands-on teaching approach.{' '}
           <Link
             to="/projects"
-            className="font-semibold text-[#356BFF] hover:text-[#2755D8] underline underline-offset-2"
+            className="font-semibold text-brand-primary hover:text-brand-primary-hover underline underline-offset-2"
           >
             Browse full conceptual examples
           </Link>

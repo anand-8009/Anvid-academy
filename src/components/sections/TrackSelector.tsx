@@ -259,7 +259,7 @@ export function TrackSelector() {
     <section
       id="track-finder"
       aria-labelledby="track-finder-heading"
-      className="bg-[#F8FAFC] border-b border-slate-200 py-8 sm:py-10"
+      className="bg-brand-surface-alt border-b border-slate-200 py-8 sm:py-10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -268,7 +268,7 @@ export function TrackSelector() {
             <div>
               <h2
                 id="track-finder-heading"
-                className="text-lg sm:text-xl font-bold text-[#0B1020] tracking-tight"
+                className="text-lg sm:text-xl font-bold text-brand-navy tracking-tight"
               >
                 Which Track Fits Me?
               </h2>
@@ -279,15 +279,15 @@ export function TrackSelector() {
 
             <div className="flex items-center gap-4 text-xs shrink-0">
               <div className="flex items-center gap-2 text-slate-500">
-                <span className={currentStep === 1 ? 'font-semibold text-[#356BFF]' : 'text-slate-500'}>
+                <span className={currentStep === 1 ? 'font-semibold text-brand-primary' : 'text-slate-500'}>
                   1. Role
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className={currentStep === 2 ? 'font-semibold text-[#356BFF]' : 'text-slate-500'}>
+                <span className={currentStep === 2 ? 'font-semibold text-brand-primary' : 'text-slate-500'}>
                   2. Goal
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className={currentStep === 3 ? 'font-semibold text-[#356BFF]' : 'text-slate-500'}>
+                <span className={currentStep === 3 ? 'font-semibold text-brand-primary' : 'text-slate-500'}>
                   Match
                 </span>
               </div>
@@ -296,7 +296,7 @@ export function TrackSelector() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-[#0B1020] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-brand-navy transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Reset</span>
@@ -322,13 +322,13 @@ export function TrackSelector() {
                     aria-pressed={isSelected}
                     className={`flex items-center gap-3.5 p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0B1020] text-white border-[#0B1020] shadow-sm'
-                        : 'bg-[#F8FAFC] text-[#182033] border-slate-200 hover:border-[#356BFF]/50 hover:bg-white'
+                        ? 'bg-brand-navy text-white border-brand-navy shadow-sm'
+                        : 'bg-brand-surface-alt text-brand-ink border-slate-200 hover:border-brand-primary/50 hover:bg-white'
                     }`}
                   >
                     <div
                       className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                        isSelected ? 'bg-[#356BFF] text-white' : 'bg-white border border-slate-200 text-[#356BFF]'
+                        isSelected ? 'bg-brand-primary text-white' : 'bg-white border border-slate-200 text-brand-primary'
                       }`}
                     >
                       <Icon className="w-5 h-5" aria-hidden="true" />
@@ -366,8 +366,8 @@ export function TrackSelector() {
                       aria-pressed={isSelected}
                       className={`p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                         isSelected
-                          ? 'bg-[#356BFF]/8 text-[#0B1020] border-[#356BFF]'
-                          : 'bg-white text-[#182033] border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                          ? 'bg-brand-primary/8 text-brand-navy border-brand-primary'
+                          : 'bg-white text-brand-ink border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                       }`}
                     >
                       <span className="block text-sm font-semibold leading-snug">{goal.label}</span>
@@ -384,7 +384,7 @@ export function TrackSelector() {
             <div
               role="status"
               aria-live="polite"
-              className="mt-6 bg-[#0B1020] text-white rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+              className="mt-6 bg-brand-navy text-white rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
             >
               <div className="max-w-2xl">
                 <p className="text-xs font-medium text-blue-300 mb-1">
@@ -402,7 +402,7 @@ export function TrackSelector() {
                 <button
                   type="button"
                   onClick={() => openDrawer(activeGoal.recommendation.drawerOptions)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>{activeGoal.recommendation.primaryCta}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />

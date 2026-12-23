@@ -51,7 +51,7 @@ export function BrochureToolbar({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to={backTo}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0B1020] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-navy transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>{backLabel}</span>
@@ -61,7 +61,7 @@ export function BrochureToolbar({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#182033] bg-[#F6F8FC] border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-brand-ink bg-brand-surface border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap cursor-pointer"
             >
               {copied ? (
                 <>
@@ -80,7 +80,7 @@ export function BrochureToolbar({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-[#1F9E4E] rounded-lg hover:bg-[#198240] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-brand-whatsapp-dark rounded-lg hover:bg-brand-whatsapp-dark-hover transition-colors whitespace-nowrap"
             >
               <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Share on WhatsApp</span>
@@ -89,7 +89,7 @@ export function BrochureToolbar({
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover transition-colors whitespace-nowrap cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Save as PDF / Print</span>

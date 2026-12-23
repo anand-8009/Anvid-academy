@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BRAND } from '../../config/brand';
 import {
   ArrowRight,
   ShieldCheck,
@@ -50,16 +51,16 @@ export function CopyingVsThinkingStrip() {
     <section
       id="responsible-ai"
       aria-labelledby="responsible-ai-heading"
-      className="py-16 lg:py-20 bg-[#F8FAFC] border-b border-slate-200"
+      className="py-16 lg:py-20 bg-brand-surface-alt border-b border-slate-200"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-10">
-          <p className="text-xs font-semibold tracking-wider uppercase text-[#356BFF] mb-2">
+          <p className="text-xs font-semibold tracking-wider uppercase text-brand-primary mb-2">
             For Parents &amp; Principals
           </p>
           <h2
             id="responsible-ai-heading"
-            className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight text-balance"
+            className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight text-balance"
           >
             Shortcut copying vs. real thinking.
           </h2>
@@ -75,7 +76,7 @@ export function CopyingVsThinkingStrip() {
                   <AlertCircle className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#0B1020]">Shortcut AI Use</h3>
+                  <h3 className="text-lg font-bold text-brand-navy">Shortcut AI Use</h3>
                   <p className="text-xs text-amber-800/80">What we teach students to avoid</p>
                 </div>
               </div>
@@ -108,14 +109,16 @@ export function CopyingVsThinkingStrip() {
           </div>
 
           {/* Right: Anvid Academy Standard */}
-          <div className="bg-[#0B1020] text-white border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-            <div className="px-6 py-5 bg-gradient-to-r from-[#131C38] to-[#1A2954] border-b border-slate-800 flex items-center justify-between gap-3">
+          <div className="bg-brand-navy text-white border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+            <div className="px-6 py-5 bg-gradient-to-r from-brand-navy-elevated to-brand-navy-mid border-b border-slate-800 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#356BFF] text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-500/30">
+                <div className="w-10 h-10 rounded-xl bg-brand-primary text-white flex items-center justify-center shrink-0 shadow-lg shadow-blue-500/30">
                   <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">Anvid Academy Responsible Learning</h3>
+                  <h3 className="text-lg font-bold text-white">
+                    {BRAND.identity.name} Responsible Learning
+                  </h3>
                   <p className="text-xs text-blue-200">Thinking with AI, led by humans</p>
                 </div>
               </div>
@@ -151,7 +154,7 @@ export function CopyingVsThinkingStrip() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm">
           <Link
             to="/schools"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#356BFF] hover:text-[#2755D8]"
+            className="inline-flex items-center gap-1.5 font-semibold text-brand-primary hover:text-brand-primary-hover"
           >
             <span>See School Safeguards</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -161,7 +164,7 @@ export function CopyingVsThinkingStrip() {
           </span>
           <Link
             to="/faqs"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#0B1020] hover:text-[#356BFF]"
+            className="inline-flex items-center gap-1.5 font-semibold text-brand-navy hover:text-brand-primary"
           >
             <span>Safety FAQs</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

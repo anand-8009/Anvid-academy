@@ -90,7 +90,7 @@ export function OfflineCoursesPage() {
       />
 
       {/* 1. Visual Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#060A17] via-[#0B1020] to-[#131E40] text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-deep via-brand-navy to-brand-navy-mid text-white">
         <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -109,7 +109,7 @@ export function OfflineCoursesPage() {
               <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href="#courses-list"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2755D8] transition-colors shadow-lg shadow-blue-500/25 whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-colors shadow-lg shadow-blue-500/25 whitespace-nowrap"
                 >
                   <span>Browse 3 Tracks</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -143,15 +143,15 @@ export function OfflineCoursesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-2">
                 Structured Pathways
               </p>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
                 Pick your track
               </h2>
             </div>
 
-            <div className="flex items-center gap-1 p-1 bg-[#F6F8FC] border border-slate-200 rounded-xl w-fit">
+            <div className="flex items-center gap-1 p-1 bg-brand-surface border border-slate-200 rounded-xl w-fit">
               {LEVEL_FILTERS.map((level) => (
                 <button
                   key={level}
@@ -159,8 +159,8 @@ export function OfflineCoursesPage() {
                   onClick={() => setSelectedLevel(level)}
                   className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     selectedLevel === level
-                      ? 'bg-[#0B1020] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-[#0B1020]'
+                      ? 'bg-brand-navy text-white shadow-sm'
+                      : 'text-slate-600 hover:text-brand-navy'
                   }`}
                 >
                   {level}
@@ -174,12 +174,12 @@ export function OfflineCoursesPage() {
               const visual = COURSE_VISUALS[course.slug] ?? {
                 image: ACADEMY_CONFIG.assets.offlineLab,
                 accent: 'from-blue-500 to-indigo-500',
-                badge: 'bg-[#356BFF] text-white',
+                badge: 'bg-brand-primary text-white',
               };
               return (
                 <article
                   key={course.slug}
-                  className="group bg-[#F8FAFC] border border-slate-200 rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="group bg-brand-surface-alt border border-slate-200 rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
                 >
                   <div>
                     <div className="relative aspect-[16/10] overflow-hidden bg-slate-900">
@@ -189,7 +189,7 @@ export function OfflineCoursesPage() {
                         fallbackTitle={course.level}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/80 via-[#0B1020]/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/20 to-transparent" />
                       <span
                         className={`absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${visual.badge}`}
                       >
@@ -201,7 +201,7 @@ export function OfflineCoursesPage() {
                     </div>
 
                     <div className="p-6">
-                      <h3 className="text-xl font-bold text-[#0B1020] mb-2 leading-snug">
+                      <h3 className="text-xl font-bold text-brand-navy mb-2 leading-snug">
                         {course.title}
                       </h3>
                       <p className="text-sm text-slate-600 leading-relaxed mb-5">
@@ -210,15 +210,15 @@ export function OfflineCoursesPage() {
 
                       <div className="space-y-2.5 text-xs text-slate-700 border-t border-slate-200 pt-4">
                         <p className="flex items-center gap-2">
-                          <Clock className="w-4 h-4 text-[#356BFF] shrink-0" aria-hidden="true" />
+                          <Clock className="w-4 h-4 text-brand-primary shrink-0" aria-hidden="true" />
                           <span>{course.duration}</span>
                         </p>
                         <p className="flex items-center gap-2">
-                          <Calendar className="w-4 h-4 text-[#356BFF] shrink-0" aria-hidden="true" />
+                          <Calendar className="w-4 h-4 text-brand-primary shrink-0" aria-hidden="true" />
                           <span>{course.batchSchedule}</span>
                         </p>
                         <p className="flex items-center gap-2">
-                          <Wallet className="w-4 h-4 text-[#356BFF] shrink-0" aria-hidden="true" />
+                          <Wallet className="w-4 h-4 text-brand-primary shrink-0" aria-hidden="true" />
                           <span>{course.feesPlaceholder}</span>
                         </p>
                       </div>
@@ -228,14 +228,14 @@ export function OfflineCoursesPage() {
                   <div className="px-6 pb-6 flex items-center gap-3">
                     <Link
                       to={`/courses/${course.slug}`}
-                      className="inline-flex items-center justify-center gap-2 flex-1 px-4 py-3 text-sm font-semibold text-white bg-[#0B1020] rounded-xl hover:bg-slate-800 transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 flex-1 px-4 py-3 text-sm font-semibold text-white bg-brand-navy rounded-xl hover:bg-slate-800 transition-colors whitespace-nowrap"
                     >
                       <span>View Syllabus</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                     <Link
                       to={`/brochure/course-syllabus?course=${course.slug}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-3 text-xs font-semibold text-[#356BFF] bg-white border border-slate-200 rounded-xl hover:border-[#356BFF] whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-3 text-xs font-semibold text-brand-primary bg-white border border-slate-200 rounded-xl hover:border-brand-primary whitespace-nowrap"
                     >
                       <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>PDF</span>
@@ -249,13 +249,13 @@ export function OfflineCoursesPage() {
       </section>
 
       {/* 3. Visual Who Should Join + Skill Tiles */}
-      <section className="py-16 bg-[#F6F8FC] bg-dot-light border-b border-slate-200">
+      <section className="py-16 bg-brand-surface bg-dot-light border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-2">
               Who It&apos;s For
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1020] mb-6">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy mb-6">
               Built for everyday learners—not just coders.
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -266,11 +266,11 @@ export function OfflineCoursesPage() {
                     key={chip.title}
                     className="bg-white border border-slate-200 rounded-2xl p-5 flex items-start gap-3.5 shadow-sm"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#356BFF] flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-brand-primary flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-[#0B1020]">{chip.title}</h3>
+                      <h3 className="text-sm font-bold text-brand-navy">{chip.title}</h3>
                       <p className="text-xs text-slate-600 mt-0.5">{chip.sub}</p>
                     </div>
                   </div>
@@ -280,7 +280,7 @@ export function OfflineCoursesPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+            <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-2">
               Skills You&apos;ll Build
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -296,7 +296,7 @@ export function OfflineCoursesPage() {
                     >
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <span className="text-sm font-bold text-[#0B1020]">{tile.label}</span>
+                    <span className="text-sm font-bold text-brand-navy">{tile.label}</span>
                   </div>
                 );
               })}
@@ -309,10 +309,10 @@ export function OfflineCoursesPage() {
       <section className="py-14 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-1.5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-1.5">
               How to Join
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1020]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy">
               4 simple steps to start
             </h2>
           </div>
@@ -327,13 +327,13 @@ export function OfflineCoursesPage() {
               return (
                 <div
                   key={item.step}
-                  className="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 text-center flex flex-col items-center gap-3"
+                  className="bg-brand-surface-alt border border-slate-200 rounded-2xl p-6 text-center flex flex-col items-center gap-3"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-[#0B1020] text-white flex items-center justify-center shadow-sm">
+                  <div className="w-12 h-12 rounded-2xl bg-brand-navy text-white flex items-center justify-center shadow-sm">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <p className="font-mono text-xs font-bold text-[#356BFF]">Step {item.step}</p>
-                  <h3 className="text-base font-bold text-[#0B1020]">{item.title}</h3>
+                  <p className="font-mono text-xs font-bold text-brand-primary">Step {item.step}</p>
+                  <h3 className="text-base font-bold text-brand-navy">{item.title}</h3>
                   <p className="text-xs text-slate-600 flex items-center gap-1">
                     <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                     {item.sub}
@@ -346,15 +346,15 @@ export function OfflineCoursesPage() {
       </section>
 
       {/* 5. FAQs & Enquiry Form */}
-      <section id="enquiry" className="py-16 lg:py-24 bg-[#F6F8FC]">
+      <section id="enquiry" className="py-16 lg:py-24 bg-brand-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#356BFF] mb-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-2">
                   Admissions
                 </p>
-                <h2 className="text-3xl font-extrabold text-[#0B1020] tracking-tight mb-3 text-balance">
+                <h2 className="text-3xl font-extrabold text-brand-navy tracking-tight mb-3 text-balance">
                   Ask about upcoming Varanasi batches.
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">

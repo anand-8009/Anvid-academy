@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { CheckCircle2, AlertCircle, Loader2, MessageCircle } from 'lucide-react';
 import { COURSES_DATA } from '../../data/coursesData';
-import { buildWhatsAppUrl } from '../../data/academyConfig';
+import { ACADEMY_CONFIG, buildWhatsAppUrl } from '../../data/academyConfig';
 import { submitCourseEnquiry } from '../../lib/enquiries';
 import { validateCourseEnquiry, type CourseEnquiryInput } from '../../lib/validation';
 import type { EnquiryType } from '../../types/academy';
@@ -115,7 +115,7 @@ export function CourseEnquiryForm({
   }
 
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello Anvid Academy, I am ${form.fullName || 'interested in learning AI'} (${
+    `Hello ${ACADEMY_CONFIG.name}, I am ${form.fullName || 'interested in learning AI'} (${
       form.courseTitle
     }) and would like details about upcoming offline batches in Varanasi.`
   );
@@ -133,9 +133,9 @@ export function CourseEnquiryForm({
         <div className="flex items-start gap-3 mb-4">
           <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h3 className="text-xl font-bold text-[#0B1020]">Course Enquiry Submitted</h3>
+            <h3 className="text-xl font-bold text-brand-navy">Course Enquiry Submitted</h3>
             <p className="text-sm text-slate-600 mt-1">
-              Reference ID: <span className="font-mono text-xs text-[#0B1020]">{submittedId}</span>
+              Reference ID: <span className="font-mono text-xs text-brand-navy">{submittedId}</span>
             </p>
           </div>
         </div>
@@ -151,7 +151,7 @@ export function CourseEnquiryForm({
               setSubmittedId(null);
               setForm((prev) => ({ ...prev, message: '' }));
             }}
-            className="px-4 py-2.5 text-sm font-medium border border-slate-200 rounded-lg text-[#182033] hover:bg-slate-50 transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-sm font-medium border border-slate-200 rounded-lg text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
           >
             Send Another Enquiry
           </button>
@@ -160,7 +160,7 @@ export function CourseEnquiryForm({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-[#0B1020] text-white rounded-lg hover:bg-[#182033] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-brand-navy text-white rounded-lg hover:bg-brand-ink transition-colors"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Talk on WhatsApp</span>
@@ -183,7 +183,7 @@ export function CourseEnquiryForm({
     >
       {variant === 'card' && (
         <div>
-          <h3 className="text-xl font-bold text-[#0B1020] tracking-tight">{heading}</h3>
+          <h3 className="text-xl font-bold text-brand-navy tracking-tight">{heading}</h3>
           <p className="text-sm text-slate-600 mt-1">{description}</p>
         </div>
       )}
@@ -213,7 +213,7 @@ export function CourseEnquiryForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="fullName" className="block text-sm font-medium text-brand-ink mb-1.5">
             Full Name <span className="text-red-600">*</span>
           </label>
           <input
@@ -224,7 +224,7 @@ export function CourseEnquiryForm({
             value={form.fullName}
             onChange={(e) => updateField('fullName', e.target.value)}
             placeholder="Your full name"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.fullName && (
             <p className="text-xs text-red-600 mt-1">{fieldErrors.fullName}</p>
@@ -232,7 +232,7 @@ export function CourseEnquiryForm({
         </div>
 
         <div>
-          <label htmlFor="learnerEmail" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="learnerEmail" className="block text-sm font-medium text-brand-ink mb-1.5">
             Email Address <span className="text-red-600">*</span>
           </label>
           <input
@@ -243,13 +243,13 @@ export function CourseEnquiryForm({
             value={form.email}
             onChange={(e) => updateField('email', e.target.value)}
             placeholder="you@example.com"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.email && <p className="text-xs text-red-600 mt-1">{fieldErrors.email}</p>}
         </div>
 
         <div>
-          <label htmlFor="learnerPhone" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="learnerPhone" className="block text-sm font-medium text-brand-ink mb-1.5">
             Phone / WhatsApp Number <span className="text-red-600">*</span>
           </label>
           <input
@@ -260,13 +260,13 @@ export function CourseEnquiryForm({
             value={form.phone}
             onChange={(e) => updateField('phone', e.target.value)}
             placeholder="+91 98XXXXXXXX"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.phone && <p className="text-xs text-red-600 mt-1">{fieldErrors.phone}</p>}
         </div>
 
         <div>
-          <label htmlFor="learnerCity" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="learnerCity" className="block text-sm font-medium text-brand-ink mb-1.5">
             City <span className="text-red-600">*</span>
           </label>
           <input
@@ -277,13 +277,13 @@ export function CourseEnquiryForm({
             value={form.city}
             onChange={(e) => updateField('city', e.target.value)}
             placeholder="Varanasi"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.city && <p className="text-xs text-red-600 mt-1">{fieldErrors.city}</p>}
         </div>
 
         <div>
-          <label htmlFor="learnerProfile" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="learnerProfile" className="block text-sm font-medium text-brand-ink mb-1.5">
             Current Background <span className="text-red-600">*</span>
           </label>
           <select
@@ -291,7 +291,7 @@ export function CourseEnquiryForm({
             name="learnerProfile"
             value={form.learnerProfile}
             onChange={(e) => updateField('learnerProfile', e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           >
             {LEARNER_PROFILES.map((profile) => (
               <option key={profile} value={profile}>
@@ -302,7 +302,7 @@ export function CourseEnquiryForm({
         </div>
 
         <div>
-          <label htmlFor="courseSlug" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="courseSlug" className="block text-sm font-medium text-brand-ink mb-1.5">
             Course or Enquiry Focus <span className="text-red-600">*</span>
           </label>
           <select
@@ -310,7 +310,7 @@ export function CourseEnquiryForm({
             name="courseSlug"
             value={form.courseSlug}
             onChange={(e) => handleCourseSelect(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           >
             {COURSES_DATA.map((course) => (
               <option key={course.slug} value={course.slug}>
@@ -322,7 +322,7 @@ export function CourseEnquiryForm({
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="enquiryType" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="enquiryType" className="block text-sm font-medium text-brand-ink mb-1.5">
             How Would You Like to Proceed?
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -339,7 +339,7 @@ export function CourseEnquiryForm({
                 onClick={() => updateField('enquiryType', option.value)}
                 className={`px-3.5 py-2.5 text-xs font-medium rounded-lg border text-left transition-colors cursor-pointer ${
                   form.enquiryType === option.value
-                    ? 'border-[#356BFF] bg-[#356BFF]/8 text-[#0B1020]'
+                    ? 'border-brand-primary bg-brand-primary/8 text-brand-navy'
                     : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                 }`}
               >
@@ -350,7 +350,7 @@ export function CourseEnquiryForm({
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="courseMessage" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="courseMessage" className="block text-sm font-medium text-brand-ink mb-1.5">
             Questions or Preferred Schedule
           </label>
           <textarea
@@ -360,7 +360,7 @@ export function CourseEnquiryForm({
             value={form.message}
             onChange={(e) => updateField('message', e.target.value)}
             placeholder="Tell us what you want to learn or whether weekday/weekend batches suit you best."
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.message && (
             <p className="text-xs text-red-600 mt-1">{fieldErrors.message}</p>
@@ -372,7 +372,7 @@ export function CourseEnquiryForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
           <span>{submitting ? 'Submitting...' : ctaLabel}</span>
@@ -383,7 +383,7 @@ export function CourseEnquiryForm({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#182033] border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-brand-ink border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 text-emerald-600" aria-hidden="true" />
             <span>Talk on WhatsApp</span>

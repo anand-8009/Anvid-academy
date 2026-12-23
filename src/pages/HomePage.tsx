@@ -59,7 +59,7 @@ const SHOWCASE_TILES = [
     title: 'Live AI Labs',
     tag: 'Varanasi Studio',
     image: ACADEMY_CONFIG.assets.courseFoundations,
-    alt: 'Students collaborating over laptops in the bright Anvid Academy studio',
+    alt: `Students collaborating over laptops in the bright ${ACADEMY_CONFIG.name} studio`,
     to: '/courses',
     span: 'md:col-span-2 md:row-span-2',
     aspect: 'aspect-[4/3] md:aspect-auto md:h-full',
@@ -131,7 +131,7 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Anvid Academy – Practical AI Education in Varanasi"
+        title={`${ACADEMY_CONFIG.name} – Practical AI Education in ${ACADEMY_CONFIG.city}`}
         description="Learn AI. Build with AI. Think Beyond AI. Practical AI education in Varanasi for schools, college students, and professionals."
         path="/"
         structuredData={{
@@ -143,7 +143,7 @@ export function HomePage() {
       />
 
       {/* 1. Visual-First Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#060A17] via-[#0B1020] to-[#131E40] text-white py-14 lg:py-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-deep via-brand-navy to-brand-navy-mid text-white py-14 lg:py-20">
         <div className="absolute inset-0 bg-grid-dark opacity-70 pointer-events-none" />
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/25 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl pointer-events-none" />
@@ -172,7 +172,7 @@ export function HomePage() {
               <div className="flex flex-wrap gap-3.5 pt-1">
                 <Link
                   to="/schools"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2855D8] transition-all duration-200 shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-all duration-200 shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   <Users className="w-4 h-4" aria-hidden="true" />
                   <span>For Schools</span>
@@ -226,15 +226,15 @@ export function HomePage() {
                   <ResilientImage
                     src={ACADEMY_CONFIG.assets.heroStudio}
                     alt="Students collaborating in Varanasi AI learning studio"
-                    fallbackTitle="Anvid Academy Studio"
+                    fallbackTitle={`${ACADEMY_CONFIG.name} Studio`}
                     className="w-full h-full object-cover aspect-[4/3]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/70 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent pointer-events-none" />
                 </div>
 
                 {/* Floating Glass Badge 1 */}
-                <div className="hidden sm:flex items-center gap-3 absolute -top-5 -left-5 bg-[#0B1020]/85 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 shadow-xl animate-float-slow">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-[#0B1020] shrink-0">
+                <div className="hidden sm:flex items-center gap-3 absolute -top-5 -left-5 bg-brand-navy/85 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 shadow-xl animate-float-slow">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-brand-navy shrink-0">
                     <Sparkles className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -252,7 +252,7 @@ export function HomePage() {
                       fallbackTitle="Live Builds"
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/85 via-transparent to-transparent flex items-end p-2.5">
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-transparent to-transparent flex items-end p-2.5">
                       <span className="text-[11px] font-semibold text-white">
                         Live Mentor Lab
                       </span>
@@ -270,16 +270,16 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-xs font-semibold tracking-wider uppercase text-[#356BFF] mb-1.5">
+              <p className="text-xs font-semibold tracking-wider uppercase text-brand-primary mb-1.5">
                 See It in Action
               </p>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-brand-navy tracking-tight">
                 Real rooms. Real mentors. Real builds.
               </h2>
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#356BFF] hover:text-[#2755D8] whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-primary-hover whitespace-nowrap"
             >
               <span>Explore Project Gallery</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -299,7 +299,7 @@ export function HomePage() {
                   fallbackTitle={tile.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/85 via-[#0B1020]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/85 via-brand-navy/20 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between gap-3">
                   <div>
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[11px] font-semibold text-white mb-1.5">
@@ -309,7 +309,7 @@ export function HomePage() {
                       {tile.title}
                     </h3>
                   </div>
-                  <span className="w-9 h-9 rounded-full bg-white/95 text-[#0B1020] flex items-center justify-center shrink-0 group-hover:bg-[#356BFF] group-hover:text-white transition-colors">
+                  <span className="w-9 h-9 rounded-full bg-white/95 text-brand-navy flex items-center justify-center shrink-0 group-hover:bg-brand-primary group-hover:text-white transition-colors">
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -320,7 +320,7 @@ export function HomePage() {
       </section>
 
       {/* 3. Visual Pillars Strip */}
-      <section className="py-12 bg-[#F6F8FC] bg-dot-light border-b border-slate-200">
+      <section className="py-12 bg-brand-surface bg-dot-light border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CORE_PILLARS.map((pillar) => {
@@ -336,7 +336,7 @@ export function HomePage() {
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-bold text-[#0B1020]">{pillar.title}</h3>
+                    <h3 className="text-sm font-bold text-brand-navy">{pillar.title}</h3>
                     <p className="text-xs text-slate-600 mt-0.5 leading-snug">{pillar.desc}</p>
                   </div>
                 </div>
@@ -353,17 +353,17 @@ export function HomePage() {
       <section className="py-16 lg:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#356BFF] mb-2">
+            <p className="text-xs font-semibold tracking-wider uppercase text-brand-primary mb-2">
               Two Clear Paths
             </p>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight text-balance">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight text-balance">
               Built for schools and individual learners.
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* School Card */}
-            <div className="group bg-[#F8FAFC] border border-slate-200 rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <div className="group bg-brand-surface-alt border border-slate-200 rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
               <div>
                 <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
                   <ResilientImage
@@ -372,8 +372,8 @@ export function HomePage() {
                     fallbackTitle="School Partnership Programme"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/75 via-[#0B1020]/15 to-transparent" />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-[#0B1020] text-xs font-bold shadow-sm">
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/75 via-brand-navy/15 to-transparent" />
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-brand-navy text-xs font-bold shadow-sm">
                     Classes 8–10+
                   </span>
                   <h3 className="absolute bottom-4 left-5 right-5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
@@ -389,7 +389,7 @@ export function HomePage() {
                           key={tag}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700"
                         >
-                          <Check className="w-3.5 h-3.5 text-[#356BFF]" aria-hidden="true" />
+                          <Check className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
                           {tag}
                         </span>
                       )
@@ -401,14 +401,14 @@ export function HomePage() {
               <div className="px-6 sm:px-7 pb-7 flex flex-col sm:flex-row items-center gap-3">
                 <Link
                   to="/schools"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:flex-1 py-3.5 px-5 text-sm font-semibold text-white bg-[#0B1020] rounded-xl hover:bg-slate-800 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:flex-1 py-3.5 px-5 text-sm font-semibold text-white bg-brand-navy rounded-xl hover:bg-slate-800 transition-colors"
                 >
                   <span>Explore Schools</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/brochure/school-overview"
-                  className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto py-3.5 px-4 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:border-[#356BFF] hover:text-[#356BFF] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto py-3.5 px-4 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:border-brand-primary hover:text-brand-primary transition-colors whitespace-nowrap"
                 >
                   <FileDown className="w-4 h-4" aria-hidden="true" />
                   <span>PDF Overview</span>
@@ -417,7 +417,7 @@ export function HomePage() {
             </div>
 
             {/* Individual Courses Card */}
-            <div className="group bg-[#F8FAFC] border border-slate-200 rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <div className="group bg-brand-surface-alt border border-slate-200 rounded-3xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
               <div>
                 <div className="relative aspect-[16/9] overflow-hidden bg-slate-900">
                   <ResilientImage
@@ -426,8 +426,8 @@ export function HomePage() {
                     fallbackTitle="Offline AI Skills Training"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/75 via-[#0B1020]/15 to-transparent" />
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#356BFF] text-white text-xs font-bold shadow-sm">
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/75 via-brand-navy/15 to-transparent" />
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-primary text-white text-xs font-bold shadow-sm">
                     In-Person · Varanasi
                   </span>
                   <h3 className="absolute bottom-4 left-5 right-5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
@@ -443,7 +443,7 @@ export function HomePage() {
                           key={tag}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700"
                         >
-                          <Check className="w-3.5 h-3.5 text-[#356BFF]" aria-hidden="true" />
+                          <Check className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
                           {tag}
                         </span>
                       )
@@ -455,14 +455,14 @@ export function HomePage() {
               <div className="px-6 sm:px-7 pb-7 flex flex-col sm:flex-row items-center gap-3">
                 <Link
                   to="/courses"
-                  className="inline-flex items-center justify-center gap-2 w-full sm:flex-1 py-3.5 px-5 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2855D8] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:flex-1 py-3.5 px-5 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-colors"
                 >
                   <span>Explore Courses</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
                 <Link
                   to="/brochure/course-syllabus"
-                  className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto py-3.5 px-4 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:border-[#356BFF] hover:text-[#356BFF] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto py-3.5 px-4 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:border-brand-primary hover:text-brand-primary transition-colors whitespace-nowrap"
                 >
                   <FileDown className="w-4 h-4" aria-hidden="true" />
                   <span>PDF Syllabus</span>
@@ -474,7 +474,7 @@ export function HomePage() {
       </section>
 
       {/* 6. Visual 4-Step Lab Process Timeline */}
-      <section className="relative overflow-hidden py-16 lg:py-20 bg-[#0B1020] text-white">
+      <section className="relative overflow-hidden py-16 lg:py-20 bg-brand-navy text-white">
         <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-xl mx-auto mb-12">
@@ -532,10 +532,10 @@ export function HomePage() {
       <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
-            <p className="text-xs font-semibold tracking-wider uppercase text-[#356BFF] mb-2">
+            <p className="text-xs font-semibold tracking-wider uppercase text-brand-primary mb-2">
               Got Questions?
             </p>
-            <h2 className="text-3xl font-extrabold text-[#0B1020] tracking-tight">
+            <h2 className="text-3xl font-extrabold text-brand-navy tracking-tight">
               Quick answers
             </h2>
           </div>
@@ -545,7 +545,7 @@ export function HomePage() {
           <div className="mt-8 text-center">
             <Link
               to="/faqs"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#356BFF] hover:text-[#2755D8]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-brand-primary hover:text-brand-primary-hover"
             >
               <span>View All FAQs</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -555,7 +555,7 @@ export function HomePage() {
       </section>
 
       {/* 11. Atmospheric Photo-Backed Final CTA */}
-      <section className="relative overflow-hidden py-20 lg:py-24 bg-[#070B19] text-white">
+      <section className="relative overflow-hidden py-20 lg:py-24 bg-brand-navy-deep text-white">
         <div className="absolute inset-0 opacity-25 pointer-events-none">
           <ResilientImage
             src={ACADEMY_CONFIG.assets.aboutVaranasi}
@@ -563,7 +563,7 @@ export function HomePage() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070B19] via-[#0B1020]/90 to-[#131E40]/90 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy-deep via-brand-navy/90 to-brand-navy-mid/90 pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-200">
             <Sparkles className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
@@ -576,7 +576,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={() => openDrawer({ sourcePage: '/ (Final CTA)' })}
-              className="inline-flex items-center gap-2 px-7 py-4 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2855D8] transition-all shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-7 py-4 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover transition-all shadow-lg shadow-blue-500/30 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               <PhoneCall className="w-4 h-4" aria-hidden="true" />
               <span>Request a Callback</span>
@@ -589,7 +589,7 @@ export function HomePage() {
             </Link>
             <Link
               to="/courses"
-              className="px-6 py-4 text-sm font-semibold text-[#0B1020] bg-white rounded-xl hover:bg-slate-100 transition-colors whitespace-nowrap"
+              className="px-6 py-4 text-sm font-semibold text-brand-navy bg-white rounded-xl hover:bg-slate-100 transition-colors whitespace-nowrap"
             >
               Explore Courses
             </Link>

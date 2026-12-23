@@ -25,10 +25,10 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F6F8FC] flex items-center justify-center px-6 py-16">
+        <div className="min-h-screen bg-brand-surface flex items-center justify-center px-6 py-16">
           <div className="max-w-lg w-full bg-white border border-slate-200 rounded-2xl p-8">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">Application Recovery</p>
-            <h1 className="text-2xl font-bold text-[#0B1020] tracking-tight mb-3">
+            <p className="text-xs font-medium text-brand-primary mb-2">Application Recovery</p>
+            <h1 className="text-2xl font-bold text-brand-navy tracking-tight mb-3">
               Something went wrong on this view
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed mb-6">
@@ -39,14 +39,14 @@ export class ErrorBoundary extends React.Component<
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="px-5 py-2.5 text-sm font-medium bg-[#356BFF] text-white rounded-lg hover:bg-[#2855D6] transition-colors cursor-pointer"
+                className="px-5 py-2.5 text-sm font-medium bg-brand-primary text-white rounded-lg hover:bg-brand-primary-hover transition-colors cursor-pointer"
               >
                 Reload Page
               </button>
               <Link
                 to="/"
                 onClick={() => this.setState({ hasError: false, message: '' })}
-                className="px-5 py-2.5 text-sm font-medium border border-slate-200 text-[#182033] rounded-lg hover:bg-slate-50 transition-colors"
+                className="px-5 py-2.5 text-sm font-medium border border-slate-200 text-brand-ink rounded-lg hover:bg-slate-50 transition-colors"
               >
                 Return Home
               </Link>

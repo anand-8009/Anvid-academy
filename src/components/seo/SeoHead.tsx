@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ACADEMY_CONFIG } from '../../data/academyConfig';
+import { getBrandSlug } from '../../config/brand';
 
 interface SeoHeadProps {
   title: string;
@@ -52,7 +53,7 @@ export function SeoHead({
     }
     canonical.setAttribute('href', canonicalUrl);
 
-    const scriptId = 'anvid-academy-structured-data';
+    const scriptId = `${getBrandSlug().toLowerCase()}-structured-data`;
     const existingScript = document.getElementById(scriptId);
     if (existingScript) {
       existingScript.remove();

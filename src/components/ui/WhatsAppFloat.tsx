@@ -4,16 +4,11 @@ import { buildWhatsAppUrl, ACADEMY_CONFIG } from '../../data/academyConfig';
 export function WhatsAppFloat() {
   const [hovered, setHovered] = useState(false);
 
-  const href = buildWhatsAppUrl(
-    'Hello Anvid Academy, I would like to enquire about your AI programmes in Varanasi.'
-  );
+  const defaultMessage = `Hello ${ACADEMY_CONFIG.name}, I would like to enquire about your AI programmes in ${ACADEMY_CONFIG.city}.`;
+  const href = buildWhatsAppUrl(defaultMessage);
 
   // If no number configured yet, still show the button but point to a wa.me generic link
-  const finalHref =
-    href ??
-    `https://wa.me/?text=${encodeURIComponent(
-      'Hello Anvid Academy, I would like to enquire about your AI programmes in Varanasi.'
-    )}`;
+  const finalHref = href ?? `https://wa.me/?text=${encodeURIComponent(defaultMessage)}`;
 
   const isConfigured = Boolean(ACADEMY_CONFIG.whatsappNumber);
 
@@ -30,7 +25,7 @@ export function WhatsAppFloat() {
       {/* Tooltip */}
       <span
         className={`
-          whitespace-nowrap text-sm font-medium text-white bg-[#111b21] px-3 py-1.5 rounded-lg shadow-md
+          whitespace-nowrap text-sm font-medium text-white bg-brand-navy px-3 py-1.5 rounded-lg shadow-md
           transition-all duration-200
           ${hovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2 pointer-events-none'}
         `}
@@ -40,9 +35,9 @@ export function WhatsAppFloat() {
       </span>
 
       {/* Button */}
-      <span className="relative flex items-center justify-center w-14 h-14 rounded-full shadow-lg bg-[#25D366] hover:bg-[#20bc5a] transition-colors duration-200 active:scale-95">
+      <span className="relative flex items-center justify-center w-14 h-14 rounded-full shadow-lg bg-brand-whatsapp hover:bg-brand-whatsapp-hover transition-colors duration-200 active:scale-95">
         {/* Pulse ring */}
-        <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-40 animate-ping" />
+        <span className="absolute inset-0 rounded-full bg-brand-whatsapp opacity-40 animate-ping" />
 
         {/* WhatsApp SVG icon */}
         <svg

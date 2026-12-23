@@ -15,21 +15,21 @@ export function LegalPage({ mode }: LegalPageProps) {
         title={isPrivacy ? 'Privacy Policy' : 'Terms of Use'}
         description={
           isPrivacy
-            ? 'Privacy practices, enquiry data handling, and consent details for Anvid Academy.'
-            : 'Terms of use and educational disclaimers for Anvid Academy.'
+            ? `Privacy practices, enquiry data handling, and consent details for ${ACADEMY_CONFIG.name}.`
+            : `Terms of use and educational disclaimers for ${ACADEMY_CONFIG.name}.`
         }
         path={isPrivacy ? '/privacy-policy' : '/terms'}
       />
 
       <section className="bg-white border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <p className="text-xs font-medium text-[#356BFF] mb-2">
+          <p className="text-xs font-medium text-brand-primary mb-2">
             Legal &amp; Transparency · {ACADEMY_CONFIG.name}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight mb-4">
             {isPrivacy ? 'Privacy Policy' : 'Terms of Use'}
           </h1>
-          <div className="p-4 rounded-xl bg-[#F6F8FC] border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed mb-8">
+          <div className="p-4 rounded-xl bg-brand-surface border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed mb-8">
             <strong>Review Notice:</strong> This standard legal template is provided for{' '}
             {ACADEMY_CONFIG.name} ({ACADEMY_CONFIG.locationSummary}) and has not been independently
             certified by legal counsel. Please review and customize all contact details and terms
@@ -39,7 +39,7 @@ export function LegalPage({ mode }: LegalPageProps) {
           {isPrivacy ? (
             <div className="space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed">
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">
+                <h2 className="text-xl font-bold text-brand-navy mb-2">
                   1. Information Collected Through Enquiry Forms
                 </h2>
                 <p>
@@ -50,7 +50,7 @@ export function LegalPage({ mode }: LegalPageProps) {
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">
+                <h2 className="text-xl font-bold text-brand-navy mb-2">
                   2. How Enquiry Data Is Used
                 </h2>
                 <p>
@@ -62,7 +62,7 @@ export function LegalPage({ mode }: LegalPageProps) {
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">
+                <h2 className="text-xl font-bold text-brand-navy mb-2">
                   3. Consent &amp; Data Protection (India)
                 </h2>
                 <p>
@@ -74,7 +74,7 @@ export function LegalPage({ mode }: LegalPageProps) {
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">
+                <h2 className="text-xl font-bold text-brand-navy mb-2">
                   4. Cookies &amp; Basic Technical Logs
                 </h2>
                 <p>
@@ -85,7 +85,7 @@ export function LegalPage({ mode }: LegalPageProps) {
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">
+                <h2 className="text-xl font-bold text-brand-navy mb-2">
                   5. Contact for Privacy Requests
                 </h2>
                 <p>
@@ -100,7 +100,7 @@ export function LegalPage({ mode }: LegalPageProps) {
                       please submit a request through the{' '}
                     </>
                   )}
-                  <Link to="/contact" className="text-[#356BFF] hover:underline">
+                  <Link to="/contact" className="text-brand-primary hover:underline">
                     Contact page
                   </Link>
                   .
@@ -110,7 +110,7 @@ export function LegalPage({ mode }: LegalPageProps) {
           ) : (
             <div className="space-y-8 text-sm sm:text-base text-slate-700 leading-relaxed">
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">1. Acceptance of Terms</h2>
+                <h2 className="text-xl font-bold text-brand-navy mb-2">1. Acceptance of Terms</h2>
                 <p>
                   By accessing this website for {ACADEMY_CONFIG.name}, you agree to use its
                   educational articles, programme descriptions, and enquiry forms lawfully and
@@ -119,7 +119,7 @@ export function LegalPage({ mode }: LegalPageProps) {
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">
+                <h2 className="text-xl font-bold text-brand-navy mb-2">
                   2. Educational Nature &amp; Programme Flexibility
                 </h2>
                 <p>
@@ -131,7 +131,7 @@ export function LegalPage({ mode }: LegalPageProps) {
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">
+                <h2 className="text-xl font-bold text-brand-navy mb-2">
                   3. Transparency &amp; No Guarantees Disclaimer
                 </h2>
                 <p>
@@ -143,7 +143,7 @@ export function LegalPage({ mode }: LegalPageProps) {
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">
+                <h2 className="text-xl font-bold text-brand-navy mb-2">
                   4. Intellectual Property &amp; Acceptable Use
                 </h2>
                 <p>
@@ -154,7 +154,7 @@ export function LegalPage({ mode }: LegalPageProps) {
               </section>
 
               <section>
-                <h2 className="text-xl font-bold text-[#0B1020] mb-2">5. Governing Jurisdiction</h2>
+                <h2 className="text-xl font-bold text-brand-navy mb-2">5. Governing Jurisdiction</h2>
                 <p>
                   These terms are governed by the applicable laws of India, with local operations
                   based in Varanasi, Uttar Pradesh.

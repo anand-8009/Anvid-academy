@@ -13,14 +13,14 @@ export function CourseDetailPage() {
   if (!course) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center">
-        <h1 className="text-3xl font-bold text-[#0B1020] mb-3">Course Not Found</h1>
+        <h1 className="text-3xl font-bold text-brand-navy mb-3">Course Not Found</h1>
         <p className="text-slate-600 mb-6">
           The requested course track could not be found. Browse our available offline courses
           below.
         </p>
         <Link
           to="/courses"
-          className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8]"
+          className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover"
         >
           View All Offline AI Courses
         </Link>
@@ -52,7 +52,7 @@ export function CourseDetailPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <Link
             to="/courses"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#0B1020] mb-6"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-brand-navy mb-6"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to Offline AI Courses</span>
@@ -60,12 +60,12 @@ export function CourseDetailPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7">
-              <p className="text-xs font-medium text-[#356BFF] mb-2">
+              <p className="text-xs font-medium text-brand-primary mb-2">
                 <span>{course.level} Level</span>
                 <span aria-hidden="true"> · </span>
                 <span>In-Person Varanasi</span>
               </p>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1020] tracking-tight leading-[1.1] text-balance mb-4">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.1] text-balance mb-4">
                 {course.title}
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
@@ -74,43 +74,43 @@ export function CourseDetailPage() {
             </div>
 
             {/* Key Batch Info Summary Card (Editable Placeholders) */}
-            <div className="lg:col-span-5 bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6 space-y-3 text-sm">
-              <h2 className="text-base font-bold text-[#0B1020] pb-2 border-b border-slate-200">
+            <div className="lg:col-span-5 bg-brand-surface border border-slate-200 rounded-2xl p-6 space-y-3 text-sm">
+              <h2 className="text-base font-bold text-brand-navy pb-2 border-b border-slate-200">
                 Course Snapshot
               </h2>
               <div>
                 <p className="text-xs text-slate-500">Duration</p>
-                <p className="font-medium text-[#0B1020]">{course.duration}</p>
+                <p className="font-medium text-brand-navy">{course.duration}</p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Delivery Format</p>
-                <p className="font-medium text-[#0B1020]">{course.deliveryFormat}</p>
+                <p className="font-medium text-brand-navy">{course.deliveryFormat}</p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Batch Size &amp; Schedule</p>
-                <p className="font-medium text-[#0B1020]">{course.batchSize}</p>
+                <p className="font-medium text-brand-navy">{course.batchSize}</p>
                 <p className="text-xs text-slate-600 mt-0.5">{course.batchSchedule}</p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Upcoming Batch</p>
-                <p className="font-medium text-[#0B1020]">{course.upcomingBatch}</p>
+                <p className="font-medium text-brand-navy">{course.upcomingBatch}</p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">Fees</p>
-                <p className="font-medium text-[#0B1020]">{course.feesPlaceholder}</p>
+                <p className="font-medium text-brand-navy">{course.feesPlaceholder}</p>
               </div>
               <div className="pt-2 space-y-2.5">
                 <a
                   href="#course-enquiry"
-                  className="block w-full text-center px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors"
+                  className="block w-full text-center px-5 py-3 text-sm font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover transition-colors"
                 >
                   Ask About Upcoming Batches
                 </a>
                 <Link
                   to={`/brochure/course-syllabus?course=${course.slug}`}
-                  className="inline-flex items-center justify-center gap-2 w-full px-5 py-2.5 text-sm font-semibold text-[#182033] bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 w-full px-5 py-2.5 text-sm font-semibold text-brand-ink bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
                 >
-                  <FileDown className="w-4 h-4 text-[#356BFF]" aria-hidden="true" />
+                  <FileDown className="w-4 h-4 text-brand-primary" aria-hidden="true" />
                   <span>Course Syllabus Sheet (PDF)</span>
                 </Link>
               </div>
@@ -120,14 +120,14 @@ export function CourseDetailPage() {
       </section>
 
       {/* Ideal Learner & Prerequisites */}
-      <section className="py-14 bg-[#F6F8FC] border-b border-slate-200">
+      <section className="py-14 bg-brand-surface border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-white border border-slate-200 rounded-2xl p-7">
-            <h2 className="text-xl font-bold text-[#0B1020] mb-4">Ideal Learner Profile</h2>
+            <h2 className="text-xl font-bold text-brand-navy mb-4">Ideal Learner Profile</h2>
             <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
               {course.idealLearnerProfile.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#356BFF] shrink-0 mt-1" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-brand-primary shrink-0 mt-1" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -135,11 +135,11 @@ export function CourseDetailPage() {
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-7">
-            <h2 className="text-xl font-bold text-[#0B1020] mb-4">Prerequisites</h2>
+            <h2 className="text-xl font-bold text-brand-navy mb-4">Prerequisites</h2>
             <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
               {course.prerequisites.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#356BFF] shrink-0 mt-1" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-brand-primary shrink-0 mt-1" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -151,17 +151,17 @@ export function CourseDetailPage() {
       {/* Modules & Topics */}
       <section className="py-14 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1020] tracking-tight mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-8">
             Modules &amp; Topics Covered
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {course.modules.map((mod) => (
-              <div key={mod.title} className="bg-[#F6F8FC] border border-slate-200 rounded-2xl p-6">
-                <h3 className="text-lg font-bold text-[#0B1020] mb-3">{mod.title}</h3>
+              <div key={mod.title} className="bg-brand-surface border border-slate-200 rounded-2xl p-6">
+                <h3 className="text-lg font-bold text-brand-navy mb-3">{mod.title}</h3>
                 <ul className="space-y-2 text-sm text-slate-600 leading-relaxed">
                   {mod.topics.map((topic) => (
                     <li key={topic} className="flex items-start gap-2">
-                      <span className="text-[#356BFF] font-bold" aria-hidden="true">
+                      <span className="text-brand-primary font-bold" aria-hidden="true">
                         ·
                       </span>
                       <span>{topic}</span>
@@ -175,14 +175,14 @@ export function CourseDetailPage() {
       </section>
 
       {/* Learning Outcomes & Hands-On Projects */}
-      <section className="py-14 bg-[#F6F8FC] border-b border-slate-200">
+      <section className="py-14 bg-brand-surface border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="bg-white border border-slate-200 rounded-2xl p-7">
-            <h2 className="text-xl font-bold text-[#0B1020] mb-4">Learning Outcomes</h2>
+            <h2 className="text-xl font-bold text-brand-navy mb-4">Learning Outcomes</h2>
             <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
               {course.learningOutcomes.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#356BFF] shrink-0 mt-1" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-brand-primary shrink-0 mt-1" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -190,11 +190,11 @@ export function CourseDetailPage() {
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-7">
-            <h2 className="text-xl font-bold text-[#0B1020] mb-4">Hands-On Projects</h2>
+            <h2 className="text-xl font-bold text-brand-navy mb-4">Hands-On Projects</h2>
             <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
               {course.handsOnProjects.map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#356BFF] shrink-0 mt-1" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-brand-primary shrink-0 mt-1" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -208,7 +208,7 @@ export function CourseDetailPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <h2 className="text-2xl font-bold text-[#0B1020] mb-2">Course Questions</h2>
+              <h2 className="text-2xl font-bold text-brand-navy mb-2">Course Questions</h2>
               <p className="text-sm text-slate-600">
                 Have questions before joining? Read common answers below or send an enquiry.
               </p>

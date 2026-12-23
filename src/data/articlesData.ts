@@ -19,7 +19,7 @@ export const ARTICLES_DATA: Article[] = [
     description:
       'Skip the sci-fi myths and technical jargon. Understand how modern AI learns from patterns, why it sometimes makes confident mistakes, and how humans stay in control.',
     category: 'AI for Beginners',
-    author: 'Anvid Academy Editorial Desk',
+    author: `${ACADEMY_CONFIG.name} Editorial Desk`,
     publishDate: 'December 2026',
     readTime: '5 min read',
     coverImage: ACADEMY_CONFIG.assets.resourcesHub,
@@ -62,7 +62,7 @@ export const ARTICLES_DATA: Article[] = [
     description:
       'Students already encounter AI in search engines, social feeds, and study apps. Here is how schools can teach structured, responsible understanding instead of banning or ignoring it.',
     category: 'AI in Education',
-    author: 'Anvid Academy Curriculum Team',
+    author: `${ACADEMY_CONFIG.name} Curriculum Team`,
     publishDate: 'December 2026',
     readTime: '6 min read',
     coverImage: ACADEMY_CONFIG.assets.schoolClassroom,
@@ -103,7 +103,7 @@ export const ARTICLES_DATA: Article[] = [
     description:
       'A practical four-part framework—Context, Role, Task, and Constraints—that helps students and professionals get clear, useful results from AI assistants.',
     category: 'AI Tools and Tutorials',
-    author: 'Anvid Academy Editorial Desk',
+    author: `${ACADEMY_CONFIG.name} Editorial Desk`,
     publishDate: 'December 2026',
     readTime: '4 min read',
     coverImage: ACADEMY_CONFIG.assets.offlineLab,
@@ -137,7 +137,7 @@ export const ARTICLES_DATA: Article[] = [
     description:
       'Learn how to turn AI into an active recall tutor that quizzes you, clarifies difficult concepts, and keeps your original thinking sharp.',
     category: 'AI for Students',
-    author: 'Anvid Academy Editorial Desk',
+    author: `${ACADEMY_CONFIG.name} Editorial Desk`,
     publishDate: 'December 2026',
     readTime: '5 min read',
     coverImage: ACADEMY_CONFIG.assets.heroStudio,
@@ -171,7 +171,7 @@ export const ARTICLES_DATA: Article[] = [
     description:
       'From organizing messy meeting notes to drafting structured checklists, discover simple workflows that reduce busywork while keeping human judgement central.',
     category: 'AI for Productivity',
-    author: 'Anvid Academy Editorial Desk',
+    author: `${ACADEMY_CONFIG.name} Editorial Desk`,
     publishDate: 'December 2026',
     readTime: '4 min read',
     coverImage: ACADEMY_CONFIG.assets.projectsShowcase,
@@ -205,7 +205,7 @@ export const ARTICLES_DATA: Article[] = [
     description:
       'You do not need a computer science degree to create useful digital prototypes. Explore five structured project ideas focused on real-world usefulness.',
     category: 'AI Projects',
-    author: 'Anvid Academy Curriculum Team',
+    author: `${ACADEMY_CONFIG.name} Curriculum Team`,
     publishDate: 'December 2026',
     readTime: '5 min read',
     coverImage: ACADEMY_CONFIG.assets.projectsShowcase,
@@ -239,7 +239,7 @@ export const ARTICLES_DATA: Article[] = [
     description:
       'Essential digital safety habits for students, parents, and educators—how synthetic media works and how to verify information calmly.',
     category: 'Responsible AI',
-    author: 'Anvid Academy Curriculum Team',
+    author: `${ACADEMY_CONFIG.name} Curriculum Team`,
     publishDate: 'December 2026',
     readTime: '5 min read',
     coverImage: ACADEMY_CONFIG.assets.schoolClassroom,
@@ -273,7 +273,7 @@ export const ARTICLES_DATA: Article[] = [
     description:
       'You do not have to become a machine learning researcher to benefit from AI literacy. Understand how practical skills apply across commerce, media, education, and operations.',
     category: 'AI Career Awareness',
-    author: 'Anvid Academy Editorial Desk',
+    author: `${ACADEMY_CONFIG.name} Editorial Desk`,
     publishDate: 'December 2026',
     readTime: '5 min read',
     coverImage: ACADEMY_CONFIG.assets.aboutVaranasi,

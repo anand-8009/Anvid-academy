@@ -25,7 +25,7 @@ export function ProjectsPage() {
       />
 
       {/* Visual Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#060A17] via-[#0B1020] to-[#131E40] text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-deep via-brand-navy to-brand-navy-mid text-white">
         <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -55,7 +55,7 @@ export function ProjectsPage() {
                   fallbackTitle="Conceptual Project Showcase"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/60 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/60 via-transparent to-transparent" />
               </div>
             </div>
           </div>
@@ -63,10 +63,10 @@ export function ProjectsPage() {
       </section>
 
       {/* Filter & Visual Project Gallery */}
-      <section className="py-16 bg-[#F6F8FC] bg-dot-light">
+      <section className="py-16 bg-brand-surface bg-dot-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B1020]">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy">
               Project Gallery
             </h2>
             <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-white border border-slate-200 rounded-xl shadow-sm">
@@ -77,8 +77,8 @@ export function ProjectsPage() {
                   onClick={() => setFilter(item)}
                   className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     filter === item
-                      ? 'bg-[#0B1020] text-white'
-                      : 'text-slate-600 hover:text-[#0B1020] hover:bg-slate-50'
+                      ? 'bg-brand-navy text-white'
+                      : 'text-slate-600 hover:text-brand-navy hover:bg-slate-50'
                   }`}
                 >
                   {item}
@@ -111,12 +111,12 @@ export function ProjectsPage() {
                         fallbackTitle={project.category}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1020]/80 via-[#0B1020]/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-brand-navy/20 to-transparent" />
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                        <span className="px-3 py-1 rounded-full bg-white/95 text-[#0B1020] text-[11px] font-bold shadow-sm">
+                        <span className="px-3 py-1 rounded-full bg-white/95 text-brand-navy text-[11px] font-bold shadow-sm">
                           {project.category}
                         </span>
-                        <span className="px-3 py-1 rounded-full bg-[#356BFF] text-white text-[11px] font-semibold shadow-sm">
+                        <span className="px-3 py-1 rounded-full bg-brand-primary text-white text-[11px] font-semibold shadow-sm">
                           {project.audience}
                         </span>
                       </div>
@@ -140,7 +140,7 @@ export function ProjectsPage() {
                           <p className="text-xs text-slate-700 leading-relaxed">{project.problem}</p>
                         </div>
                         <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
-                          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#356BFF] mb-1">
+                          <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-primary mb-1">
                             <Lightbulb className="w-3.5 h-3.5" aria-hidden="true" />
                             <span>Output</span>
                           </p>
@@ -160,7 +160,7 @@ export function ProjectsPage() {
                           {project.toolsUsed.map((tool) => (
                             <span
                               key={tool}
-                              className="px-2.5 py-1 rounded-lg bg-[#F6F8FC] border border-slate-200 text-[11px] font-semibold text-slate-700"
+                              className="px-2.5 py-1 rounded-lg bg-brand-surface border border-slate-200 text-[11px] font-semibold text-slate-700"
                             >
                               {tool}
                             </span>
@@ -187,7 +187,7 @@ export function ProjectsPage() {
             })}
           </div>
 
-          <div className="mt-14 bg-gradient-to-r from-[#070B19] to-[#131E40] text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
+          <div className="mt-14 bg-gradient-to-r from-brand-navy-deep to-brand-navy-mid text-white rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
             <div>
               <h3 className="text-2xl font-extrabold mb-1">
                 Want to build projects like these?
@@ -199,14 +199,14 @@ export function ProjectsPage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 to="/schools"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-xl hover:bg-[#2755D8]"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-brand-primary rounded-xl hover:bg-brand-primary-hover"
               >
                 <span>School Programme</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/courses"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#0B1020] bg-white rounded-xl hover:bg-slate-100"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-brand-navy bg-white rounded-xl hover:bg-slate-100"
               >
                 <span>Offline Courses</span>
               </Link>

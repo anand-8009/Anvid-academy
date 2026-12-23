@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BookOpen } from 'lucide-react';
+import { BRAND } from '../../config/brand';
 
 interface ResilientImageProps {
   src: string;
@@ -12,7 +13,7 @@ export function ResilientImage({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Anvid Academy',
+  fallbackTitle = BRAND.identity.name,
 }: ResilientImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -21,9 +22,9 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0B1020] via-[#152042] to-[#233266] text-white p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-brand-navy via-brand-navy-mid to-brand-navy-mid text-white p-6 text-center ${className}`}
       >
-        <BookOpen className="w-8 h-8 text-[#8B5CF6] mb-3" aria-hidden="true" />
+        <BookOpen className="w-8 h-8 text-brand-secondary mb-3" aria-hidden="true" />
         <span className="text-sm font-medium tracking-tight text-slate-200">{fallbackTitle}</span>
       </div>
     );

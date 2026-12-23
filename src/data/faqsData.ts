@@ -1,4 +1,5 @@
 import type { FaqCategory, FaqItem } from '../types/academy';
+import { BRAND } from '../config/brand';
 
 export const FAQ_CATEGORIES: FaqCategory[] = [
   'General Academy Questions',
@@ -14,15 +15,14 @@ export const FAQS_DATA: FaqItem[] = [
   {
     id: 'gen-1',
     category: 'General Academy Questions',
-    question: 'What does Anvid Academy do?',
-    answer:
-      'Anvid Academy is a Varanasi-based AI education initiative focused on practical AI literacy and hands-on skill building. We currently serve two distinct groups: schools through our structured School Partnership Programme, and individual learners through our in-person Offline AI Skills Training courses.',
+    question: `What does ${BRAND.identity.name} do?`,
+    answer: `${BRAND.identity.name} is a ${BRAND.identity.city}-based AI education initiative focused on practical AI literacy and hands-on skill building. We currently serve two distinct groups: schools through our structured School Partnership Programme, and individual learners through our in-person Offline AI Skills Training courses.`,
     published: true,
   },
   {
     id: 'gen-2',
     category: 'General Academy Questions',
-    question: 'Is Anvid Academy affiliated with CBSE, NCERT, or any government board?',
+    question: `Is ${BRAND.identity.name} affiliated with CBSE, NCERT, or any government board?`,
     answer:
       'No. We do not claim affiliation, accreditation, or official endorsement from CBSE, any state board, university, or government body. Our school workshops and offline courses are independent, practical skills programmes designed to complement regular academics.',
     published: true,

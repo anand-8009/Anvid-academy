@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, AlertTriangle, CheckCircle2, Layers } from 'lucide-react';
+import { BRAND } from '../../config/brand';
 
 interface PromptScenario {
   id: string;
@@ -150,17 +151,17 @@ export function PromptComparisonDemo() {
     <section
       id="prompt-demo"
       aria-labelledby="prompt-demo-heading"
-      className="py-20 bg-gradient-to-b from-[#F8FAFC] to-white border-b border-slate-200"
+      className="py-20 bg-gradient-to-b from-brand-surface-alt to-white border-b border-slate-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl mx-auto text-center mb-10">
-          <p className="text-xs font-semibold tracking-wider uppercase text-[#356BFF] mb-2">
+          <p className="text-xs font-semibold tracking-wider uppercase text-brand-primary mb-2">
             Try It Yourself · Live Concept Demo
           </p>
           <h2
             id="prompt-demo-heading"
-            className="text-3xl sm:text-4xl font-extrabold text-[#0B1020] tracking-tight text-balance mb-3"
+            className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight text-balance mb-3"
           >
             See the difference a structured prompt makes.
           </h2>
@@ -188,8 +189,8 @@ export function PromptComparisonDemo() {
                   onClick={() => setSelectedId(item.id)}
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-200 whitespace-nowrap cursor-pointer ${
                     active
-                      ? 'bg-[#0B1020] text-white shadow-sm'
-                      : 'text-slate-600 hover:text-[#0B1020]'
+                      ? 'bg-brand-navy text-white shadow-sm'
+                      : 'text-slate-600 hover:text-brand-navy'
                   }`}
                 >
                   {item.label}
@@ -216,8 +217,8 @@ export function PromptComparisonDemo() {
                 onClick={() => setViewMode(mode.id)}
                 className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors duration-200 whitespace-nowrap cursor-pointer ${
                   viewMode === mode.id
-                    ? 'bg-[#356BFF] text-white'
-                    : 'text-slate-600 hover:text-[#0B1020]'
+                    ? 'bg-brand-primary text-white'
+                    : 'text-slate-600 hover:text-brand-navy'
                 }`}
               >
                 {mode.label}
@@ -229,12 +230,12 @@ export function PromptComparisonDemo() {
         {/* Quiet Metadata Context Line */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mb-5 px-1">
           <p>
-            <span className="font-semibold text-[#182033]">{scenario.audience}</span>
+            <span className="font-semibold text-brand-ink">{scenario.audience}</span>
             <span aria-hidden="true"> · </span>
             <span>{scenario.contextNote}</span>
           </p>
           <p className="inline-flex items-center gap-1.5 text-slate-500">
-            <Layers className="w-3.5 h-3.5 text-[#356BFF]" aria-hidden="true" />
+            <Layers className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
             <span>Illustrative example · Context + Role + Task + Boundaries</span>
           </p>
         </div>
@@ -250,7 +251,7 @@ export function PromptComparisonDemo() {
             <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-200">
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
-                  <div className="flex items-center gap-2 text-sm font-bold text-[#182033]">
+                  <div className="flex items-center gap-2 text-sm font-bold text-brand-ink">
                     <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
                     <span>Weak Prompt</span>
                   </div>
@@ -259,7 +260,7 @@ export function PromptComparisonDemo() {
 
                 <div>
                   <p className="text-xs font-medium text-slate-500 mb-2">Input given to AI</p>
-                  <p className="font-mono text-sm text-[#182033] bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <p className="font-mono text-sm text-brand-ink bg-slate-50 border border-slate-200 rounded-xl p-4">
                     “{scenario.weak.prompt}”
                   </p>
                 </div>
@@ -294,14 +295,16 @@ export function PromptComparisonDemo() {
 
           {/* Structured Prompt Card */}
           {showStructured && (
-            <div className="bg-[#0B1020] text-white border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-lg transition-all duration-200">
+            <div className="bg-brand-navy text-white border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-lg transition-all duration-200">
               <div className="space-y-5">
                 <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-800">
                   <div className="flex items-center gap-2 text-sm font-bold text-white">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                     <span>Structured Prompt</span>
                   </div>
-                  <span className="text-xs text-blue-300">4-part Anvid Academy framework</span>
+                  <span className="text-xs text-blue-300">
+                    4-part {BRAND.identity.name} framework
+                  </span>
                 </div>
 
                 <div>
@@ -334,7 +337,7 @@ export function PromptComparisonDemo() {
                   <p className="text-xs font-medium text-slate-400 mb-2">
                     Resulting Output · {scenario.structured.outputTitle}
                   </p>
-                  <div className="bg-[#131C38] border border-blue-500/30 rounded-xl p-4 space-y-2.5 text-sm text-slate-100 leading-relaxed">
+                  <div className="bg-brand-navy-elevated border border-blue-500/30 rounded-xl p-4 space-y-2.5 text-sm text-slate-100 leading-relaxed">
                     {scenario.structured.outputBody.map((line, i) => (
                       <p key={i}>{line}</p>
                     ))}
@@ -367,7 +370,7 @@ export function PromptComparisonDemo() {
           <div className="flex items-center gap-4">
             <Link
               to="/courses"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#356BFF] hover:text-[#2755D8] whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-primary-hover whitespace-nowrap"
             >
               <span>Explore AI Courses</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -377,7 +380,7 @@ export function PromptComparisonDemo() {
             </span>
             <Link
               to="/schools"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1020] hover:text-[#356BFF] whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-brand-primary whitespace-nowrap"
             >
               <span>School Workshops</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

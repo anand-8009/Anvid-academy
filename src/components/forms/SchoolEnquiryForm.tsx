@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { CheckCircle2, AlertCircle, Loader2, MessageCircle } from 'lucide-react';
 import { submitSchoolLead } from '../../lib/enquiries';
 import { validateSchoolLead, type SchoolLeadInput } from '../../lib/validation';
-import { buildWhatsAppUrl } from '../../data/academyConfig';
+import { ACADEMY_CONFIG, buildWhatsAppUrl } from '../../data/academyConfig';
 
 interface SchoolEnquiryFormProps {
   sourcePage: string;
@@ -93,7 +93,7 @@ export function SchoolEnquiryForm({
   }
 
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello Anvid Academy, I am ${form.contactPersonName || 'from a school'} (${
+    `Hello ${ACADEMY_CONFIG.name}, I am ${form.contactPersonName || 'from a school'} (${
       form.schoolName || 'School Partnership'
     }) and would like to discuss bringing practical AI education to our school.`
   );
@@ -111,9 +111,9 @@ export function SchoolEnquiryForm({
         <div className="flex items-start gap-3 mb-4">
           <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h3 className="text-xl font-bold text-[#0B1020]">School Partnership Enquiry Received</h3>
+            <h3 className="text-xl font-bold text-brand-navy">School Partnership Enquiry Received</h3>
             <p className="text-sm text-slate-600 mt-1">
-              Reference ID: <span className="font-mono text-xs text-[#0B1020]">{submittedId}</span>
+              Reference ID: <span className="font-mono text-xs text-brand-navy">{submittedId}</span>
             </p>
           </div>
         </div>
@@ -129,7 +129,7 @@ export function SchoolEnquiryForm({
               setSubmittedId(null);
               setForm((prev) => ({ ...prev, message: '' }));
             }}
-            className="px-4 py-2.5 text-sm font-medium border border-slate-200 rounded-lg text-[#182033] hover:bg-slate-50 transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-sm font-medium border border-slate-200 rounded-lg text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
           >
             Submit Another School Enquiry
           </button>
@@ -138,7 +138,7 @@ export function SchoolEnquiryForm({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-[#0B1020] text-white rounded-lg hover:bg-[#182033] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-brand-navy text-white rounded-lg hover:bg-brand-ink transition-colors"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Talk on WhatsApp</span>
@@ -161,7 +161,7 @@ export function SchoolEnquiryForm({
     >
       {variant === 'card' && (
         <div>
-          <h3 className="text-xl font-bold text-[#0B1020] tracking-tight">
+          <h3 className="text-xl font-bold text-brand-navy tracking-tight">
             Request a School Partnership Discussion
           </h3>
           <p className="text-sm text-slate-600 mt-1">
@@ -196,7 +196,7 @@ export function SchoolEnquiryForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="sm:col-span-2">
-          <label htmlFor="schoolName" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="schoolName" className="block text-sm font-medium text-brand-ink mb-1.5">
             School Name <span className="text-red-600">*</span>
           </label>
           <input
@@ -207,7 +207,7 @@ export function SchoolEnquiryForm({
             value={form.schoolName}
             onChange={(e) => updateField('schoolName', e.target.value)}
             placeholder="e.g., Sunbeam Academy / Heritage Public School"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.schoolName && (
             <p className="text-xs text-red-600 mt-1">{fieldErrors.schoolName}</p>
@@ -215,7 +215,7 @@ export function SchoolEnquiryForm({
         </div>
 
         <div>
-          <label htmlFor="contactPersonName" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="contactPersonName" className="block text-sm font-medium text-brand-ink mb-1.5">
             Contact Person Name <span className="text-red-600">*</span>
           </label>
           <input
@@ -226,7 +226,7 @@ export function SchoolEnquiryForm({
             value={form.contactPersonName}
             onChange={(e) => updateField('contactPersonName', e.target.value)}
             placeholder="Full name"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.contactPersonName && (
             <p className="text-xs text-red-600 mt-1">{fieldErrors.contactPersonName}</p>
@@ -234,7 +234,7 @@ export function SchoolEnquiryForm({
         </div>
 
         <div>
-          <label htmlFor="designation" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="designation" className="block text-sm font-medium text-brand-ink mb-1.5">
             Designation <span className="text-red-600">*</span>
           </label>
           <input
@@ -245,7 +245,7 @@ export function SchoolEnquiryForm({
             value={form.designation}
             onChange={(e) => updateField('designation', e.target.value)}
             placeholder="Principal, Director, Coordinator"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.designation && (
             <p className="text-xs text-red-600 mt-1">{fieldErrors.designation}</p>
@@ -253,7 +253,7 @@ export function SchoolEnquiryForm({
         </div>
 
         <div>
-          <label htmlFor="schoolEmail" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="schoolEmail" className="block text-sm font-medium text-brand-ink mb-1.5">
             Email Address <span className="text-red-600">*</span>
           </label>
           <input
@@ -264,13 +264,13 @@ export function SchoolEnquiryForm({
             value={form.email}
             onChange={(e) => updateField('email', e.target.value)}
             placeholder="name@school.edu.in"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.email && <p className="text-xs text-red-600 mt-1">{fieldErrors.email}</p>}
         </div>
 
         <div>
-          <label htmlFor="schoolPhone" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="schoolPhone" className="block text-sm font-medium text-brand-ink mb-1.5">
             Phone Number <span className="text-red-600">*</span>
           </label>
           <input
@@ -281,13 +281,13 @@ export function SchoolEnquiryForm({
             value={form.phone}
             onChange={(e) => updateField('phone', e.target.value)}
             placeholder="+91 98XXXXXXXX"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.phone && <p className="text-xs text-red-600 mt-1">{fieldErrors.phone}</p>}
         </div>
 
         <div>
-          <label htmlFor="schoolCity" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="schoolCity" className="block text-sm font-medium text-brand-ink mb-1.5">
             City <span className="text-red-600">*</span>
           </label>
           <input
@@ -298,13 +298,13 @@ export function SchoolEnquiryForm({
             value={form.city}
             onChange={(e) => updateField('city', e.target.value)}
             placeholder="Varanasi"
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.city && <p className="text-xs text-red-600 mt-1">{fieldErrors.city}</p>}
         </div>
 
         <div>
-          <label htmlFor="studentCount" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="studentCount" className="block text-sm font-medium text-brand-ink mb-1.5">
             Approximate School / Cohort Size <span className="text-red-600">*</span>
           </label>
           <select
@@ -312,7 +312,7 @@ export function SchoolEnquiryForm({
             name="studentCount"
             value={form.studentCount}
             onChange={(e) => updateField('studentCount', e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           >
             {STUDENT_SIZE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -328,7 +328,7 @@ export function SchoolEnquiryForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="preferredProgramme"
-            className="block text-sm font-medium text-[#182033] mb-1.5"
+            className="block text-sm font-medium text-brand-ink mb-1.5"
           >
             Preferred Programme or Area of Interest <span className="text-red-600">*</span>
           </label>
@@ -337,7 +337,7 @@ export function SchoolEnquiryForm({
             name="preferredProgramme"
             value={form.preferredProgramme}
             onChange={(e) => updateField('preferredProgramme', e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           >
             {PROGRAMME_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -351,7 +351,7 @@ export function SchoolEnquiryForm({
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="schoolMessage" className="block text-sm font-medium text-[#182033] mb-1.5">
+          <label htmlFor="schoolMessage" className="block text-sm font-medium text-brand-ink mb-1.5">
             Message or Preferred Meeting Timing
           </label>
           <textarea
@@ -361,7 +361,7 @@ export function SchoolEnquiryForm({
             value={form.message}
             onChange={(e) => updateField('message', e.target.value)}
             placeholder="Share target grades (e.g., Classes 8–10), preferred academic term, or questions about computer lab requirements."
-            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-[#356BFF] focus:outline-none"
+            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-brand-primary focus:outline-none"
           />
           {fieldErrors.message && (
             <p className="text-xs text-red-600 mt-1">{fieldErrors.message}</p>
@@ -373,7 +373,7 @@ export function SchoolEnquiryForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover disabled:opacity-60 transition-colors cursor-pointer whitespace-nowrap"
         >
           {submitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
           <span>{submitting ? 'Sending Enquiry...' : ctaLabel}</span>
@@ -384,7 +384,7 @@ export function SchoolEnquiryForm({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#182033] border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-brand-ink border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 text-emerald-600" aria-hidden="true" />
             <span>Talk on WhatsApp</span>

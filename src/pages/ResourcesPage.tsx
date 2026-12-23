@@ -28,12 +28,12 @@ export function ResourcesPage() {
     <>
       <SeoHead
         title="AI Learning Hub & Resources – Plain-English Guides"
-        description="Read plain-English guides on AI for beginners, students, schools, productivity, projects, and responsible AI from Anvid Academy in Varanasi."
+        description={`Read plain-English guides on AI for beginners, students, schools, productivity, projects, and responsible AI from ${ACADEMY_CONFIG.name} in ${ACADEMY_CONFIG.city}.`}
         path="/resources"
       />
 
       {/* Visual Hero & Search */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#060A17] via-[#0B1020] to-[#131E40] text-white">
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy-deep via-brand-navy to-brand-navy-mid text-white">
         <div className="absolute inset-0 bg-grid-dark opacity-50 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -63,7 +63,7 @@ export function ResourcesPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search prompts, deepfakes, schools, study..."
-                  className="w-full pl-10 pr-4 py-3.5 text-sm text-[#0B1020] bg-white border border-white/20 rounded-xl shadow-lg focus:ring-2 focus:ring-[#356BFF] focus:outline-none"
+                  className="w-full pl-10 pr-4 py-3.5 text-sm text-brand-navy bg-white border border-white/20 rounded-xl shadow-lg focus:ring-2 focus:ring-brand-primary focus:outline-none"
                 />
               </div>
             </div>
@@ -83,7 +83,7 @@ export function ResourcesPage() {
       </section>
 
       {/* Category Filter Bar & Articles Grid */}
-      <section className="py-12 lg:py-16 bg-[#F6F8FC]">
+      <section className="py-12 lg:py-16 bg-brand-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-2 mb-10">
             {['All', ...ARTICLE_CATEGORIES].map((cat) => (
@@ -93,8 +93,8 @@ export function ResourcesPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#0B1020] text-white border-[#0B1020]'
-                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-[#0B1020]'
+                    ? 'bg-brand-navy text-white border-brand-navy'
+                    : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-brand-navy'
                 }`}
               >
                 {cat}
@@ -104,7 +104,7 @@ export function ResourcesPage() {
 
           {filteredArticles.length === 0 ? (
             <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center">
-              <p className="text-base font-semibold text-[#0B1020] mb-2">
+              <p className="text-base font-semibold text-brand-navy mb-2">
                 No matching articles found
               </p>
               <p className="text-sm text-slate-600 mb-4">
@@ -116,7 +116,7 @@ export function ResourcesPage() {
                   setSearchQuery('');
                   setSelectedCategory('All');
                 }}
-                className="px-4 py-2 text-sm font-medium bg-[#356BFF] text-white rounded-lg cursor-pointer"
+                className="px-4 py-2 text-sm font-medium bg-brand-primary text-white rounded-lg cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -136,7 +136,7 @@ export function ResourcesPage() {
                         fallbackTitle={article.category}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-[#0B1020] text-[11px] font-bold shadow-sm">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-brand-navy text-[11px] font-bold shadow-sm">
                         {article.category}
                       </span>
                     </div>
@@ -144,10 +144,10 @@ export function ResourcesPage() {
                       <p className="text-xs text-slate-500 mb-2 font-medium">
                         {article.readTime}
                       </p>
-                      <h2 className="text-lg font-bold text-[#0B1020] leading-snug mb-2">
+                      <h2 className="text-lg font-bold text-brand-navy leading-snug mb-2">
                         <Link
                           to={`/resources/${article.slug}`}
-                          className="hover:text-[#356BFF] transition-colors"
+                          className="hover:text-brand-primary transition-colors"
                         >
                           {article.title}
                         </Link>
@@ -161,7 +161,7 @@ export function ResourcesPage() {
                     <span>{article.publishDate}</span>
                     <Link
                       to={`/resources/${article.slug}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#356BFF] hover:text-[#2755D8]"
+                      className="inline-flex items-center gap-1 font-semibold text-brand-primary hover:text-brand-primary-hover"
                     >
                       <span>Read Guide</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

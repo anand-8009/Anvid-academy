@@ -9,7 +9,7 @@ export function ContactPage() {
   const [enquiryTrack, setEnquiryTrack] = useState<'individual' | 'school'>('individual');
   const hasContactDetails = hasConfiguredContactChannels();
   const whatsappHref = buildWhatsAppUrl(
-    'Hello Anvid Academy, I would like to connect regarding your Varanasi AI programmes.'
+    `Hello ${ACADEMY_CONFIG.name}, I would like to connect regarding your ${ACADEMY_CONFIG.city} AI programmes.`
   );
 
   const configuredSocials = Object.entries(ACADEMY_CONFIG.socialLinks).filter(([, url]) =>
@@ -19,16 +19,16 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Us – Anvid Academy Varanasi"
-        description="Reach out to Anvid Academy in Varanasi for school partnership discussions, offline AI courses, or general enquiries."
+        title={`Contact Us – ${ACADEMY_CONFIG.name} ${ACADEMY_CONFIG.city}`}
+        description={`Reach out to ${ACADEMY_CONFIG.name} in ${ACADEMY_CONFIG.city} for school partnership discussions, offline AI courses, or general enquiries.`}
         path="/contact"
       />
 
       <section className="bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
           <div className="max-w-3xl">
-            <p className="text-xs font-medium text-[#356BFF] mb-2">Contact &amp; Enquiries</p>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1020] tracking-tight leading-[1.1] text-balance mb-4">
+            <p className="text-xs font-medium text-brand-primary mb-2">Contact &amp; Enquiries</p>
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.1] text-balance mb-4">
               Connect with our Varanasi team.
             </h1>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
@@ -39,17 +39,17 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="py-14 lg:py-20 bg-[#F6F8FC]">
+      <section className="py-14 lg:py-20 bg-brand-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left column: Location & Contact Channels */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white border border-slate-200 rounded-2xl p-7 space-y-5">
-              <h2 className="text-xl font-bold text-[#0B1020]">Academy Location &amp; Channels</h2>
+              <h2 className="text-xl font-bold text-brand-navy">Academy Location &amp; Channels</h2>
 
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#356BFF] shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="w-5 h-5 text-brand-primary shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="text-sm font-semibold text-[#0B1020]">
+                  <p className="text-sm font-semibold text-brand-navy">
                     {ACADEMY_CONFIG.locationSummary}
                   </p>
                   <p className="text-sm text-slate-600 mt-0.5">
@@ -62,10 +62,10 @@ export function ContactPage() {
                 <div className="space-y-3 pt-2 border-t border-slate-200 text-sm">
                   {ACADEMY_CONFIG.phoneNumber && (
                     <div className="flex items-center gap-3">
-                      <Phone className="w-4 h-4 text-[#356BFF] shrink-0" aria-hidden="true" />
+                      <Phone className="w-4 h-4 text-brand-primary shrink-0" aria-hidden="true" />
                       <a
                         href={`tel:${ACADEMY_CONFIG.phoneNumber}`}
-                        className="text-[#182033] hover:text-[#356BFF]"
+                        className="text-brand-ink hover:text-brand-primary"
                       >
                         {ACADEMY_CONFIG.phoneNumber}
                       </a>
@@ -73,10 +73,10 @@ export function ContactPage() {
                   )}
                   {ACADEMY_CONFIG.publicEmail && (
                     <div className="flex items-center gap-3">
-                      <Mail className="w-4 h-4 text-[#356BFF] shrink-0" aria-hidden="true" />
+                      <Mail className="w-4 h-4 text-brand-primary shrink-0" aria-hidden="true" />
                       <a
                         href={`mailto:${ACADEMY_CONFIG.publicEmail}`}
-                        className="text-[#182033] hover:text-[#356BFF]"
+                        className="text-brand-ink hover:text-brand-primary"
                       >
                         {ACADEMY_CONFIG.publicEmail}
                       </a>
@@ -92,7 +92,7 @@ export function ContactPage() {
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-[#182033] hover:text-[#356BFF]"
+                        className="font-medium text-brand-ink hover:text-brand-primary"
                       >
                         Talk on WhatsApp
                       </a>
@@ -100,7 +100,7 @@ export function ContactPage() {
                   )}
                 </div>
               ) : (
-                <div className="p-4 rounded-xl bg-[#F6F8FC] border border-slate-200 text-xs text-slate-600 leading-relaxed">
+                <div className="p-4 rounded-xl bg-brand-surface border border-slate-200 text-xs text-slate-600 leading-relaxed">
                   Submit the enquiry form on this page and our Varanasi team will call or message
                   you back directly with batch timings, fees, or school meeting slots.
                 </div>
@@ -108,7 +108,7 @@ export function ContactPage() {
 
               {configuredSocials.length > 0 && (
                 <div className="pt-3 border-t border-slate-200">
-                  <p className="text-xs font-semibold text-[#0B1020] mb-2">Social Channels</p>
+                  <p className="text-xs font-semibold text-brand-navy mb-2">Social Channels</p>
                   <div className="flex flex-wrap gap-3 text-xs">
                     {configuredSocials.map(([network, url]) => (
                       <a
@@ -116,7 +116,7 @@ export function ContactPage() {
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="capitalize text-[#356BFF] hover:underline"
+                        className="capitalize text-brand-primary hover:underline"
                       >
                         {network}
                       </a>
@@ -130,7 +130,7 @@ export function ContactPage() {
             <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
               {ACADEMY_CONFIG.googleMapsEmbedUrl ? (
                 <iframe
-                  title="Anvid Academy Varanasi Map"
+                  title={`${ACADEMY_CONFIG.name} ${ACADEMY_CONFIG.city} Map`}
                   src={ACADEMY_CONFIG.googleMapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -138,8 +138,8 @@ export function ContactPage() {
                 />
               ) : (
                 <div className="p-7 text-center bg-slate-50">
-                  <MapPin className="w-7 h-7 text-[#356BFF] mx-auto mb-2" aria-hidden="true" />
-                  <p className="text-sm font-semibold text-[#0B1020] mb-1">
+                  <MapPin className="w-7 h-7 text-brand-primary mx-auto mb-2" aria-hidden="true" />
+                  <p className="text-sm font-semibold text-brand-navy mb-1">
                     In-Person Sessions Across Varanasi
                   </p>
                   <p className="text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
@@ -165,8 +165,8 @@ export function ContactPage() {
                 onClick={() => setEnquiryTrack('individual')}
                 className={`px-4 py-3 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
                   enquiryTrack === 'individual'
-                    ? 'bg-[#356BFF] text-white'
-                    : 'text-slate-600 hover:text-[#0B1020]'
+                    ? 'bg-brand-primary text-white'
+                    : 'text-slate-600 hover:text-brand-navy'
                 }`}
               >
                 Individual Course / General Enquiry
@@ -178,8 +178,8 @@ export function ContactPage() {
                 onClick={() => setEnquiryTrack('school')}
                 className={`px-4 py-3 text-sm font-semibold rounded-lg transition-colors cursor-pointer ${
                   enquiryTrack === 'school'
-                    ? 'bg-[#0B1020] text-white'
-                    : 'text-slate-600 hover:text-[#0B1020]'
+                    ? 'bg-brand-navy text-white'
+                    : 'text-slate-600 hover:text-brand-navy'
                 }`}
               >
                 School Partnership Enquiry

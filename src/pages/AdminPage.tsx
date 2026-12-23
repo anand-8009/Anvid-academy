@@ -9,6 +9,7 @@ import {
   updateCourseEnquiryStatus,
   updateSchoolLeadStatus,
 } from '../lib/enquiries';
+import { ACADEMY_CONFIG } from '../data/academyConfig';
 import { COURSES_DATA } from '../data/coursesData';
 import { PROJECTS_DATA } from '../data/projectsData';
 import { ARTICLES_DATA } from '../data/articlesData';
@@ -175,11 +176,11 @@ export function AdminPage() {
     <>
       <SeoHead
         title="Academy Console"
-        description="Restricted administrative console for Anvid Academy enquiries and content."
+        description={`Restricted administrative console for ${ACADEMY_CONFIG.name} enquiries and content.`}
         path="/admin"
       />
 
-      <section className="py-12 lg:py-16 bg-[#F6F8FC] min-h-[75vh]">
+      <section className="py-12 lg:py-16 bg-brand-surface min-h-[75vh]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           {!authReady ? (
             <div className="bg-white border border-slate-200 rounded-2xl p-8 text-sm text-slate-600">
@@ -187,8 +188,8 @@ export function AdminPage() {
             </div>
           ) : !user ? (
             <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-8 text-center">
-              <ShieldCheck className="w-8 h-8 text-[#356BFF] mx-auto mb-3" aria-hidden="true" />
-              <h1 className="text-2xl font-bold text-[#0B1020] mb-2">Academy Admin Console</h1>
+              <ShieldCheck className="w-8 h-8 text-brand-primary mx-auto mb-3" aria-hidden="true" />
+              <h1 className="text-2xl font-bold text-brand-navy mb-2">Academy Admin Console</h1>
               <p className="text-sm text-slate-600 mb-6 leading-relaxed">
                 Sign in with the authorized academy Google account to review school partnership
                 leads, individual course enquiries, and catalogue records.
@@ -201,7 +202,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={handleSignIn}
-                className="w-full px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] transition-colors cursor-pointer"
+                className="w-full px-5 py-3 text-sm font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover transition-colors cursor-pointer"
               >
                 Sign In With Google
               </button>
@@ -210,8 +211,8 @@ export function AdminPage() {
             <div className="space-y-6">
               <div className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h1 className="text-2xl font-bold text-[#0B1020]">
-                    Anvid Academy Console
+                  <h1 className="text-2xl font-bold text-brand-navy">
+                    {ACADEMY_CONFIG.name} Console
                   </h1>
                   <p className="text-xs text-slate-500 mt-1">
                     Signed in as {user.email}
@@ -257,7 +258,7 @@ export function AdminPage() {
                   onClick={() => setActiveTab('school_leads')}
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border cursor-pointer ${
                     activeTab === 'school_leads'
-                      ? 'bg-[#0B1020] text-white border-[#0B1020]'
+                      ? 'bg-brand-navy text-white border-brand-navy'
                       : 'bg-white text-slate-600 border-slate-200'
                   }`}
                 >
@@ -268,7 +269,7 @@ export function AdminPage() {
                   onClick={() => setActiveTab('course_enquiries')}
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border cursor-pointer ${
                     activeTab === 'course_enquiries'
-                      ? 'bg-[#0B1020] text-white border-[#0B1020]'
+                      ? 'bg-brand-navy text-white border-brand-navy'
                       : 'bg-white text-slate-600 border-slate-200'
                   }`}
                 >
@@ -279,7 +280,7 @@ export function AdminPage() {
                   onClick={() => setActiveTab('cms')}
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border cursor-pointer ${
                     activeTab === 'cms'
-                      ? 'bg-[#0B1020] text-white border-[#0B1020]'
+                      ? 'bg-brand-navy text-white border-brand-navy'
                       : 'bg-white text-slate-600 border-slate-200'
                   }`}
                 >
@@ -307,12 +308,12 @@ export function AdminPage() {
                             <span aria-hidden="true"> · </span>
                             <span>{lead.studentCount}</span>
                           </p>
-                          <h2 className="text-lg font-bold text-[#0B1020]">{lead.schoolName}</h2>
+                          <h2 className="text-lg font-bold text-brand-navy">{lead.schoolName}</h2>
                           <p className="text-slate-700">
                             <strong>{lead.contactPersonName}</strong> ({lead.designation}) ·{' '}
                             {lead.email} · {lead.phone}
                           </p>
-                          <p className="text-xs font-medium text-[#356BFF]">
+                          <p className="text-xs font-medium text-brand-primary">
                             Interest: {lead.preferredProgramme}
                           </p>
                           {lead.message && (
@@ -369,11 +370,11 @@ export function AdminPage() {
                             <span aria-hidden="true"> · </span>
                             <span>Source: {item.sourcePage}</span>
                           </p>
-                          <h2 className="text-lg font-bold text-[#0B1020]">{item.fullName}</h2>
+                          <h2 className="text-lg font-bold text-brand-navy">{item.fullName}</h2>
                           <p className="text-slate-700">
                             {item.email} · {item.phone}
                           </p>
-                          <p className="text-xs font-medium text-[#356BFF]">
+                          <p className="text-xs font-medium text-brand-primary">
                             Track: {item.courseTitle}
                           </p>
                           {item.message && (
@@ -410,7 +411,7 @@ export function AdminPage() {
 
               {activeTab === 'cms' && (
                 <div className="bg-white border border-slate-200 rounded-2xl p-7 space-y-4">
-                  <h2 className="text-lg font-bold text-[#0B1020]">
+                  <h2 className="text-lg font-bold text-brand-navy">
                     Firestore Catalogue Management
                   </h2>
                   <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
@@ -428,7 +429,7 @@ export function AdminPage() {
                   <button
                     type="button"
                     onClick={handleSyncDefaultCatalogueToFirestore}
-                    className="px-5 py-2.5 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] cursor-pointer"
+                    className="px-5 py-2.5 text-sm font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover cursor-pointer"
                   >
                     Sync Catalogue Entries to Firestore
                   </button>

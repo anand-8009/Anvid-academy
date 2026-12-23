@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { Check } from 'lucide-react';
+import { BRAND, getBrandSlug } from '../config/brand';
 import { COURSES_DATA } from '../data/coursesData';
 import { SeoHead } from '../components/seo/SeoHead';
 import { BrochureToolbar } from '../components/brochure/BrochureToolbar';
@@ -17,21 +18,21 @@ export function CourseSyllabusBrochure() {
 
   const isSingle = selectedCourses.length === 1;
   const docTitle = isSingle
-    ? `Anvid-Academy-Syllabus-${selectedCourses[0].level}`
-    : 'Anvid-Academy-Offline-Courses-Syllabus';
+    ? `${getBrandSlug()}-Syllabus-${selectedCourses[0].level}`
+    : `${getBrandSlug()}-Offline-Courses-Syllabus`;
 
   const backTo = isSingle ? `/courses/${selectedCourses[0].slug}` : '/courses';
   const backLabel = isSingle ? `Back to ${selectedCourses[0].level} Track` : 'Back to Offline Courses';
 
   const filterControls = (
-    <div className="flex flex-wrap items-center gap-1 p-1 bg-[#F6F8FC] border border-slate-200 rounded-lg">
+    <div className="flex flex-wrap items-center gap-1 p-1 bg-brand-surface border border-slate-200 rounded-lg">
       <button
         type="button"
         onClick={() => setSearchParams({})}
         className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
           !isSingle
-            ? 'bg-[#0B1020] text-white'
-            : 'text-slate-600 hover:text-[#0B1020]'
+            ? 'bg-brand-navy text-white'
+            : 'text-slate-600 hover:text-brand-navy'
         }`}
       >
         All 3 Tracks
@@ -43,8 +44,8 @@ export function CourseSyllabusBrochure() {
           onClick={() => setSearchParams({ course: course.slug })}
           className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
             activeSlug === course.slug
-              ? 'bg-[#0B1020] text-white'
-              : 'text-slate-600 hover:text-[#0B1020]'
+              ? 'bg-brand-navy text-white'
+              : 'text-slate-600 hover:text-brand-navy'
           }`}
         >
           {course.level}
@@ -54,14 +55,14 @@ export function CourseSyllabusBrochure() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-100 print:bg-white text-[#182033]">
+    <div className="min-h-screen bg-slate-100 print:bg-white text-brand-ink">
       <SeoHead
         title={
           isSingle
-            ? `${selectedCourses[0].title} – Syllabus Sheet | Anvid Academy`
-            : 'Offline AI Courses Syllabus Sheet – Anvid Academy'
+            ? `${selectedCourses[0].title} – Syllabus Sheet | ${BRAND.identity.name}`
+            : `Offline AI Courses Syllabus Sheet – ${BRAND.identity.name}`
         }
-        description="Printable A4 course syllabus sheet covering modules, learning outcomes, prerequisites, and hands-on projects for Anvid Academy in Varanasi."
+        description={`Printable A4 course syllabus sheet covering modules, learning outcomes, prerequisites, and hands-on projects for ${BRAND.identity.name} in ${BRAND.identity.city}.`}
         path="/brochure/course-syllabus"
       />
 
@@ -71,8 +72,8 @@ export function CourseSyllabusBrochure() {
         documentTitle={docTitle}
         whatsappMessage={
           isSingle
-            ? `Sharing the syllabus sheet for ${selectedCourses[0].title} (${selectedCourses[0].level} Track) at Anvid Academy, Varanasi:`
-            : 'Sharing the Offline AI Courses Syllabus Sheet from Anvid Academy, Varanasi (Beginner, Intermediate & Advanced tracks):'
+            ? `Sharing the syllabus sheet for ${selectedCourses[0].title} (${selectedCourses[0].level} Track) at ${BRAND.identity.name}, ${BRAND.identity.city}:`
+            : `Sharing the Offline AI Courses Syllabus Sheet from ${BRAND.identity.name}, ${BRAND.identity.city} (Beginner, Intermediate & Advanced tracks):`
         }
         filterControls={filterControls}
       />
@@ -97,14 +98,14 @@ export function CourseSyllabusBrochure() {
               ) : (
                 <div className="pb-5 mb-6 border-b border-slate-200">
                   <div className="flex items-center justify-between gap-4 mb-3">
-                    <p className="text-xs font-semibold text-[#0B1020]">
-                      Anvid Academy · Varanasi
+                    <p className="text-xs font-semibold text-brand-navy">
+                      {BRAND.identity.name} · {BRAND.identity.city}
                     </p>
-                    <p className="text-xs font-semibold text-[#356BFF]">
+                    <p className="text-xs font-semibold text-brand-primary">
                       Course Syllabus · {course.level} Track
                     </p>
                   </div>
-                  <h2 className="text-2xl font-extrabold text-[#0B1020] tracking-tight mb-2">
+                  <h2 className="text-2xl font-extrabold text-brand-navy tracking-tight mb-2">
                     {course.title}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -114,23 +115,23 @@ export function CourseSyllabusBrochure() {
               )}
 
               {/* Course Snapshot Table */}
-              <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-lg bg-[#F8FAFC] border border-slate-200 mb-6 text-xs break-inside-avoid">
+              <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-lg bg-brand-surface-alt border border-slate-200 mb-6 text-xs break-inside-avoid">
                 <div>
                   <p className="text-slate-500 font-medium">Delivery Format</p>
-                  <p className="text-[#0B1020] font-semibold mt-0.5">{course.deliveryFormat}</p>
+                  <p className="text-brand-navy font-semibold mt-0.5">{course.deliveryFormat}</p>
                 </div>
                 <div>
                   <p className="text-slate-500 font-medium">Duration</p>
-                  <p className="text-[#0B1020] font-semibold mt-0.5">{course.duration}</p>
+                  <p className="text-brand-navy font-semibold mt-0.5">{course.duration}</p>
                 </div>
                 <div>
                   <p className="text-slate-500 font-medium">Batch Size &amp; Schedule</p>
-                  <p className="text-[#0B1020] font-semibold mt-0.5">{course.batchSize}</p>
+                  <p className="text-brand-navy font-semibold mt-0.5">{course.batchSize}</p>
                   <p className="text-slate-600 mt-0.5">{course.batchSchedule}</p>
                 </div>
                 <div>
                   <p className="text-slate-500 font-medium">Fees &amp; Upcoming Batch</p>
-                  <p className="text-[#0B1020] font-semibold mt-0.5">{course.feesPlaceholder}</p>
+                  <p className="text-brand-navy font-semibold mt-0.5">{course.feesPlaceholder}</p>
                   <p className="text-slate-600 mt-0.5">{course.upcomingBatch}</p>
                 </div>
               </section>
@@ -138,26 +139,26 @@ export function CourseSyllabusBrochure() {
               {/* Ideal Learner & Prerequisites */}
               <section className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6 break-inside-avoid">
                 <div>
-                  <h3 className="text-xs font-bold text-[#0B1020] mb-2">
+                  <h3 className="text-xs font-bold text-brand-navy mb-2">
                     Ideal Learner Profile
                   </h3>
                   <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
                     {course.idealLearnerProfile.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#356BFF] shrink-0 mt-0.5" aria-hidden="true" />
+                        <Check className="w-3.5 h-3.5 text-brand-primary shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-[#0B1020] mb-2">
+                  <h3 className="text-xs font-bold text-brand-navy mb-2">
                     Prerequisites
                   </h3>
                   <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
                     {course.prerequisites.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#356BFF] shrink-0 mt-0.5" aria-hidden="true" />
+                        <Check className="w-3.5 h-3.5 text-brand-primary shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -167,20 +168,20 @@ export function CourseSyllabusBrochure() {
 
               {/* Modules */}
               <section className="mb-6">
-                <h3 className="text-sm font-bold text-[#0B1020] mb-3">Modules &amp; Topics Covered</h3>
+                <h3 className="text-sm font-bold text-brand-navy mb-3">Modules &amp; Topics Covered</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {course.modules.map((mod) => (
                     <div
                       key={mod.title}
                       className="p-4 rounded-lg border border-slate-200 break-inside-avoid"
                     >
-                      <h4 className="text-xs sm:text-sm font-bold text-[#0B1020] mb-2">
+                      <h4 className="text-xs sm:text-sm font-bold text-brand-navy mb-2">
                         {mod.title}
                       </h4>
                       <ul className="space-y-1 text-xs text-slate-700 leading-relaxed">
                         {mod.topics.map((topic) => (
                           <li key={topic} className="flex items-start gap-1.5">
-                            <span className="text-[#356BFF] font-bold" aria-hidden="true">
+                            <span className="text-brand-primary font-bold" aria-hidden="true">
                               ·
                             </span>
                             <span>{topic}</span>
@@ -194,8 +195,8 @@ export function CourseSyllabusBrochure() {
 
               {/* Outcomes & Hands-On Projects */}
               <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 break-inside-avoid">
-                <div className="p-4 rounded-lg bg-[#F8FAFC] border border-slate-200">
-                  <h3 className="text-xs font-bold text-[#0B1020] mb-2">Learning Outcomes</h3>
+                <div className="p-4 rounded-lg bg-brand-surface-alt border border-slate-200">
+                  <h3 className="text-xs font-bold text-brand-navy mb-2">Learning Outcomes</h3>
                   <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
                     {course.learningOutcomes.map((item) => (
                       <li key={item} className="flex items-start gap-2">
@@ -206,12 +207,12 @@ export function CourseSyllabusBrochure() {
                   </ul>
                 </div>
 
-                <div className="p-4 rounded-lg bg-[#F8FAFC] border border-slate-200">
-                  <h3 className="text-xs font-bold text-[#0B1020] mb-2">Hands-On Projects</h3>
+                <div className="p-4 rounded-lg bg-brand-surface-alt border border-slate-200">
+                  <h3 className="text-xs font-bold text-brand-navy mb-2">Hands-On Projects</h3>
                   <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
                     {course.handsOnProjects.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#356BFF] shrink-0 mt-0.5" aria-hidden="true" />
+                        <Check className="w-3.5 h-3.5 text-brand-primary shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}

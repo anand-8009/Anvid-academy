@@ -1,18 +1,21 @@
 import type { TeamMember } from '../types/academy';
+import { BRAND } from '../config/brand';
+
+export { BRAND };
 
 /**
- * Central editable configuration for Anvid Academy.
- * Contact channels, exact street address, map embed, and analytics IDs
- * remain empty or marked as placeholders until finalized by the academy.
+ * Central editable configuration for the academy.
+ * Brand name, tagline, logo, colors, typography, and media assets live in
+ * `src/config/brand.ts` and are re-exported here for backwards compatibility.
  */
 export const ACADEMY_CONFIG = {
-  name: 'Anvid Academy',
-  shortName: 'Anvid Academy',
-  tagline: 'Learn AI. Build with AI. Think Beyond AI.',
-  city: 'Varanasi',
-  state: 'Uttar Pradesh',
-  country: 'India',
-  locationSummary: 'Varanasi, Uttar Pradesh, India',
+  name: BRAND.identity.name,
+  shortName: BRAND.identity.shortName,
+  tagline: BRAND.identity.tagline,
+  city: BRAND.identity.city,
+  state: BRAND.identity.state,
+  country: BRAND.identity.country,
+  locationSummary: BRAND.identity.locationSummary,
   // Editable contact fields: leave empty until verified details are ready to publish publicly.
   addressLine: '',
   addressPlaceholder: 'Varanasi training centre — exact campus visit details shared upon enquiry',
@@ -31,17 +34,7 @@ export const ACADEMY_CONFIG = {
     googleSearchConsoleVerification: '',
     googleAnalyticsId: '',
   },
-  assets: {
-    logoEmblem: '/assets/aistudio/Anvid_Academy_Logo_Primary_07f253d1.png',
-    heroStudio: '/src/assets/images/hero_academy_studio_1797582631000.jpg',
-    schoolClassroom: '/src/assets/images/school_classroom_workshop_1797582652439.jpg',
-    offlineLab: '/src/assets/images/offline_courses_lab_1797582634686.jpg',
-    projectsShowcase: '/src/assets/images/projects_prototype_showcase_1797582635848.jpg',
-    aboutVaranasi: '/src/assets/images/about_academy_varanasi_1797582635199.jpg',
-    resourcesHub: '/src/assets/images/resources_learning_hub_1797582634640.jpg',
-    courseFoundations: '/src/assets/images/course_foundations.jpg',
-    projectCreative: '/src/assets/images/project_creative_campaign.jpg',
-  },
+  assets: BRAND.assets,
 } as const;
 
 export const TEAM_MEMBERS: TeamMember[] = [

@@ -30,17 +30,17 @@ export function FaqAccordion({ items, showCategoryLabel = false }: FaqAccordionP
             >
               <div>
                 {showCategoryLabel && item.category && (
-                  <span className="block text-xs font-medium text-[#356BFF] mb-1">
+                  <span className="block text-xs font-medium text-brand-primary mb-1">
                     {item.category}
                   </span>
                 )}
-                <span className="text-base font-semibold text-[#0B1020] leading-snug">
+                <span className="text-base font-semibold text-brand-navy leading-snug">
                   {item.question}
                 </span>
               </div>
               <ChevronDown
                 className={`w-5 h-5 text-slate-500 shrink-0 mt-0.5 transition-transform duration-200 ${
-                  isOpen ? 'rotate-180 text-[#356BFF]' : ''
+                  isOpen ? 'rotate-180 text-brand-primary' : ''
                 }`}
                 aria-hidden="true"
               />

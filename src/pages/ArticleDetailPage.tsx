@@ -12,13 +12,13 @@ export function ArticleDetailPage() {
   if (!article) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center">
-        <h1 className="text-3xl font-bold text-[#0B1020] mb-3">Article Not Found</h1>
+        <h1 className="text-3xl font-bold text-brand-navy mb-3">Article Not Found</h1>
         <p className="text-slate-600 mb-6">
           That learning guide could not be located. Browse our full AI Learning Hub below.
         </p>
         <Link
           to="/resources"
-          className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg"
+          className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-brand-primary rounded-lg"
         >
           Back to AI Learning Hub
         </Link>
@@ -55,14 +55,14 @@ export function ArticleDetailPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <Link
             to="/resources"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-[#0B1020] mb-6"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-brand-navy mb-6"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to AI Learning Hub</span>
           </Link>
 
           <p className="text-xs text-slate-500 mb-3">
-            <span className="font-semibold text-[#356BFF]">{article.category}</span>
+            <span className="font-semibold text-brand-primary">{article.category}</span>
             <span aria-hidden="true"> · </span>
             <span>{article.author}</span>
             <span aria-hidden="true"> · </span>
@@ -71,7 +71,7 @@ export function ArticleDetailPage() {
             <span>{article.readTime}</span>
           </p>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1020] tracking-tight leading-[1.12] text-balance mb-5">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.12] text-balance mb-5">
             {article.title}
           </h1>
           <p className="text-lg text-slate-600 leading-relaxed mb-8">{article.description}</p>
@@ -88,15 +88,15 @@ export function ArticleDetailPage() {
           {/* Table of Contents */}
           <nav
             aria-label="Table of contents"
-            className="bg-[#F6F8FC] border border-slate-200 rounded-xl p-5 mb-10"
+            className="bg-brand-surface border border-slate-200 rounded-xl p-5 mb-10"
           >
-            <p className="text-xs font-semibold text-[#0B1020] mb-2.5">In This Guide</p>
+            <p className="text-xs font-semibold text-brand-navy mb-2.5">In This Guide</p>
             <ul className="space-y-1.5 text-sm">
               {article.sections.map((section, idx) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="text-slate-600 hover:text-[#356BFF] transition-colors"
+                    className="text-slate-600 hover:text-brand-primary transition-colors"
                   >
                     {idx + 1}. {section.heading}
                   </a>
@@ -109,7 +109,7 @@ export function ArticleDetailPage() {
           <div className="space-y-10 max-w-3xl">
             {article.sections.map((section) => (
               <section key={section.id} id={section.id}>
-                <h2 className="text-2xl font-bold text-[#0B1020] tracking-tight mb-3">
+                <h2 className="text-2xl font-bold text-brand-navy tracking-tight mb-3">
                   {section.heading}
                 </h2>
                 <div className="space-y-4 text-base text-slate-700 leading-relaxed">
@@ -122,9 +122,9 @@ export function ArticleDetailPage() {
           </div>
 
           {/* Contextual CTA */}
-          <div className="mt-14 bg-[#0B1020] text-white rounded-2xl p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="mt-14 bg-brand-navy text-white rounded-2xl p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <p className="text-xs font-medium text-[#8B5CF6] mb-1">Next Step</p>
+              <p className="text-xs font-medium text-brand-secondary mb-1">Next Step</p>
               <h3 className="text-xl font-bold mb-1">
                 {article.recommendedCta === 'schools'
                   ? 'Bring Practical AI Education to Your School'
@@ -138,7 +138,7 @@ export function ArticleDetailPage() {
             </div>
             <Link
               to={article.recommendedCta === 'schools' ? '/schools' : '/courses'}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#356BFF] rounded-lg hover:bg-[#2755D8] whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover whitespace-nowrap shrink-0"
             >
               <span>
                 {article.recommendedCta === 'schools'
@@ -153,15 +153,15 @@ export function ArticleDetailPage() {
 
       {/* Related Articles */}
       {relatedArticles.length > 0 && (
-        <section className="py-14 bg-[#F6F8FC]">
+        <section className="py-14 bg-brand-surface">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xl font-bold text-[#0B1020] mb-6">Related Articles</h2>
+            <h2 className="text-xl font-bold text-brand-navy mb-6">Related Articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {relatedArticles.map((rel) => (
                 <div key={rel.slug} className="bg-white border border-slate-200 rounded-xl p-6">
-                  <p className="text-xs text-[#356BFF] font-medium mb-1">{rel.category}</p>
-                  <h3 className="text-base font-bold text-[#0B1020] mb-2">
-                    <Link to={`/resources/${rel.slug}`} className="hover:text-[#356BFF]">
+                  <p className="text-xs text-brand-primary font-medium mb-1">{rel.category}</p>
+                  <h3 className="text-base font-bold text-brand-navy mb-2">
+                    <Link to={`/resources/${rel.slug}`} className="hover:text-brand-primary">
                       {rel.title}
                     </Link>
                   </h3>

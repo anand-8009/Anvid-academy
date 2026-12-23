@@ -1,27 +1,18 @@
 import { Link } from 'react-router-dom';
 import { ACADEMY_CONFIG, hasConfiguredContactChannels } from '../../data/academyConfig';
+import { BrandLogo } from '../ui/BrandLogo';
 
 export function SiteFooter() {
   const hasContactDetails = hasConfiguredContactChannels();
 
   return (
-    <footer className="bg-[#0B1020] text-slate-300 border-t border-slate-800">
+    <footer className="bg-brand-navy text-slate-300 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand summary */}
           <div>
-            <Link to="/" className="inline-flex items-center gap-3 mb-3 group">
-              <div className="w-10 h-10 rounded-xl overflow-hidden bg-[#F7F6F2] p-0.5 border border-slate-700/60 shrink-0 group-hover:scale-105 transition-transform">
-                <img
-                  src={ACADEMY_CONFIG.assets.logoEmblem}
-                  alt="Anvid Academy Logo"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <p className="font-display text-2xl font-extrabold text-white tracking-tight">
-                {ACADEMY_CONFIG.name}
-              </p>
+            <Link to="/" className="inline-flex items-center mb-3 group">
+              <BrandLogo size="sm" tone="dark" showName />
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed mb-4">
               {ACADEMY_CONFIG.tagline}
