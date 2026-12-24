@@ -40,7 +40,11 @@ export function validateSchoolLead(input: SchoolLeadInput): Record<string, strin
   if (input.designation.trim().length < 2 || input.designation.trim().length > 100) {
     errors.designation = 'Please enter your designation (e.g., Principal, Director, Coordinator).';
   }
-  if (!EMAIL_REGEX.test(input.email.trim()) || input.email.trim().length > 150) {
+  if (
+    !EMAIL_REGEX.test(input.email.trim()) ||
+    input.email.trim().length < 5 ||
+    input.email.trim().length > 150
+  ) {
     errors.email = 'Please enter a valid email address.';
   }
   if (!PHONE_REGEX.test(input.phone.trim())) {
@@ -66,7 +70,11 @@ export function validateCourseEnquiry(input: CourseEnquiryInput): Record<string,
   if (input.fullName.trim().length < 2 || input.fullName.trim().length > 100) {
     errors.fullName = 'Please enter your full name (2–100 characters).';
   }
-  if (!EMAIL_REGEX.test(input.email.trim()) || input.email.trim().length > 150) {
+  if (
+    !EMAIL_REGEX.test(input.email.trim()) ||
+    input.email.trim().length < 5 ||
+    input.email.trim().length > 150
+  ) {
     errors.email = 'Please enter a valid email address.';
   }
   if (!PHONE_REGEX.test(input.phone.trim())) {

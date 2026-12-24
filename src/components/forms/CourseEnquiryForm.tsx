@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { CheckCircle2, AlertCircle, Loader2, MessageCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CheckCircle2, AlertCircle, Loader2, MessageCircle, PhoneCall } from 'lucide-react';
 import { COURSES_DATA } from '../../data/coursesData';
 import { ACADEMY_CONFIG, buildWhatsAppUrl } from '../../data/academyConfig';
 import { submitCourseEnquiry } from '../../lib/enquiries';
@@ -16,6 +16,7 @@ interface CourseEnquiryFormProps {
   description?: string;
   ctaLabel?: string;
   variant?: 'card' | 'drawer';
+  onClose?: () => void;
 }
 
 const LEARNER_PROFILES = [
@@ -36,8 +37,10 @@ export function CourseEnquiryForm({
   description = 'Share your learning goals below. After submitting, our Varanasi team connects with you to clarify batch timings, fees, and whether Beginner or Intermediate fits best.',
   ctaLabel = 'Ask About Upcoming Batches',
   variant = 'card',
+  onClose,
 }: CourseEnquiryFormProps) {
   const mountedAtRef = useRef<number>(Date.now());
+  const confirmationRef = useRef<HTMLDivElement | null>(null);
   const [honeypot, setHoneypot] = useState('');
 
   const initialCourse =
@@ -122,57 +125,100 @@ export function CourseEnquiryForm({
     }
   }
 
+  useEffect(() => {
+    if (submittedId && confirmationRef.current) {
+      confirmationRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [submittedId]);
+
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello ${ACADEMY_CONFIG.name}, I am ${form.fullName || 'interested in learning AI'} (${
-      form.courseTitle
-    }) and would like details about upcoming offline batches in Varanasi.`
+    `Namaste ${ACADEMY_CONFIG.name} team! I am ${form.fullName || 'interested in learning AI'} and I just submitted an enquiry${
+      submittedId ? ` (Ref: ${submittedId.slice(0, 8).toUpperCase()})` : ''
+    } for ${form.courseTitle}. Could you please share upcoming offline batch details in ${ACADEMY_CONFIG.city}?`
   );
 
   if (submittedId) {
     return (
       <div
+        ref={confirmationRef}
         role="status"
+        aria-live="polite"
         className={
           variant === 'drawer'
-            ? 'py-2'
-            : 'bg-white border border-brand-border rounded-2xl p-6 sm:p-8'
+            ? 'py-2 space-y-5'
+            : 'bg-white border border-brand-border rounded-2xl p-6 sm:p-8 space-y-5'
         }
       >
-        <div className="flex items-start gap-3 mb-4">
-          <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-start gap-3">
+          <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+          </div>
           <div>
-            <h3 className="text-xl font-bold text-brand-navy">Course Enquiry Submitted</h3>
-            <p className="text-sm text-brand-slate mt-1">
-              Reference ID: <span className="font-mono text-xs text-brand-navy">{submittedId}</span>
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+              Enquiry Confirmed
+            </p>
+            <h3 className="text-xl font-extrabold text-brand-navy mt-0.5">
+              Thank you, {form.fullName}!
+            </h3>
+            <p className="text-sm text-emerald-900/90 mt-1 leading-relaxed">
+              Your enquiry has been received by our {ACADEMY_CONFIG.city} team. We will contact you
+              shortly with batch timings, fee details, and free demo lab options.
             </p>
           </div>
         </div>
-        <p className="text-sm text-slate-700 leading-relaxed mb-5">
-          Thank you, <strong>{form.fullName}</strong>. We have noted your interest in{' '}
-          <strong>{form.courseTitle}</strong>. A mentor from our Varanasi centre will reach out to
-          help you pick the right batch and answer any questions.
-        </p>
-        <div className="flex flex-wrap gap-3">
+
+        <div className="rounded-xl bg-brand-surface border border-brand-border p-4 space-y-2.5 text-sm">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs font-medium text-brand-slate">Reference ID</span>
+            <span className="font-mono text-xs font-bold text-brand-navy bg-white px-2.5 py-1 rounded-md border border-brand-border">
+              {submittedId.slice(0, 10).toUpperCase()}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-brand-border pt-2.5">
+            <span className="text-xs font-medium text-brand-slate">Selected Track</span>
+            <span className="text-xs font-semibold text-brand-navy text-right">
+              {form.courseTitle}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-brand-border pt-2.5">
+            <span className="text-xs font-medium text-brand-slate">Callback Number</span>
+            <span className="text-xs font-semibold text-brand-navy inline-flex items-center gap-1.5">
+              <PhoneCall className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
+              {form.phone}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-brand-whatsapp text-white rounded-xl hover:bg-brand-whatsapp-hover transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Chat Now on WhatsApp</span>
+            </a>
+          )}
           <button
             type="button"
             onClick={() => {
               setSubmittedId(null);
               setForm((prev) => ({ ...prev, message: '' }));
             }}
-            className="px-4 py-2.5 text-sm font-medium border border-brand-border rounded-lg text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-sm font-semibold border border-brand-border rounded-xl text-brand-navy bg-white hover:bg-brand-surface transition-colors cursor-pointer"
           >
             Send Another Enquiry
           </button>
-          {whatsappUrl && (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-brand-navy text-white rounded-lg hover:bg-brand-ink transition-colors"
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2.5 text-sm font-semibold text-brand-slate hover:text-brand-navy transition-colors cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>Talk on WhatsApp</span>
-            </a>
+              Done
+            </button>
           )}
         </div>
       </div>

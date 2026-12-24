@@ -17,7 +17,12 @@ import type {
   SchoolLeadRecord,
   SchoolLeadStatus,
 } from '../types/academy';
-import type { CourseEnquiryInput, SchoolLeadInput } from './validation';
+import {
+  validateCourseEnquiry,
+  validateSchoolLead,
+  type CourseEnquiryInput,
+  type SchoolLeadInput,
+} from './validation';
 
 export interface EnquirySubmissionResult {
   id: string;
@@ -30,10 +35,45 @@ interface ServerValidationResponse {
   emailDispatched?: boolean;
 }
 
+/**
+ * Best-effort optional server notification for email dispatch (Resend).
+ * Never blocks Firestore lead capture when deployed as a static SPA preview
+ * where `/api/*` may return HTML or 404/405.
+ */
+async function notifyServerOptional(
+  endpoint: string,
+  payload: Record<string, unknown>
+): Promise<boolean> {
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.toLowerCase().includes('application/json')) {
+      return false;
+    }
+
+    const result = (await response.json()) as ServerValidationResponse;
+    return Boolean(response.ok && result.ok && result.emailDispatched);
+  } catch {
+    return false;
+  }
+}
+
 export async function submitSchoolLead(
   input: SchoolLeadInput,
   spamMeta: { honeypot: string; elapsedMs: number }
 ): Promise<EnquirySubmissionResult> {
+  if (spamMeta.honeypot.trim().length > 0) {
+    throw new Error('Invalid form submission detected.');
+  }
+
   const cleanPayload = {
     schoolName: input.schoolName.trim().slice(0, 160),
     contactPersonName: input.contactPersonName.trim().slice(0, 100),
@@ -47,32 +87,13 @@ export async function submitSchoolLead(
     sourcePage: input.sourcePage.trim().slice(0, 120) || '/schools',
   };
 
-  // 1. Server-side validation, spam protection, rate limiting, and email dispatch
-  const response = await fetch('/api/enquiries/school', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      ...cleanPayload,
-      website: spamMeta.honeypot,
-      elapsedMs: spamMeta.elapsedMs,
-    }),
-  });
-
-  const rawText = await response.text();
-  let result: ServerValidationResponse;
-  try {
-    result = JSON.parse(rawText) as ServerValidationResponse;
-  } catch {
-    throw new Error(
-      'The server returned an unexpected response format. Please restart the dev server or try again.'
-    );
+  const validationErrors = validateSchoolLead(cleanPayload);
+  const firstError = Object.values(validationErrors)[0];
+  if (firstError) {
+    throw new Error(firstError);
   }
 
-  if (!response.ok || !result.ok) {
-    throw new Error(result.error || 'Could not validate your school enquiry. Please check your entries.');
-  }
-
-  // 2. Persist lead record to Firestore
+  // 1. Persist lead record directly to Firestore (enforced by hardened firestore.rules)
   const path = 'school_leads';
   const docRef = doc(collection(db, path));
   try {
@@ -83,12 +104,25 @@ export async function submitSchoolLead(
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
-    handleFirestoreError(error, OperationType.CREATE, `${path}/${docRef.id}`);
+    try {
+      handleFirestoreError(error, OperationType.CREATE, `${path}/${docRef.id}`);
+    } catch {
+      throw new Error(
+        'We could not save your school enquiry right now. Please check your internet connection and try again, or message us directly on WhatsApp.'
+      );
+    }
   }
+
+  // 2. Best-effort server-side email notification (non-blocking if static preview)
+  const emailDispatched = await notifyServerOptional('/api/enquiries/school', {
+    ...cleanPayload,
+    website: spamMeta.honeypot,
+    elapsedMs: spamMeta.elapsedMs,
+  });
 
   return {
     id: docRef.id,
-    emailDispatched: Boolean(result.emailDispatched),
+    emailDispatched,
   };
 }
 
@@ -96,6 +130,10 @@ export async function submitCourseEnquiry(
   input: CourseEnquiryInput,
   spamMeta: { honeypot: string; elapsedMs: number }
 ): Promise<EnquirySubmissionResult> {
+  if (spamMeta.honeypot.trim().length > 0) {
+    throw new Error('Invalid form submission detected.');
+  }
+
   const cleanPayload = {
     fullName: input.fullName.trim().slice(0, 100),
     email: input.email.trim().slice(0, 150),
@@ -109,32 +147,13 @@ export async function submitCourseEnquiry(
     sourcePage: input.sourcePage.trim().slice(0, 120) || '/courses',
   };
 
-  // 1. Server-side validation, spam protection, rate limiting, and email dispatch
-  const response = await fetch('/api/enquiries/individual', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      ...cleanPayload,
-      website: spamMeta.honeypot,
-      elapsedMs: spamMeta.elapsedMs,
-    }),
-  });
-
-  const rawText = await response.text();
-  let result: ServerValidationResponse;
-  try {
-    result = JSON.parse(rawText) as ServerValidationResponse;
-  } catch {
-    throw new Error(
-      'The server returned an unexpected response format. Please restart the dev server or try again.'
-    );
+  const validationErrors = validateCourseEnquiry(cleanPayload);
+  const firstError = Object.values(validationErrors)[0];
+  if (firstError) {
+    throw new Error(firstError);
   }
 
-  if (!response.ok || !result.ok) {
-    throw new Error(result.error || 'Could not validate your enquiry. Please check your entries.');
-  }
-
-  // 2. Persist enquiry record to Firestore
+  // 1. Persist enquiry record directly to Firestore (enforced by hardened firestore.rules)
   const path = 'course_enquiries';
   const docRef = doc(collection(db, path));
   try {
@@ -145,12 +164,25 @@ export async function submitCourseEnquiry(
       updatedAt: serverTimestamp(),
     });
   } catch (error) {
-    handleFirestoreError(error, OperationType.CREATE, `${path}/${docRef.id}`);
+    try {
+      handleFirestoreError(error, OperationType.CREATE, `${path}/${docRef.id}`);
+    } catch {
+      throw new Error(
+        'We could not save your enquiry right now. Please check your internet connection and try again, or message us directly on WhatsApp.'
+      );
+    }
   }
+
+  // 2. Best-effort server-side email notification (non-blocking if static preview)
+  const emailDispatched = await notifyServerOptional('/api/enquiries/individual', {
+    ...cleanPayload,
+    website: spamMeta.honeypot,
+    elapsedMs: spamMeta.elapsedMs,
+  });
 
   return {
     id: docRef.id,
-    emailDispatched: Boolean(result.emailDispatched),
+    emailDispatched,
   };
 }
 

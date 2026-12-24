@@ -122,6 +122,7 @@ export function QuickEnquiryDrawer() {
               defaultLearnerProfile={state.learnerProfile}
               defaultMessage={state.defaultMessage}
               ctaLabel="Request Callback & Details"
+              onClose={closeDrawer}
             />
           ) : (
             <SchoolEnquiryForm
@@ -131,6 +132,7 @@ export function QuickEnquiryDrawer() {
               defaultProgramme={state.schoolProgramme}
               defaultMessage={state.defaultMessage}
               ctaLabel="Request School Callback"
+              onClose={closeDrawer}
             />
           )}
         </div>

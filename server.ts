@@ -46,7 +46,7 @@ function getClientIp(req: Request): string {
 function isSpamSubmission(body: Record<string, unknown>): boolean {
   const honeypot = typeof body.website === 'string' ? body.website.trim() : '';
   const elapsedMs = typeof body.elapsedMs === 'number' ? body.elapsedMs : 5000;
-  return honeypot.length > 0 || elapsedMs < 800;
+  return honeypot.length > 0 || elapsedMs < 300;
 }
 
 function cleanStr(val: unknown, maxLen: number): string {
@@ -216,6 +216,19 @@ app.post('/api/enquiries/individual', async (req: Request, res: Response) => {
   );
 
   res.json({ ok: true, validated: true, emailDispatched });
+});
+
+app.all('/api/*', (_req: Request, res: Response) => {
+  res.status(404).json({ ok: false, error: 'API route not found.' });
+});
+
+app.use((err: unknown, req: Request, res: Response, next: express.NextFunction) => {
+  if (req.path.startsWith('/api/')) {
+    console.error('API error:', err);
+    res.status(400).json({ ok: false, error: 'Invalid request payload.' });
+    return;
+  }
+  next(err);
 });
 
 function getBaseUrl(req: Request): string {

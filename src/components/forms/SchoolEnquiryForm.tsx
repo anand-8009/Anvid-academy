@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { CheckCircle2, AlertCircle, Loader2, MessageCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { CheckCircle2, AlertCircle, Loader2, MessageCircle, PhoneCall } from 'lucide-react';
 import { submitSchoolLead } from '../../lib/enquiries';
 import { validateSchoolLead, type SchoolLeadInput } from '../../lib/validation';
 import { ACADEMY_CONFIG, buildWhatsAppUrl } from '../../data/academyConfig';
@@ -10,6 +10,7 @@ interface SchoolEnquiryFormProps {
   defaultMessage?: string;
   ctaLabel?: string;
   variant?: 'card' | 'drawer';
+  onClose?: () => void;
 }
 
 const PROGRAMME_OPTIONS = [
@@ -34,8 +35,10 @@ export function SchoolEnquiryForm({
   defaultMessage = '',
   ctaLabel = 'Discuss an AI Programme for Your School',
   variant = 'card',
+  onClose,
 }: SchoolEnquiryFormProps) {
   const mountedAtRef = useRef<number>(Date.now());
+  const confirmationRef = useRef<HTMLDivElement | null>(null);
   const [honeypot, setHoneypot] = useState('');
   const [form, setForm] = useState<SchoolLeadInput>({
     schoolName: '',
@@ -94,57 +97,103 @@ export function SchoolEnquiryForm({
     }
   }
 
+  useEffect(() => {
+    if (submittedId && confirmationRef.current) {
+      confirmationRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [submittedId]);
+
   const whatsappUrl = buildWhatsAppUrl(
-    `Hello ${ACADEMY_CONFIG.name}, I am ${form.contactPersonName || 'from a school'} (${
+    `Namaste ${ACADEMY_CONFIG.name} team! I am ${form.contactPersonName || 'from a school'} (${
       form.schoolName || 'School Partnership'
-    }) and would like to discuss bringing practical AI education to our school.`
+    })${
+      submittedId ? ` and just submitted a school enquiry (Ref: ${submittedId.slice(0, 8).toUpperCase()})` : ''
+    }. I would love to discuss bringing practical AI education to our school.`
   );
 
   if (submittedId) {
     return (
       <div
+        ref={confirmationRef}
         role="status"
+        aria-live="polite"
         className={
           variant === 'drawer'
-            ? 'py-2'
-            : 'bg-white border border-brand-border rounded-2xl p-6 sm:p-8'
+            ? 'py-2 space-y-5'
+            : 'bg-white border border-brand-border rounded-2xl p-6 sm:p-8 space-y-5'
         }
       >
-        <div className="flex items-start gap-3 mb-4">
-          <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4 flex items-start gap-3">
+          <div className="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+          </div>
           <div>
-            <h3 className="text-xl font-bold text-brand-navy">School Partnership Enquiry Received</h3>
-            <p className="text-sm text-brand-slate mt-1">
-              Reference ID: <span className="font-mono text-xs text-brand-navy">{submittedId}</span>
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+              School Enquiry Confirmed
+            </p>
+            <h3 className="text-xl font-extrabold text-brand-navy mt-0.5">
+              Thank you, {form.contactPersonName}!
+            </h3>
+            <p className="text-sm text-emerald-900/90 mt-1 leading-relaxed">
+              We have received the partnership request from <strong>{form.schoolName}</strong>. Our
+              school partnerships coordinator in {ACADEMY_CONFIG.city} will connect with you shortly
+              to schedule an introductory briefing.
             </p>
           </div>
         </div>
-        <p className="text-sm text-slate-700 leading-relaxed mb-5">
-          Thank you for reaching out from <strong>{form.schoolName}</strong>. Our school
-          partnerships coordinator will review your requirements and contact{' '}
-          <strong>{form.contactPersonName}</strong> to arrange an introductory academic discussion.
-        </p>
-        <div className="flex flex-wrap gap-3">
+
+        <div className="rounded-xl bg-brand-surface border border-brand-border p-4 space-y-2.5 text-sm">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs font-medium text-brand-slate">Reference ID</span>
+            <span className="font-mono text-xs font-bold text-brand-navy bg-white px-2.5 py-1 rounded-md border border-brand-border">
+              {submittedId.slice(0, 10).toUpperCase()}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-brand-border pt-2.5">
+            <span className="text-xs font-medium text-brand-slate">Programme Focus</span>
+            <span className="text-xs font-semibold text-brand-navy text-right">
+              {form.preferredProgramme}
+            </span>
+          </div>
+          <div className="flex items-center justify-between gap-3 border-t border-brand-border pt-2.5">
+            <span className="text-xs font-medium text-brand-slate">Callback Number</span>
+            <span className="text-xs font-semibold text-brand-navy inline-flex items-center gap-1.5">
+              <PhoneCall className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
+              {form.phone}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold bg-brand-whatsapp text-white rounded-xl hover:bg-brand-whatsapp-hover transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Chat Now on WhatsApp</span>
+            </a>
+          )}
           <button
             type="button"
             onClick={() => {
               setSubmittedId(null);
               setForm((prev) => ({ ...prev, message: '' }));
             }}
-            className="px-4 py-2.5 text-sm font-medium border border-brand-border rounded-lg text-brand-ink hover:bg-slate-50 transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-sm font-semibold border border-brand-border rounded-xl text-brand-navy bg-white hover:bg-brand-surface transition-colors cursor-pointer"
           >
-            Submit Another School Enquiry
+            Submit Another Enquiry
           </button>
-          {whatsappUrl && (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium bg-brand-navy text-white rounded-lg hover:bg-brand-ink transition-colors"
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2.5 text-sm font-semibold text-brand-slate hover:text-brand-navy transition-colors cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>Talk on WhatsApp</span>
-            </a>
+              Done
+            </button>
           )}
         </div>
       </div>
