@@ -14,9 +14,8 @@ import {
   Eye,
   Compass,
   PlayCircle,
-  MapPin,
 } from 'lucide-react';
-import { ACADEMY_CONFIG } from '../data/academyConfig';
+import { ACADEMY_CONFIG, TEAM_MEMBERS } from '../data/academyConfig';
 import { FAQS_DATA } from '../data/faqsData';
 import { SeoHead } from '../components/seo/SeoHead';
 import { ResilientImage } from '../components/ui/ResilientImage';
@@ -155,10 +154,9 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-brand-accent-light">
-                <MapPin className="w-3.5 h-3.5 text-brand-accent-light" aria-hidden="true" />
-                <span>In-Person AI Academy · Varanasi</span>
-              </div>
+              <p className="text-xs sm:text-sm font-semibold text-brand-accent-light tracking-wide">
+                In-Person AI Academy · Varanasi · Classes by IITian &amp; NITian
+              </p>
 
               <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.04] text-balance">
                 Learn AI.{' '}
@@ -169,8 +167,9 @@ export function HomePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-lg leading-relaxed">
-                Hands-on AI classes and school workshops where you build real projects—no coding
-                degree required.
+                Hands-on AI classes and school workshops led by{' '}
+                <strong className="text-white font-semibold">IIT BHU &amp; NIT Agartala alumni</strong>
+                —build real projects in plain English, no coding degree required.
               </p>
 
               <div className="flex flex-wrap gap-3.5 pt-1">
@@ -199,21 +198,29 @@ export function HomePage() {
                 </button>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 pt-5 border-t border-white/10">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-white/10">
+                <div className="rounded-xl bg-brand-primary/15 border border-brand-primary/40 px-3.5 py-3">
+                  <p className="font-display font-extrabold text-white text-base sm:text-lg leading-none">
+                    IIT &amp; NIT
+                  </p>
+                  <p className="text-[11px] sm:text-xs text-brand-accent-light font-medium mt-1">
+                    Alumni Mentors
+                  </p>
+                </div>
                 <div className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-3">
-                  <p className="font-display font-extrabold text-white text-lg sm:text-xl leading-none">
+                  <p className="font-display font-extrabold text-white text-base sm:text-lg leading-none tabular-nums">
                     8–10+
                   </p>
                   <p className="text-[11px] sm:text-xs text-slate-300 mt-1">School Grades</p>
                 </div>
                 <div className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-3">
-                  <p className="font-display font-extrabold text-white text-lg sm:text-xl leading-none">
+                  <p className="font-display font-extrabold text-white text-base sm:text-lg leading-none tabular-nums">
                     3 Tracks
                   </p>
                   <p className="text-[11px] sm:text-xs text-slate-300 mt-1">Offline Studio</p>
                 </div>
                 <div className="rounded-xl bg-white/5 border border-white/10 px-3.5 py-3">
-                  <p className="font-display font-extrabold text-white text-lg sm:text-xl leading-none">
+                  <p className="font-display font-extrabold text-white text-base sm:text-lg leading-none tabular-nums">
                     100%
                   </p>
                   <p className="text-[11px] sm:text-xs text-slate-300 mt-1">Hands-On Labs</p>
@@ -234,14 +241,18 @@ export function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent pointer-events-none" />
                 </div>
 
-                {/* Floating Badge */}
-                <div className="hidden sm:flex items-center gap-3 absolute -top-5 -left-5 bg-brand-navy border border-white/20 rounded-2xl px-4 py-3 animate-float-slow">
+                {/* Floating IITian & NITian Credential Callout */}
+                <div className="hidden sm:flex items-center gap-3 absolute -top-5 -left-5 bg-brand-navy border border-brand-primary/40 rounded-2xl px-4 py-3 animate-float-slow">
                   <div className="w-9 h-9 rounded-xl bg-brand-primary flex items-center justify-center text-white shrink-0">
-                    <Sparkles className="w-4 h-4" aria-hidden="true" />
+                    <GraduationCap className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-white leading-tight">Build Real Prototypes</p>
-                    <p className="text-[11px] text-slate-300">No coding needed</p>
+                    <p className="text-xs font-bold text-white leading-tight">
+                      Classes by IITian &amp; NITian
+                    </p>
+                    <p className="text-[11px] text-brand-accent-light">
+                      IIT BHU &amp; NIT Agartala Alumni
+                    </p>
                   </div>
                 </div>
 
@@ -267,7 +278,65 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Compact 2-Step "Which Track Fits Me?" Selector (Parents, Schools, Students, Professionals) */}
+      {/* 2. Classes by IITian & NITian — Founders Credibility Strip */}
+      <section className="py-12 lg:py-14 bg-brand-surface border-b border-brand-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+            <div className="space-y-1.5 max-w-2xl">
+              <p className="text-sm font-semibold text-brand-primary">
+                Classes by IITian &amp; NITian
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight text-balance">
+                Learn directly from IIT BHU &amp; NIT Agartala alumni—right here in Varanasi.
+              </h2>
+            </div>
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-primary-hover whitespace-nowrap shrink-0"
+            >
+              <span>Read Our Story &amp; Mission</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {TEAM_MEMBERS.map((member, idx) => (
+              <div
+                key={member.id}
+                className="bg-white border border-brand-border rounded-2xl p-6 flex flex-col sm:flex-row items-start gap-5"
+              >
+                <div
+                  className={`w-14 h-14 rounded-2xl flex items-center justify-center font-display text-lg font-extrabold shrink-0 ${
+                    idx === 0 ? 'bg-brand-primary text-white' : 'bg-brand-navy text-white'
+                  }`}
+                  aria-hidden="true"
+                >
+                  {member.name
+                    .split(' ')
+                    .slice(0, 2)
+                    .map((n) => n[0])
+                    .join('')}
+                </div>
+                <div className="space-y-1.5 min-w-0">
+                  <p className="text-xs font-semibold text-brand-primary">
+                    {member.role}
+                    {member.institution ? ` · ${member.institution}` : ''}
+                  </p>
+                  <h3 className="text-lg font-extrabold text-brand-navy leading-tight">
+                    {member.name}
+                  </h3>
+                  {member.experience && (
+                    <p className="text-xs font-semibold text-brand-ink">{member.experience}</p>
+                  )}
+                  <p className="text-sm text-brand-slate leading-relaxed pt-1">{member.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Compact 2-Step "Which Track Fits Me?" Selector (Parents, Schools, Students, Professionals) */}
       <TrackSelector />
 
       {/* 3. Visual Bento Gallery — Inside Anvid Academy */}

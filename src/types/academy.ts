@@ -98,7 +98,10 @@ export interface TeamMember {
   id: string;
   name: string;
   role: string;
+  institution?: string;
+  experience?: string;
   bio: string;
+  focusAreas?: string[];
   photoUrl: string;
   isPlaceholder: boolean;
 }
