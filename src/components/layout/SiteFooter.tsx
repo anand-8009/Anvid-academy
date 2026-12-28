@@ -8,9 +8,14 @@ import {
   PhoneCall,
   ShieldCheck,
 } from 'lucide-react';
-import { ACADEMY_CONFIG, hasConfiguredContactChannels } from '../../data/academyConfig';
+import {
+  ACADEMY_CONFIG,
+  buildWhatsAppUrl,
+  hasConfiguredContactChannels,
+} from '../../data/academyConfig';
 import { useEnquiryDrawer } from '../../context/EnquiryDrawerContext';
 import { BrandLogo } from '../ui/BrandLogo';
+import { SocialLinks } from '../ui/SocialLinks';
 
 const PROGRAMME_LINKS = [
   { label: 'School Partnerships', to: '/schools' },
@@ -30,6 +35,9 @@ const ACADEMY_LINKS = [
 export function SiteFooter() {
   const hasContactDetails = hasConfiguredContactChannels();
   const { openDrawer } = useEnquiryDrawer();
+  const whatsappHref = buildWhatsAppUrl(
+    `Hello ${ACADEMY_CONFIG.name} Team! I would like to connect regarding your AI programmes in ${ACADEMY_CONFIG.city}.`
+  );
 
   return (
     <footer className="relative overflow-hidden bg-brand-navy-deep text-slate-300 border-t border-white/10">
@@ -99,6 +107,12 @@ export function SiteFooter() {
             <div className="pt-1 flex items-center gap-2 text-xs text-slate-300">
               <ShieldCheck className="w-4 h-4 text-brand-accent-light shrink-0" aria-hidden="true" />
               <span>100% In-Person Mentorship · Responsible AI First</span>
+            </div>
+            <div className="pt-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-2.5">
+                Follow Us
+              </p>
+              <SocialLinks variant="dark" />
             </div>
           </div>
 
@@ -182,13 +196,35 @@ export function SiteFooter() {
                   {ACADEMY_CONFIG.whatsappNumber && (
                     <p className="flex items-center gap-2">
                       <Phone className="w-3.5 h-3.5 text-brand-accent-light shrink-0" aria-hidden="true" />
-                      <span>WhatsApp: +{ACADEMY_CONFIG.whatsappNumber.slice(0, 2)} {ACADEMY_CONFIG.whatsappNumber.slice(2, 7)} {ACADEMY_CONFIG.whatsappNumber.slice(7)}</span>
+                      {whatsappHref ? (
+                        <a
+                          href={whatsappHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-white transition-colors"
+                        >
+                          WhatsApp: +{ACADEMY_CONFIG.whatsappNumber.slice(0, 2)}{' '}
+                          {ACADEMY_CONFIG.whatsappNumber.slice(2, 7)}{' '}
+                          {ACADEMY_CONFIG.whatsappNumber.slice(7)}
+                        </a>
+                      ) : (
+                        <span>
+                          WhatsApp: +{ACADEMY_CONFIG.whatsappNumber.slice(0, 2)}{' '}
+                          {ACADEMY_CONFIG.whatsappNumber.slice(2, 7)}{' '}
+                          {ACADEMY_CONFIG.whatsappNumber.slice(7)}
+                        </span>
+                      )}
                     </p>
                   )}
                   {ACADEMY_CONFIG.publicEmail && (
                     <p className="flex items-center gap-2">
                       <Mail className="w-3.5 h-3.5 text-brand-accent-light shrink-0" aria-hidden="true" />
-                      <span>{ACADEMY_CONFIG.publicEmail}</span>
+                      <a
+                        href={`mailto:${ACADEMY_CONFIG.publicEmail}`}
+                        className="hover:text-white transition-colors break-all"
+                      >
+                        {ACADEMY_CONFIG.publicEmail}
+                      </a>
                     </p>
                   )}
                 </div>

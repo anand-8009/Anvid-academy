@@ -1,9 +1,15 @@
 import { useState } from 'react';
 import { MapPin, Mail, Phone, MessageCircle } from 'lucide-react';
-import { ACADEMY_CONFIG, buildWhatsAppUrl, hasConfiguredContactChannels } from '../data/academyConfig';
+import {
+  ACADEMY_CONFIG,
+  buildWhatsAppUrl,
+  getConfiguredSocialChannels,
+  hasConfiguredContactChannels,
+} from '../data/academyConfig';
 import { SeoHead } from '../components/seo/SeoHead';
 import { CourseEnquiryForm } from '../components/forms/CourseEnquiryForm';
 import { SchoolEnquiryForm } from '../components/forms/SchoolEnquiryForm';
+import { SocialLinks } from '../components/ui/SocialLinks';
 
 export function ContactPage() {
   const [enquiryTrack, setEnquiryTrack] = useState<'individual' | 'school'>('individual');
@@ -12,9 +18,7 @@ export function ContactPage() {
     `Hello ${ACADEMY_CONFIG.name}, I would like to connect regarding your ${ACADEMY_CONFIG.city} AI programmes.`
   );
 
-  const configuredSocials = Object.entries(ACADEMY_CONFIG.socialLinks).filter(([, url]) =>
-    Boolean(url)
-  );
+  const configuredSocials = getConfiguredSocialChannels();
 
   return (
     <>
@@ -95,6 +99,9 @@ export function ContactPage() {
                         className="font-medium text-brand-ink hover:text-brand-primary"
                       >
                         Talk on WhatsApp
+                        {ACADEMY_CONFIG.whatsappNumber
+                          ? ` (+${ACADEMY_CONFIG.whatsappNumber.slice(0, 2)} ${ACADEMY_CONFIG.whatsappNumber.slice(2, 7)} ${ACADEMY_CONFIG.whatsappNumber.slice(7)})`
+                          : ''}
                       </a>
                     </div>
                   )}
@@ -107,21 +114,11 @@ export function ContactPage() {
               )}
 
               {configuredSocials.length > 0 && (
-                <div className="pt-3 border-t border-brand-border">
-                  <p className="text-xs font-semibold text-brand-navy mb-2">Social Channels</p>
-                  <div className="flex flex-wrap gap-3 text-xs">
-                    {configuredSocials.map(([network, url]) => (
-                      <a
-                        key={network}
-                        href={url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="capitalize text-brand-primary hover:underline"
-                      >
-                        {network}
-                      </a>
-                    ))}
-                  </div>
+                <div className="pt-4 border-t border-brand-border">
+                  <p className="text-xs font-semibold text-brand-navy mb-3">
+                    Follow {ACADEMY_CONFIG.name}
+                  </p>
+                  <SocialLinks variant="light" />
                 </div>
               )}
             </div>

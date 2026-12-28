@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ACADEMY_CONFIG } from '../../data/academyConfig';
+import { ACADEMY_CONFIG, getConfiguredSocialChannels } from '../../data/academyConfig';
 import { getBrandSlug } from '../../config/brand';
 
 interface SeoHeadProps {
@@ -59,13 +59,17 @@ export function SeoHead({
       existingScript.remove();
     }
 
-    const baseOrganization = {
+    const socialUrls = getConfiguredSocialChannels().map((channel) => channel.url);
+
+    const baseOrganization: Record<string, unknown> = {
       '@context': 'https://schema.org',
       '@type': 'EducationalOrganization',
       name: ACADEMY_CONFIG.name,
       description:
         'Practical AI education in Varanasi for schools, students, graduates, and working professionals.',
       url: origin,
+      ...(ACADEMY_CONFIG.publicEmail ? { email: ACADEMY_CONFIG.publicEmail } : {}),
+      ...(socialUrls.length > 0 ? { sameAs: socialUrls } : {}),
       address: {
         '@type': 'PostalAddress',
         addressLocality: ACADEMY_CONFIG.city,

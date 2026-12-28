@@ -91,8 +91,14 @@ export function LegalPage({ mode }: LegalPageProps) {
                 <p>
                   {ACADEMY_CONFIG.publicEmail ? (
                     <>
-                      Privacy Grievance Contact: <strong>{ACADEMY_CONFIG.publicEmail}</strong>. You
-                      may also reach us through the{' '}
+                      Privacy Grievance Contact:{' '}
+                      <a
+                        href={`mailto:${ACADEMY_CONFIG.publicEmail}`}
+                        className="font-semibold text-brand-primary hover:underline"
+                      >
+                        {ACADEMY_CONFIG.publicEmail}
+                      </a>
+                      . You may also reach us through the{' '}
                     </>
                   ) : (
                     <>

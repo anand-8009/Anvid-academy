@@ -21,12 +21,13 @@ export const ACADEMY_CONFIG = {
   addressPlaceholder: 'Varanasi training centre — exact campus visit details shared upon enquiry',
   phoneNumber: '',
   whatsappNumber: '917408769190', // Format when configured: '919XXXXXXXXX' (without +)
-  publicEmail: '',
+  publicEmail: BRAND.contact.email,
   googleMapsEmbedUrl: '',
   googleBusinessProfileUrl: '',
   socialLinks: {
+    facebook: BRAND.contact.social.facebook,
+    instagram: BRAND.contact.social.instagram,
     linkedin: '',
-    instagram: '',
     youtube: '',
     x: '',
   },
@@ -36,6 +37,49 @@ export const ACADEMY_CONFIG = {
   },
   assets: BRAND.assets,
 } as const;
+
+export interface SocialChannel {
+  key: 'facebook' | 'instagram' | 'linkedin' | 'youtube' | 'x';
+  label: string;
+  handle: string;
+  url: string;
+}
+
+export function getConfiguredSocialChannels(): SocialChannel[] {
+  const channels: SocialChannel[] = [
+    {
+      key: 'instagram',
+      label: 'Instagram',
+      handle: '@anvidacademy',
+      url: ACADEMY_CONFIG.socialLinks.instagram,
+    },
+    {
+      key: 'facebook',
+      label: 'Facebook',
+      handle: 'Anvid Academy',
+      url: ACADEMY_CONFIG.socialLinks.facebook,
+    },
+    {
+      key: 'linkedin',
+      label: 'LinkedIn',
+      handle: 'Anvid Academy',
+      url: ACADEMY_CONFIG.socialLinks.linkedin,
+    },
+    {
+      key: 'youtube',
+      label: 'YouTube',
+      handle: 'Anvid Academy',
+      url: ACADEMY_CONFIG.socialLinks.youtube,
+    },
+    {
+      key: 'x',
+      label: 'X',
+      handle: '@anvidacademy',
+      url: ACADEMY_CONFIG.socialLinks.x,
+    },
+  ];
+  return channels.filter((c) => Boolean(c.url));
+}
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {

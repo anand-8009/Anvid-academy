@@ -56,7 +56,7 @@ function cleanStr(val: unknown, maxLen: number): string {
 
 async function sendAcademyNotificationEmail(subject: string, lines: string[]): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.ACADEMY_NOTIFICATION_EMAIL;
+  const toEmail = process.env.ACADEMY_NOTIFICATION_EMAIL || 'anvidacademy@gmail.com';
   const fromEmail = process.env.RESEND_FROM_EMAIL || 'Anvid Academy <onboarding@resend.dev>';
 
   if (!apiKey || !toEmail) {

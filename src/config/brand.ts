@@ -28,6 +28,14 @@ export const BRAND = {
     locationSummary: 'Varanasi, Uttar Pradesh, India',
   },
 
+  contact: {
+    email: 'anvidacademy@gmail.com',
+    social: {
+      facebook: 'https://www.facebook.com/profile.php?id=61597952851055',
+      instagram: 'https://www.instagram.com/anvidacademy/',
+    },
+  },
+
   logo: {
     primary: '/assets/aistudio/Anvid_Academy_Logo_Primary_07f253d1.png',
     alt: 'Anvid Academy Logo',

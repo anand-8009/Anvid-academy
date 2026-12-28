@@ -9,6 +9,11 @@ interface BrochureFooterProps {
 export function BrochureFooter({ enquiryPath, note, pageLabel }: BrochureFooterProps) {
   const contactItems: string[] = [];
   if (ACADEMY_CONFIG.phoneNumber) contactItems.push(`Phone: ${ACADEMY_CONFIG.phoneNumber}`);
+  if (ACADEMY_CONFIG.whatsappNumber) {
+    contactItems.push(
+      `WhatsApp: +${ACADEMY_CONFIG.whatsappNumber.slice(0, 2)} ${ACADEMY_CONFIG.whatsappNumber.slice(2, 7)} ${ACADEMY_CONFIG.whatsappNumber.slice(7)}`
+    );
+  }
   if (ACADEMY_CONFIG.publicEmail) contactItems.push(`Email: ${ACADEMY_CONFIG.publicEmail}`);
   if (ACADEMY_CONFIG.addressLine) contactItems.push(ACADEMY_CONFIG.addressLine);
 
