@@ -20,9 +20,9 @@ import { useEnquiryDrawer } from '../context/EnquiryDrawerContext';
 const WHY_JOIN_REASONS = [
   {
     number: '01.',
-    title: 'Classes Directly by IITian & NITian',
+    title: 'Classes Directly by IITians & NITians',
     description:
-      'Every workshop and studio cohort is guided by Anand Gupta (IIT BHU Alumni) and Dipanshu Mishra (NIT Agartala Alumni), uniting real software engineering experience with strong AI domain expertise.',
+      'Every workshop and studio cohort is led directly by IITians and NITians, uniting real software engineering experience with strong AI domain expertise.',
   },
   {
     number: '02.',
@@ -92,7 +92,7 @@ export function AboutPage() {
   return (
     <>
       <SeoHead
-        title="About Us – Founded by IIT BHU & NIT Agartala Alumni in Varanasi"
+        title="About Us – Founded by IITians & NITians in Varanasi"
         description={`Meet Founder Anand Gupta (IIT BHU Alumni) and Co-Founder Dipanshu Mishra (NIT Agartala Alumni). Learn why ${ACADEMY_CONFIG.name} started in ${ACADEMY_CONFIG.city}, our mission, and why learners and schools join us.`}
         path="/about"
       />
@@ -104,15 +104,14 @@ export function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
               <p className="text-xs sm:text-sm font-semibold text-brand-accent-light tracking-wide">
-                About {ACADEMY_CONFIG.name} · {ACADEMY_CONFIG.city} · Classes by IITian &amp; NITian
+                About {ACADEMY_CONFIG.name} · {ACADEMY_CONFIG.city} · Classes by IITians &amp; NITians
               </p>
               <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-balance">
-                Practical AI education, led by IIT &amp; NIT alumni.
+                Practical AI education, led by IITians &amp; NITians.
               </h1>
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-                Founded in Varanasi by an IIT BHU alumnus and an NIT Agartala alumnus to replace
-                intimidating coding bootcamps and shallow social-media hype with real, hands-on
-                mentorship.
+                Founded in Varanasi by IITians and NITians to replace intimidating coding bootcamps
+                and shallow social-media hype with real, hands-on mentorship.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <button
@@ -147,7 +146,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 2. Meet the Founders — IIT BHU & NIT Agartala Story */}
+      {/* 2. Meet the Founders — IITians & NITians Story */}
       <section className="py-16 lg:py-20 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
@@ -156,7 +155,7 @@ export function AboutPage() {
                 Founder &amp; Co-Founder Story
               </p>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-navy tracking-tight text-balance">
-                Built by an IITian &amp; NITian committed to teaching AI the right way.
+                Built by IITians &amp; NITians committed to teaching AI the right way.
               </h2>
             </div>
             <div className="lg:col-span-5">
@@ -283,7 +282,7 @@ export function AboutPage() {
             <div className="pt-5 border-t border-brand-border flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-brand-navy">
               <span>Founded in Varanasi</span>
               <span aria-hidden="true" className="text-brand-slate">·</span>
-              <span>IIT BHU &amp; NIT Agartala Mentors</span>
+              <span>Classes by IITians &amp; NITians</span>
               <span aria-hidden="true" className="text-brand-slate">·</span>
               <span>Built for Schools &amp; Individuals</span>
             </div>
@@ -383,7 +382,7 @@ export function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-1">
             <h2 className="text-2xl font-extrabold text-brand-navy">
-              Ready to learn with our IIT &amp; NIT mentors?
+              Ready to learn with IITians &amp; NITians?
             </h2>
             <p className="text-sm text-brand-slate">
               Pick the pathway built for your school or personal learning goals in Varanasi.

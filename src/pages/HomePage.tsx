@@ -26,6 +26,7 @@ import { CopyingVsThinkingStrip } from '../components/sections/CopyingVsThinking
 import { ProjectIdeaGenerator } from '../components/sections/ProjectIdeaGenerator';
 import { AiReadinessQuiz } from '../components/sections/AiReadinessQuiz';
 import { DemoSessionStrip } from '../components/sections/DemoSessionStrip';
+import { CareerImpactSection } from '../components/sections/CareerImpactSection';
 import { useEnquiryDrawer } from '../context/EnquiryDrawerContext';
 
 const CORE_PILLARS = [
@@ -155,7 +156,7 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <p className="text-xs sm:text-sm font-semibold text-brand-accent-light tracking-wide">
-                In-Person AI Academy · Varanasi · Classes by IITian &amp; NITian
+                In-Person AI Academy · Varanasi · Classes by IITians &amp; NITians
               </p>
 
               <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.04] text-balance">
@@ -167,9 +168,10 @@ export function HomePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-lg leading-relaxed">
-                Hands-on AI classes and school workshops led by{' '}
-                <strong className="text-white font-semibold">IIT BHU &amp; NIT Agartala alumni</strong>
-                —build real projects in plain English, no coding degree required.
+                The future of study and work is moving toward AI rapidly. Master practical AI tools
+                and real-world workflows with{' '}
+                <strong className="text-white font-semibold">IITians &amp; NITians</strong>
+                —so you stay relevant, work smarter, and build real career momentum.
               </p>
 
               <div className="flex flex-wrap gap-3.5 pt-1">
@@ -241,17 +243,17 @@ export function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/70 via-transparent to-transparent pointer-events-none" />
                 </div>
 
-                {/* Floating IITian & NITian Credential Callout */}
+                {/* Floating IITians & NITians Credential Callout */}
                 <div className="hidden sm:flex items-center gap-3 absolute -top-5 -left-5 bg-brand-navy border border-brand-primary/40 rounded-2xl px-4 py-3 animate-float-slow">
                   <div className="w-9 h-9 rounded-xl bg-brand-primary flex items-center justify-center text-white shrink-0">
                     <GraduationCap className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div>
                     <p className="text-xs font-bold text-white leading-tight">
-                      Classes by IITian &amp; NITian
+                      Classes by IITians &amp; NITians
                     </p>
                     <p className="text-[11px] text-brand-accent-light">
-                      IIT BHU &amp; NIT Agartala Alumni
+                      In-Person AI Mentorship
                     </p>
                   </div>
                 </div>
@@ -278,16 +280,16 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Classes by IITian & NITian — Founders Credibility Strip */}
+      {/* 2. Classes by IITians & NITians — Founders Credibility Strip */}
       <section className="py-12 lg:py-14 bg-brand-surface border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
             <div className="space-y-1.5 max-w-2xl">
               <p className="text-sm font-semibold text-brand-primary">
-                Classes by IITian &amp; NITian
+                Classes by IITians &amp; NITians
               </p>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight text-balance">
-                Learn directly from IIT BHU &amp; NIT Agartala alumni—right here in Varanasi.
+                Learn directly from IITians &amp; NITians—right here in Varanasi.
               </h2>
             </div>
             <Link
@@ -336,7 +338,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. Compact 2-Step "Which Track Fits Me?" Selector (Parents, Schools, Students, Professionals) */}
+      {/* 3. Why Join & Career Transformation — Outcome-First AI Tool Application */}
+      <CareerImpactSection />
+
+      {/* 4. Compact 2-Step "Which Track Fits Me?" Selector (Parents, Schools, Students, Professionals) */}
       <TrackSelector />
 
       {/* 3. Visual Bento Gallery — Inside Anvid Academy */}
@@ -641,14 +646,17 @@ export function HomePage() {
           />
         </div>
         <div className="absolute inset-0 bg-brand-navy/90 pointer-events-none" />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-brand-accent-light">
-            <Sparkles className="w-3.5 h-3.5 text-brand-accent-light" aria-hidden="true" />
-            <span>Start in Varanasi</span>
-          </span>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 relative z-10">
+          <p className="text-xs sm:text-sm font-semibold text-brand-accent-light tracking-wide">
+            In-Person AI Studio · Varanasi · Classes by IITians &amp; NITians
+          </p>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-balance">
-            Ready to build your first real AI project?
+            Ready to make practical AI your lifelong advantage?
           </h2>
+          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Move beyond passive browsing. Join an in-person batch in Varanasi to master AI tools,
+            ship real projects, and stay ahead in your studies and career.
+          </p>
           <div className="flex flex-wrap justify-center gap-3.5 pt-2">
             <button
               type="button"
