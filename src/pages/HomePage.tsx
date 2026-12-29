@@ -27,6 +27,7 @@ import { ProjectIdeaGenerator } from '../components/sections/ProjectIdeaGenerato
 import { AiReadinessQuiz } from '../components/sections/AiReadinessQuiz';
 import { DemoSessionStrip } from '../components/sections/DemoSessionStrip';
 import { CareerImpactSection } from '../components/sections/CareerImpactSection';
+import { StudentFeedbackCarousel } from '../components/sections/StudentFeedbackCarousel';
 import { useEnquiryDrawer } from '../context/EnquiryDrawerContext';
 
 const CORE_PILLARS = [
@@ -341,10 +342,10 @@ export function HomePage() {
       {/* 3. Why Join & Career Transformation — Outcome-First AI Tool Application */}
       <CareerImpactSection />
 
-      {/* 4. Compact 2-Step "Which Track Fits Me?" Selector (Parents, Schools, Students, Professionals) */}
-      <TrackSelector />
+      {/* 4. Student & Parent Feedback Carousel */}
+      <StudentFeedbackCarousel />
 
-      {/* 3. Visual Bento Gallery — Inside Anvid Academy */}
+      {/* 5. Visual Bento Gallery — Inside Anvid Academy */}
       <section className="py-14 lg:py-18 bg-white border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -398,7 +399,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. Visual Pillars Strip */}
+      {/* 6. Compact 2-Step "Which Track Fits Me?" Selector (Parents, Schools, Students, Professionals) */}
+      <TrackSelector />
+
+      {/* 7. Visual Pillars Strip */}
       <section className="py-12 bg-brand-surface bg-dot-light border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
