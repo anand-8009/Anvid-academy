@@ -178,6 +178,7 @@ export function AdminPage() {
         title="Academy Console"
         description={`Restricted administrative console for ${ACADEMY_CONFIG.name} enquiries and content.`}
         path="/admin"
+        noIndex
       />
 
       <section className="py-12 lg:py-16 bg-brand-surface min-h-[75vh]">
